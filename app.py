@@ -169,7 +169,6 @@ with st.sidebar:
     st.caption(f"Data ativa: **{data_ativa.strftime('%d/%m/%Y')}**")
 
 # --- 3. VÍDEOS DE BOAS-VINDAS ---
-# Cole aqui os links dos vídeos de boas-vindas (ex.: "Bem Vindas ao NINHO!" e "Como funciona o NINHO?").
 VIDEOS_BOAS_VINDAS = [
     {
         "titulo": "Bem Vindas ao NINHO!",
@@ -332,8 +331,6 @@ MESES = [
 ]
 
 # --- 5. PROJETOS SAZONAIS / TRIMESTRAIS ---
-# Abrem no dia 1 e fecham no último dia do mês trimestral.
-# Cada projeto tem: video_url, audio_url, pdf_url e checklist_semanal.
 PROJETOS_SAZONAIS = {
     "COMO É QUE O ESPAÇO NOS SERVE": {
         "meses": "Meses 1 a 3 · Lar, Envolvente e Pertença",
@@ -406,7 +403,8 @@ SESSOES_MENTORIA = [
         "video_url": "https://youtu.be/PfMjnBmuN_w",
         "resumo": "Como funionam as sessão ao vivo orientadas pelo Safe Q.",
         "marcas": [],
-    },{
+    },
+    {
         "titulo": "Sessão de Boas Vindas",
         "data": "Outubro 2026",
         "tema": "Espaço",
@@ -446,7 +444,7 @@ with col_h2:
         st.session_state.autenticado = False
         st.rerun()
 
-# --- 8. MANDALA SVG COM TEXTOS CURVOS NOS 4 ARCOS EXTERNOS ---
+# --- 8. MANDALA SVG COM TEXTOS CURVOS NOS 4 ARCOS E NOS 12 MESES ---
 svg_mandala = """
 <div style="display:flex; justify-content:center; align-items:center; width:100%;">
   <svg viewBox="-375 -375 750 750" width="100%" style="max-width:560px; height:auto; font-family:Georgia, serif;">
@@ -458,17 +456,37 @@ svg_mandala = """
         <stop offset="100%" stop-color="#7B5938"/>
       </radialGradient>
 
+      <!-- Caminhos curvos nos 4 quadrantes externos (raio 318) -->
       <path id="arcoEspaco" d="M 30 -316.6 A 318 318 0 0 1 316.6 30" fill="none"/>
       <path id="arcoTempo" d="M 316.6 30 A 318 318 0 0 1 30 316.6" fill="none"/>
       <path id="arcoEnergia" d="M -30 316.6 A 318 318 0 0 1 -316.6 30" fill="none"/>
       <path id="arcoEvolucao" d="M -316.6 -30 A 318 318 0 0 1 -30 -316.6" fill="none"/>
+
+      <!-- 12 Caminhos curvos no anel dos meses (raio 243) virados para os arcos -->
+      <path id="mesArc0" d="M 7.5 -242.9 A 243 243 0 0 1 118.2 -212.3" fill="none"/>
+      <path id="mesArc1" d="M 124.8 -208.5 A 243 243 0 0 1 208.5 -124.8" fill="none"/>
+      <path id="mesArc2" d="M 212.3 -118.2 A 243 243 0 0 1 242.9 -7.5" fill="none"/>
+
+      <path id="mesArc3" d="M 242.9 7.5 A 243 243 0 0 1 212.3 118.2" fill="none"/>
+      <path id="mesArc4" d="M 208.5 124.8 A 243 243 0 0 1 124.8 208.5" fill="none"/>
+      <path id="mesArc5" d="M 118.2 212.3 A 243 243 0 0 1 7.5 242.9" fill="none"/>
+
+      <path id="mesArc6" d="M -7.5 242.9 A 243 243 0 0 1 -118.2 212.3" fill="none"/>
+      <path id="mesArc7" d="M -124.8 208.5 A 243 243 0 0 1 -208.5 124.8" fill="none"/>
+      <path id="mesArc8" d="M -212.3 118.2 A 243 243 0 0 1 -242.9 7.5" fill="none"/>
+
+      <path id="mesArc9" d="M -242.9 -7.5 A 243 243 0 0 1 -212.3 -118.2" fill="none"/>
+      <path id="mesArc10" d="M -208.5 -124.8 A 243 243 0 0 1 -124.8 -208.5" fill="none"/>
+      <path id="mesArc11" d="M -118.2 -212.3 A 243 243 0 0 1 -7.5 -242.9" fill="none"/>
     </defs>
 
+    <!-- 4 Arcos Externos (Projetos Sazonais) -->
     <path d="M 0 -345 A 345 345 0 0 1 345 0 L 265 0 A 265 265 0 0 0 0 -265 Z" fill="#8FB0B5" opacity="0.88"/>
     <path d="M 345 0 A 345 345 0 0 1 0 345 L 0 265 A 265 265 0 0 0 265 0 Z" fill="#A9B5A8" opacity="0.88"/>
     <path d="M 0 345 A 345 345 0 0 1 -345 0 L -265 0 A 265 265 0 0 0 0 265 Z" fill="#D5B3AE" opacity="0.88"/>
     <path d="M -345 0 A 345 345 0 0 1 0 -345 L 0 -265 A 265 265 0 0 0 -265 0 Z" fill="#D4CFA9" opacity="0.88"/>
 
+    <!-- Textos Curvos dos 4 Quadrantes -->
     <text font-size="13.5" font-weight="bold" letter-spacing="1.8" fill="#1F2D30">
       <textPath href="#arcoEspaco" startOffset="50%" text-anchor="middle">COMO É QUE O ESPAÇO NOS SERVE</textPath>
     </text>
@@ -482,9 +500,11 @@ svg_mandala = """
       <textPath href="#arcoEvolucao" startOffset="50%" text-anchor="middle">COMO É QUE EVOLUÍMOS JUNTOS</textPath>
     </text>
 
+    <!-- Anel dos 12 Temas Mensais -->
     <circle cx="0" cy="0" r="265" fill="#F4F1EC" stroke="#5E564F" stroke-width="1.2"/>
     <circle cx="0" cy="0" r="222" fill="url(#troncoGrad)" stroke="#5E564F" stroke-width="1.5"/>
 
+    <!-- Anéis de Crescimento do Tronco -->
     <circle cx="0" cy="0" r="190" fill="none" stroke="#6E4E2E" stroke-width="0.9" opacity="0.55"/>
     <circle cx="0" cy="0" r="155" fill="none" stroke="#6E4E2E" stroke-width="1.1" opacity="0.5"/>
     <circle cx="0" cy="0" r="120" fill="none" stroke="#6E4E2E" stroke-width="0.8" opacity="0.55"/>
@@ -492,6 +512,7 @@ svg_mandala = """
     <circle cx="0" cy="0" r="50" fill="none" stroke="#6E4E2E" stroke-width="0.9" opacity="0.6"/>
     <circle cx="0" cy="0" r="22" fill="#C9A374" stroke="#6E4E2E" stroke-width="1.2"/>
 
+    <!-- 12 Divisões Radiais -->
     <g stroke="#4A3826" stroke-width="1" opacity="0.75">
       <line x1="0" y1="-22" x2="0" y2="-265"/>
       <line x1="11" y1="-19" x2="132.5" y2="-229.5"/>
@@ -507,30 +528,32 @@ svg_mandala = """
       <line x1="-11" y1="-19" x2="-132.5" y2="-229.5"/>
     </g>
 
-    <g font-size="11.5" font-weight="bold" fill="#2E2A27" text-anchor="middle">
-      <text x="63" y="-235" transform="rotate(-75 63 -235)">LAR</text>
-      <text x="172" y="-172" transform="rotate(-45 172 -172)">ENVOLVENTE</text>
-      <text x="235" y="-63" transform="rotate(-15 235 -63)">PERTENÇA</text>
+    <!-- Nomes dos 12 Meses Curvos ao Longo do Anel -->
+    <g font-size="10.5" font-weight="bold" letter-spacing="1.2" fill="#2E2A27">
+      <text><textPath href="#mesArc0" startOffset="50%" text-anchor="middle">LAR</textPath></text>
+      <text><textPath href="#mesArc1" startOffset="50%" text-anchor="middle">ENVOLVENTE</textPath></text>
+      <text><textPath href="#mesArc2" startOffset="50%" text-anchor="middle">PERTENÇA</textPath></text>
 
-      <text x="235" y="68" transform="rotate(15 235 68)">RITMOS</text>
-      <text x="172" y="178" transform="rotate(45 172 178)">RITUAIS</text>
-      <text x="63" y="242" transform="rotate(75 63 242)">CAPACIDADE</text>
+      <text><textPath href="#mesArc3" startOffset="50%" text-anchor="middle">RITMOS</textPath></text>
+      <text><textPath href="#mesArc4" startOffset="50%" text-anchor="middle">RITUAIS</textPath></text>
+      <text><textPath href="#mesArc5" startOffset="50%" text-anchor="middle">CAPACIDADE</textPath></text>
 
-      <text x="-63" y="242" transform="rotate(-75 -63 242)">LAÇOS</text>
-      <text x="-172" y="178" transform="rotate(-45 -172 178)">DESCANSO</text>
-      <text x="-235" y="68" transform="rotate(-15 -235 68)">CRIATIVIDADE</text>
+      <text><textPath href="#mesArc6" startOffset="50%" text-anchor="middle">LAÇOS</textPath></text>
+      <text><textPath href="#mesArc7" startOffset="50%" text-anchor="middle">DESCANSO</textPath></text>
+      <text><textPath href="#mesArc8" startOffset="50%" text-anchor="middle">CRIATIVIDADE</textPath></text>
 
-      <text x="-235" y="-63" transform="rotate(15 -235 -63)">RESILIÊNCIA</text>
-      <text x="-172" y="-172" transform="rotate(45 -172 -172)">CARÁCTER</text>
-      <text x="-63" y="-235" transform="rotate(75 -63 -235)">LEGADO</text>
+      <text><textPath href="#mesArc9" startOffset="50%" text-anchor="middle">RESILIÊNCIA</textPath></text>
+      <text><textPath href="#mesArc10" startOffset="50%" text-anchor="middle">CARÁCTER</textPath></text>
+      <text><textPath href="#mesArc11" startOffset="50%" text-anchor="middle">LEGADO</textPath></text>
     </g>
   </svg>
 </div>
 """
 
-# --- 9. NAVEGAÇÃO PRINCIPAL ---
-aba_mandala, aba_projetos, aba_mentoria, aba_info = st.tabs(
+# --- 9. NAVEGAÇÃO PRINCIPAL (COM SEPARADOR "BEM VINDAS" EM CIMA) ---
+aba_boas_vindas, aba_mandala, aba_projetos, aba_mentoria, aba_info = st.tabs(
     [
+        "🎬 Bem Vindas",
         "🌳 Ninho - Mensal",
         "🌱 Projetos Sazonais (4)",
         "🎥 Biblioteca de Mentoria",
@@ -538,20 +561,21 @@ aba_mandala, aba_projetos, aba_mentoria, aba_info = st.tabs(
     ]
 )
 
-with aba_mandala:
-    with st.expander("🎬 Vídeos de Boas-Vindas ao NINHO", expanded=True):
-        cols_bv = st.columns(len(VIDEOS_BOAS_VINDAS))
-        for idx_bv, bv in enumerate(VIDEOS_BOAS_VINDAS):
-            with cols_bv[idx_bv]:
-                st.markdown(f"**{bv['titulo']}**")
-                st.caption(bv["descricao"])
+with aba_boas_vindas:
+    st.subheader("Bem Vindas ao NINHO")
+    st.caption("Comece por aqui para conhecer o espaço e a dinâmica do programa.")
+    cols_bv = st.columns(len(VIDEOS_BOAS_VINDAS))
+    for idx_bv, bv in enumerate(VIDEOS_BOAS_VINDAS):
+        with cols_bv[idx_bv]:
+            with st.container(border=True):
+                st.markdown(f"### {bv['titulo']}")
+                st.write(bv["descricao"])
                 if bv.get("video_url"):
                     st.video(bv["video_url"])
                 else:
                     st.info("Cole o link do vídeo em `VIDEOS_BOAS_VINDAS`.")
 
-    st.divider()
-
+with aba_mandala:
     col_esq, col_dir = st.columns([1.15, 1])
 
     with col_esq:
@@ -595,7 +619,6 @@ with aba_mandala:
                 f"Faltam **{dias_restantes}** dia(s)."
             )
         else:
-            # Áudio / Vídeo Temático Mensal
             st.markdown("**🎧 Áudio / Conteúdo Temático Mensal**")
             if dados_mes.get("audio_url"):
                 if "youtu" in dados_mes["audio_url"] or "vimeo" in dados_mes["audio_url"]:
@@ -608,7 +631,6 @@ with aba_mandala:
             else:
                 st.info("Adicione o link em `audio_url` (ou um ficheiro <25MB em `conteudos/`).")
 
-            # PDF de Apoio
             st.markdown("**📄 Caderno PDF de Apoio**")
             if dados_mes.get("pdf_url"):
                 st.link_button(
