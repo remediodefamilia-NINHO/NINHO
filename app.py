@@ -1,6 +1,7 @@
 import calendar
 from datetime import date
 import os
+import re
 import streamlit as st
 import streamlit.components.v1 as components
 
@@ -14,14 +15,6 @@ st.set_page_config(
 st.markdown(
     """
     <style>
-	@media (max-width: 768px) {
-    .ninho-title {
-        font-size: 1.8rem !important;
-    }
-    iframe[title="streamlit_components_v1.html"] {
-        height: 360px !important;
-    }
-}
         .stApp {
             background-color: #F4F1EC;
             color: #3A3531;
@@ -78,6 +71,14 @@ st.markdown(
             font-size: 0.78rem;
             font-weight: 600;
         }
+        @media (max-width: 768px) {
+            .ninho-title {
+                font-size: 1.8rem !important;
+            }
+            iframe[title="streamlit_components_v1.html"] {
+                height: 360px !important;
+            }
+        }
     </style>
     """,
     unsafe_allow_html=True,
@@ -88,6 +89,37 @@ def ultimo_dia_do_mes(ano: int, mes: int) -> date:
     """Devolve o último dia do calendário para um dado ano e mês."""
     ultimo_dia = calendar.monthrange(ano, mes)[1]
     return date(ano, mes, ultimo_dia)
+
+
+def extrair_id_drive(url: str) -> str | None:
+    """Extrai o ID de um ficheiro do Google Drive a partir do link de partilha."""
+    if not url:
+        return None
+    padroes = [
+        r"/file/d/([a-zA-Z0-9_-]+)",
+        r"id=([a-zA-Z0-9_-]+)",
+    ]
+    for padrao in padroes:
+        match = re.search(padrao, url)
+        if match:
+            return match.group(1)
+    return None
+
+
+def link_stream_drive(url: str) -> str:
+    """Converte um link de partilha do Google Drive num URL direto para áudio/vídeo/PDF."""
+    file_id = extrair_id_drive(url)
+    if file_id:
+        return f"https://drive.google.com/uc?export=download&id={file_id}"
+    return url
+
+
+def link_preview_drive(url: str) -> str:
+    """Converte um link do Google Drive para pré-visualização no navegador."""
+    file_id = extrair_id_drive(url)
+    if file_id:
+        return f"https://drive.google.com/file/d/{file_id}/preview"
+    return url
 
 
 # --- 1. AUTENTICAÇÃO SIMPLES PARA CLIENTES TESTE ---
@@ -137,7 +169,8 @@ with st.sidebar:
     st.caption(f"Data ativa: **{data_ativa.strftime('%d/%m/%Y')}**")
 
 # --- 3. DADOS DOS 12 MESES (ABERTURA SEMPRE NO DIA 1) ---
-# Ajuste o ano/mês de abertura conforme o calendário real do seu ciclo de 12 meses.
+# Pode preencher "audio_url", "pdf_url" ou "video_url" com links do Google Drive / YouTube / Vimeo,
+# ou colocar ficheiros pequenos (<25MB) na pasta conteudos/ usando "audio", "pdf".
 MESES = [
     {
         "num": 1,
@@ -146,7 +179,9 @@ MESES = [
         "abre_em": date(2026, 11, 1),
         "resumo": "Criar um refúgio emocional e físico onde cada membro da família possa baixar a guarda.",
         "audio": "conteudos/mes_01_lar.mp3",
+        "audio_url": "https://youtu.be/_35gH9pZao4",
         "pdf": "conteudos/mes_01_lar.pdf",
+        "pdf_url": "https://drive.google.com/file/d/15YnG0VENNH1IeHZ3vSgLDtOo-TbGDxjw/view?usp=drive_link",
         "video": "",
     },
     {
@@ -156,7 +191,9 @@ MESES = [
         "abre_em": date(2026, 12, 1),
         "resumo": "Observar o ambiente que rodeia a casa, a luz, os sons e os estímulos do quotidiano.",
         "audio": "conteudos/mes_02_envolvente.mp3",
+        "audio_url": "https://youtu.be/Ur_83AGeCM4",
         "pdf": "conteudos/mes_02_envolvente.pdf",
+        "pdf_url": "https://drive.google.com/file/d/1jf5IS4mkvWwybkp_jQWngaBKJcsmh93x/view?usp=drive_link",
         "video": "",
     },
     {
@@ -166,7 +203,9 @@ MESES = [
         "abre_em": date(2027, 1, 1),
         "resumo": "Cultivar o sentimento de fazer parte, ter lugar à mesa e ser ouvido na família.",
         "audio": "conteudos/mes_03_pertenca.mp3",
+        "audio_url": "",
         "pdf": "conteudos/mes_03_pertenca.pdf",
+        "pdf_url": "",
         "video": "",
     },
     {
@@ -176,7 +215,9 @@ MESES = [
         "abre_em": date(2027, 2, 1),
         "resumo": "Encontrar cadências naturais entre movimento e pausa ao longo do dia e da semana.",
         "audio": "conteudos/mes_04_ritmos.mp3",
+        "audio_url": "",
         "pdf": "conteudos/mes_04_ritmos.pdf",
+        "pdf_url": "",
         "video": "",
     },
     {
@@ -186,7 +227,9 @@ MESES = [
         "abre_em": date(2027, 3, 1),
         "resumo": "Pequenos gestos repetidos que dão previsibilidade, segurança e ligação afetiva.",
         "audio": "conteudos/mes_05_rituais.mp3",
+        "audio_url": "",
         "pdf": "conteudos/mes_05_rituais.pdf",
+        "pdf_url": "",
         "video": "",
     },
     {
@@ -196,7 +239,9 @@ MESES = [
         "abre_em": date(2027, 4, 1),
         "resumo": "Ajustar expectativas ao tempo real da família e reconhecer o que cabe em cada fase.",
         "audio": "conteudos/mes_06_capacidade.mp3",
+        "audio_url": "",
         "pdf": "conteudos/mes_06_capacidade.pdf",
+        "pdf_url": "",
         "video": "",
     },
     {
@@ -206,7 +251,9 @@ MESES = [
         "abre_em": date(2027, 5, 1),
         "resumo": "Cuidar dos vínculos entre adultos e crianças, irmãos e rede próxima sem desgaste.",
         "audio": "conteudos/mes_07_lacos.mp3",
+        "audio_url": "",
         "pdf": "conteudos/mes_07_lacos.pdf",
+        "pdf_url": "",
         "video": "",
     },
     {
@@ -216,7 +263,9 @@ MESES = [
         "abre_em": date(2027, 6, 1),
         "resumo": "Recuperar energia verdadeira — não apenas parar de fazer, mas repor vitalidade.",
         "audio": "conteudos/mes_08_descanso.mp3",
+        "audio_url": "",
         "pdf": "conteudos/mes_08_descanso.pdf",
+        "pdf_url": "",
         "video": "",
     },
     {
@@ -226,7 +275,9 @@ MESES = [
         "abre_em": date(2027, 7, 1),
         "resumo": "Abrir espaço para o jogo livre, a imaginação e soluções vivas no dia a dia.",
         "audio": "conteudos/mes_09_criatividade.mp3",
+        "audio_url": "",
         "pdf": "conteudos/mes_09_criatividade.pdf",
+        "pdf_url": "",
         "video": "",
     },
     {
@@ -236,7 +287,9 @@ MESES = [
         "abre_em": date(2027, 8, 1),
         "resumo": "Atravessar tempestades, frustrações e mudanças sem perder a bússola relacional.",
         "audio": "conteudos/mes_10_resiliencia.mp3",
+        "audio_url": "",
         "pdf": "conteudos/mes_10_resiliencia.pdf",
+        "pdf_url": "",
         "video": "",
     },
     {
@@ -246,7 +299,9 @@ MESES = [
         "abre_em": date(2027, 9, 1),
         "resumo": "Acompanhar a formação da integridade, empatia e responsabilidade em cada criança.",
         "audio": "conteudos/mes_11_caracter.mp3",
+        "audio_url": "",
         "pdf": "conteudos/mes_11_caracter.pdf",
+        "pdf_url": "",
         "video": "",
     },
     {
@@ -256,7 +311,9 @@ MESES = [
         "abre_em": date(2027, 10, 1),
         "resumo": "Integrar o caminho percorrido no ano e definir o que fica como semente para o futuro.",
         "audio": "conteudos/mes_12_legado.mp3",
+        "audio_url": "",
         "pdf": "conteudos/mes_12_legado.pdf",
+        "pdf_url": "",
         "video": "",
     },
 ]
@@ -266,7 +323,7 @@ PROJETOS_SAZONAIS = {
     "COMO É QUE O ESPAÇO NOS SERVE": {
         "meses": "Meses 1 a 3 · Lar, Envolvente e Pertença",
         "abre_em": date(2026, 11, 1),
-        "fecha_em": ultimo_dia_do_mes(2027, 1),  # Fecha no último dia de janeiro de 2027
+        "fecha_em": ultimo_dia_do_mes(2027, 1),
         "proposta": "Mapear os cantos da casa e da rotina envolvente e escolher uma transformação prática que aumente a calma e a pertença.",
         "passos": [
             "Fotografar ou desenhar o cantinho de chegada a casa e o espaço de refeições.",
@@ -277,7 +334,7 @@ PROJETOS_SAZONAIS = {
     "COMO É QUE O TEMPO NOS SERVE": {
         "meses": "Meses 4 a 6 · Ritmos, Rituais e Capacidade",
         "abre_em": date(2027, 2, 1),
-        "fecha_em": ultimo_dia_do_mes(2027, 4),  # Fecha no último dia de abril de 2027
+        "fecha_em": ultimo_dia_do_mes(2027, 4),
         "proposta": "Desenhar um ritmo semanal leve e 2 rituais de transição (manhã e fim de dia) ajustados à capacidade real da família.",
         "passos": [
             "Listar os momentos de maior pressa ou tensão ao longo da semana.",
@@ -288,7 +345,7 @@ PROJETOS_SAZONAIS = {
     "COMO É QUE A ENERGIA NOS SERVE": {
         "meses": "Meses 7 a 9 · Laços, Descanso e Criatividade",
         "abre_em": date(2027, 5, 1),
-        "fecha_em": ultimo_dia_do_mes(2027, 7),  # Fecha no último dia de julho de 2027
+        "fecha_em": ultimo_dia_do_mes(2027, 7),
         "proposta": "Construir um plano de reposição energética onde descanso, vínculos e brincadeira criativa tenham lugar protegido.",
         "passos": [
             "Identificar o que drena e o que nutre a energia de cada adulto e criança.",
@@ -299,7 +356,7 @@ PROJETOS_SAZONAIS = {
     "COMO É QUE EVOLUÍMOS JUNTOS": {
         "meses": "Meses 10 a 12 · Resiliência, Carácter e Legado",
         "abre_em": date(2027, 8, 1),
-        "fecha_em": ultimo_dia_do_mes(2027, 10),  # Fecha no último dia de outubro de 2027
+        "fecha_em": ultimo_dia_do_mes(2027, 10),
         "proposta": "Consolidar o percurso anual num registo de memória familiar (caderno, linha do tempo ou carta) que celebre o crescimento conjunto.",
         "passos": [
             "Rever os anéis percorridos nos 12 meses e escolher 3 momentos marcantes.",
@@ -311,27 +368,23 @@ PROJETOS_SAZONAIS = {
 
 SESSOES_MENTORIA = [
     {
-        "titulo": "Sessão ao Vivo #01 · Espaço, Limites e Sobrecarga",
+        "titulo": "Sessão de Boas Vindas",
         "data": "Outubro 2026",
         "tema": "Espaço",
-        "video_url": "",
-        "resumo": "Conversa sobre como organizar a casa sem rigidez e responder a pedidos constantes de atenção.",
-        "marcas": [
-            "04:15 — Como reorganizar a entrada de casa para diminuir a pressa",
-            "19:40 — Quando a casa parece pequena para tanta energia",
-            "37:10 — Pergunta de cliente: lidar com brinquedos espalhados ao fim do dia",
+        "video_url": "https://drive.google.com/file/d/1XTjAwHFhuucwQaNfsyccBEs0_eaQYnXs/view?usp=drive_link",
+        "resumo": "Bem Vindas ao NINHO 2026.",
         ],
     },
     {
-        "titulo": "Sessão ao Vivo #02 · Rotinas Flexíveis e Transições",
+        "titulo": "Sessão ao Vivo #01 - Lar",
         "data": "Novembro 2026",
         "tema": "Tempo",
-        "video_url": "",
+        "video_url": "https://drive.google.com/file/d/1dFi8xnfE10Xqo5LgSIhIR2tBgQL9a9qH/view?usp=drive_link",
         "resumo": "Como criar transições suaves entre atividades sem entrar em conflito diário.",
         "marcas": [
-            "06:00 — Diferença entre horário rígido e ritmo orgânico",
-            "22:50 — Rituais de fim de tarde quando os adultos chegam exaustos",
-            "41:30 — Pergunta de cliente: recusas na hora de dormir e do banho",
+            "06:00 — teste 1 - Brincadeira independente",
+            "22:50 — teste2 - ",
+            "41:30 — teste 3 -",
         ],
     },
 ]
@@ -354,10 +407,10 @@ with col_h2:
         st.session_state.autenticado = False
         st.rerun()
 
-# --- 6. MANDALA SVG ---
+# --- 6. MANDALA SVG COM TEXTOS CURVOS NOS 4 ARCOS EXTERNOS ---
 svg_mandala = """
 <div style="display:flex; justify-content:center; align-items:center; width:100%;">
-  <svg viewBox="-340 -340 680 680" width="100%" style="max-width:520px; height:auto; font-family:Georgia, serif;">
+  <svg viewBox="-375 -375 750 750" width="100%" style="max-width:560px; height:auto; font-family:Georgia, serif;">
     <defs>
       <radialGradient id="troncoGrad" cx="50%" cy="50%" r="50%">
         <stop offset="0%" stop-color="#D9BA92"/>
@@ -365,21 +418,39 @@ svg_mandala = """
         <stop offset="88%" stop-color="#B18758"/>
         <stop offset="100%" stop-color="#7B5938"/>
       </radialGradient>
+
+      <!-- Caminhos curvos nos 4 quadrantes externos (raio 318) -->
+      <path id="arcoEspaco" d="M 30 -316.6 A 318 318 0 0 1 316.6 30" fill="none"/>
+      <path id="arcoTempo" d="M 316.6 30 A 318 318 0 0 1 30 316.6" fill="none"/>
+      <path id="arcoEnergia" d="M -30 316.6 A 318 318 0 0 1 -316.6 30" fill="none"/>
+      <path id="arcoEvolucao" d="M -316.6 -30 A 318 318 0 0 1 -30 -316.6" fill="none"/>
     </defs>
 
-    <path d="M 0 -315 A 315 315 0 0 1 315 0 L 265 0 A 265 265 0 0 0 0 -265 Z" fill="#8FB0B5" opacity="0.85"/>
-    <path d="M 315 0 A 315 315 0 0 1 0 315 L 0 265 A 265 265 0 0 0 265 0 Z" fill="#A9B5A8" opacity="0.85"/>
-    <path d="M 0 315 A 315 315 0 0 1 -315 0 L -265 0 A 265 265 0 0 0 0 265 Z" fill="#D5B3AE" opacity="0.85"/>
-    <path d="M -315 0 A 315 315 0 0 1 0 -315 L 0 -265 A 265 265 0 0 0 -265 0 Z" fill="#D4CFA9" opacity="0.85"/>
+    <!-- 4 Arcos Externos (Projetos Sazonais) -->
+    <path d="M 0 -345 A 345 345 0 0 1 345 0 L 265 0 A 265 265 0 0 0 0 -265 Z" fill="#8FB0B5" opacity="0.88"/>
+    <path d="M 345 0 A 345 345 0 0 1 0 345 L 0 265 A 265 265 0 0 0 265 0 Z" fill="#A9B5A8" opacity="0.88"/>
+    <path d="M 0 345 A 345 345 0 0 1 -345 0 L -265 0 A 265 265 0 0 0 0 265 Z" fill="#D5B3AE" opacity="0.88"/>
+    <path d="M -345 0 A 345 345 0 0 1 0 -345 L 0 -265 A 265 265 0 0 0 -265 0 Z" fill="#D4CFA9" opacity="0.88"/>
 
-    <text x="155" y="-175" text-anchor="middle" font-size="13" font-weight="bold" fill="#233134" transform="rotate(45 155 -175)">COMO É QUE O ESPAÇO NOS SERVE</text>
-    <text x="175" y="155" text-anchor="middle" font-size="13" font-weight="bold" fill="#263026" transform="rotate(-45 175 155)">COMO É QUE O TEMPO NOS SERVE</text>
-    <text x="-155" y="175" text-anchor="middle" font-size="13" font-weight="bold" fill="#3B2523" transform="rotate(45 -155 175)">COMO É QUE A ENERGIA NOS SERVE</text>
-    <text x="-175" y="-155" text-anchor="middle" font-size="13" font-weight="bold" fill="#36331E" transform="rotate(-45 -175 -155)">COMO É QUE EVOLUÍMOS JUNTOS</text>
+    <!-- Textos Curvos dos 4 Quadrantes -->
+    <text font-size="13.5" font-weight="bold" letter-spacing="1.8" fill="#1F2D30">
+      <textPath href="#arcoEspaco" startOffset="50%" text-anchor="middle">COMO É QUE O ESPAÇO NOS SERVE</textPath>
+    </text>
+    <text font-size="13.5" font-weight="bold" letter-spacing="1.8" fill="#232D23">
+      <textPath href="#arcoTempo" startOffset="50%" text-anchor="middle">COMO É QUE O TEMPO NOS SERVE</textPath>
+    </text>
+    <text font-size="13.5" font-weight="bold" letter-spacing="1.8" fill="#3B2320">
+      <textPath href="#arcoEnergia" startOffset="50%" text-anchor="middle">COMO É QUE A ENERGIA NOS SERVE</textPath>
+    </text>
+    <text font-size="13.5" font-weight="bold" letter-spacing="1.8" fill="#34301B">
+      <textPath href="#arcoEvolucao" startOffset="50%" text-anchor="middle">COMO É QUE EVOLUÍMOS JUNTOS</textPath>
+    </text>
 
+    <!-- Anel dos 12 Temas Mensais -->
     <circle cx="0" cy="0" r="265" fill="#F4F1EC" stroke="#5E564F" stroke-width="1.2"/>
     <circle cx="0" cy="0" r="222" fill="url(#troncoGrad)" stroke="#5E564F" stroke-width="1.5"/>
 
+    <!-- Anéis de Crescimento do Tronco -->
     <circle cx="0" cy="0" r="190" fill="none" stroke="#6E4E2E" stroke-width="0.9" opacity="0.55"/>
     <circle cx="0" cy="0" r="155" fill="none" stroke="#6E4E2E" stroke-width="1.1" opacity="0.5"/>
     <circle cx="0" cy="0" r="120" fill="none" stroke="#6E4E2E" stroke-width="0.8" opacity="0.55"/>
@@ -387,6 +458,7 @@ svg_mandala = """
     <circle cx="0" cy="0" r="50" fill="none" stroke="#6E4E2E" stroke-width="0.9" opacity="0.6"/>
     <circle cx="0" cy="0" r="22" fill="#C9A374" stroke="#6E4E2E" stroke-width="1.2"/>
 
+    <!-- 12 Divisões Radiais -->
     <g stroke="#4A3826" stroke-width="1" opacity="0.75">
       <line x1="0" y1="-22" x2="0" y2="-265"/>
       <line x1="11" y1="-19" x2="132.5" y2="-229.5"/>
@@ -402,6 +474,7 @@ svg_mandala = """
       <line x1="-11" y1="-19" x2="-132.5" y2="-229.5"/>
     </g>
 
+    <!-- Nomes dos 12 Meses no Anel Branco -->
     <g font-size="11.5" font-weight="bold" fill="#2E2A27" text-anchor="middle">
       <text x="63" y="-235" transform="rotate(-75 63 -235)">LAR</text>
       <text x="172" y="-172" transform="rotate(-45 172 -172)">ENVOLVENTE</text>
@@ -437,7 +510,7 @@ with aba_mandala:
     col_esq, col_dir = st.columns([1.15, 1])
 
     with col_esq:
-        components.html(svg_mandala, height=535)
+        components.html(svg_mandala, height=565)
 
     with col_dir:
         opcoes_meses = [
@@ -477,14 +550,25 @@ with aba_mandala:
                 f"Faltam **{dias_restantes}** dia(s)."
             )
         else:
+            # Áudio Mensal (Google Drive / link direto ou ficheiro local)
             st.markdown("**🎧 Áudio Temático Mensal**")
-            if os.path.exists(dados_mes["audio"]):
+            if dados_mes.get("audio_url"):
+                st.audio(link_stream_drive(dados_mes["audio_url"]))
+                st.link_button("Abrir áudio no Google Drive", dados_mes["audio_url"])
+            elif os.path.exists(dados_mes["audio"]):
                 st.audio(dados_mes["audio"])
             else:
-                st.info(f"Coloque o ficheiro em `{dados_mes['audio']}` para ativar a reprodução aqui.")
+                st.info("Adicione o link do MP3 do Google Drive em `audio_url` (ou um ficheiro <25MB em `conteudos/`).")
 
+            # PDF de Apoio (Google Drive ou ficheiro local)
             st.markdown("**📄 Caderno PDF de Apoio**")
-            if os.path.exists(dados_mes["pdf"]):
+            if dados_mes.get("pdf_url"):
+                st.link_button(
+                    f"Abrir / Descarregar PDF · {dados_mes['tema']}",
+                    dados_mes["pdf_url"],
+                    use_container_width=True,
+                )
+            elif os.path.exists(dados_mes["pdf"]):
                 with open(dados_mes["pdf"], "rb") as f_pdf:
                     st.download_button(
                         label=f"Descarregar PDF · {dados_mes['tema']}",
@@ -494,9 +578,9 @@ with aba_mandala:
                         use_container_width=True,
                     )
             else:
-                st.info(f"Coloque o ficheiro em `{dados_mes['pdf']}` para disponibilizar o download.")
+                st.info("Adicione o link do PDF do Google Drive em `pdf_url` (ou um ficheiro <25MB em `conteudos/`).")
 
-            if dados_mes["video"]:
+            if dados_mes.get("video"):
                 st.markdown("**🎬 Vídeo de Apoio**")
                 st.video(dados_mes["video"])
 
