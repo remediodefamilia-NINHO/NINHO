@@ -168,9 +168,22 @@ with st.sidebar:
         data_ativa = hoje_real
     st.caption(f"Data ativa: **{data_ativa.strftime('%d/%m/%Y')}**")
 
-# --- 3. DADOS DOS 12 MESES (ABERTURA SEMPRE NO DIA 1) ---
-# Pode preencher "audio_url", "pdf_url" ou "video_url" com links do Google Drive / YouTube / Vimeo,
-# ou colocar ficheiros pequenos (<25MB) na pasta conteudos/ usando "audio", "pdf".
+# --- 3. VÍDEOS DE BOAS-VINDAS ---
+# Cole aqui os links dos vídeos de boas-vindas (ex.: "Bem Vindas ao NINHO!" e "Como funciona o NINHO?").
+VIDEOS_BOAS_VINDAS = [
+    {
+        "titulo": "Bem Vindas ao NINHO!",
+        "descricao": "Chegada ao programa e ao espírito de cuidado em família.",
+        "video_url": "",
+    },
+    {
+        "titulo": "Como funciona o NINHO?",
+        "descricao": "Como navegar na mandala, nos temas mensais, nos projetos trimestrais e na mentoria.",
+        "video_url": "",
+    },
+]
+
+# --- 4. DADOS DOS 12 MESES (ABERTURA SEMPRE NO DIA 1) ---
 MESES = [
     {
         "num": 1,
@@ -318,17 +331,23 @@ MESES = [
     },
 ]
 
-# --- 4. PROJETOS SAZONAIS (ABREM NO DIA 1 E FECHAM NO ÚLTIMO DIA DO MÊS TRIMESTRAL) ---
+# --- 5. PROJETOS SAZONAIS / TRIMESTRAIS ---
+# Abrem no dia 1 e fecham no último dia do mês trimestral.
+# Cada projeto tem: video_url, audio_url, pdf_url e checklist_semanal.
 PROJETOS_SAZONAIS = {
     "COMO É QUE O ESPAÇO NOS SERVE": {
         "meses": "Meses 1 a 3 · Lar, Envolvente e Pertença",
         "abre_em": date(2026, 11, 1),
         "fecha_em": ultimo_dia_do_mes(2027, 1),
         "proposta": "Mapear os cantos da casa e da rotina envolvente e escolher uma transformação prática que aumente a calma e a pertença.",
-        "passos": [
-            "Fotografar ou desenhar o cantinho de chegada a casa e o espaço de refeições.",
-            "Identificar 2 estímulos que sobrecarregam o ambiente e reduzir 1 esta semana.",
-            "Partilhar na sessão de mentoria o que mudou na dinâmica familiar.",
+        "video_url": "",
+        "audio_url": "",
+        "pdf_url": "",
+        "checklist_semanal": [
+            "Semana 1 · Fotografar ou desenhar o cantinho de chegada a casa e o espaço de refeições.",
+            "Semana 2 · Identificar 2 estímulos que sobrecarregam o ambiente e reduzir 1 esta semana.",
+            "Semana 3 · Ajustar um detalhe prático de acolhimento no espaço familiar.",
+            "Semana 4 · Partilhar na sessão de mentoria o que mudou na dinâmica familiar.",
         ],
     },
     "COMO É QUE O TEMPO NOS SERVE": {
@@ -336,10 +355,14 @@ PROJETOS_SAZONAIS = {
         "abre_em": date(2027, 2, 1),
         "fecha_em": ultimo_dia_do_mes(2027, 4),
         "proposta": "Desenhar um ritmo semanal leve e 2 rituais de transição (manhã e fim de dia) ajustados à capacidade real da família.",
-        "passos": [
-            "Listar os momentos de maior pressa ou tensão ao longo da semana.",
-            "Criar um ritual simples de 5 minutos para a transição mais difícil.",
-            "Avaliar ao fim de 3 semanas o que aliviou o cansaço.",
+        "video_url": "",
+        "audio_url": "",
+        "pdf_url": "",
+        "checklist_semanal": [
+            "Semana 1 · Listar os momentos de maior pressa ou tensão ao longo da semana.",
+            "Semana 2 · Criar um ritual simples de 5 minutos para a transição mais difícil.",
+            "Semana 3 · Ajustar compromissos ao tempo e capacidade real da família.",
+            "Semana 4 · Avaliar ao fim de 3 semanas o que aliviou o cansaço.",
         ],
     },
     "COMO É QUE A ENERGIA NOS SERVE": {
@@ -347,10 +370,14 @@ PROJETOS_SAZONAIS = {
         "abre_em": date(2027, 5, 1),
         "fecha_em": ultimo_dia_do_mes(2027, 7),
         "proposta": "Construir um plano de reposição energética onde descanso, vínculos e brincadeira criativa tenham lugar protegido.",
-        "passos": [
-            "Identificar o que drena e o que nutre a energia de cada adulto e criança.",
-            "Reservar blocos curtos de descanso real e convite criativo sem ecrãs.",
-            "Ajustar fronteiras para proteger a energia familiar.",
+        "video_url": "",
+        "audio_url": "",
+        "pdf_url": "",
+        "checklist_semanal": [
+            "Semana 1 · Identificar o que drena e o que nutre a energia de cada adulto e criança.",
+            "Semana 2 · Reservar blocos curtos de descanso real sem ecrãs.",
+            "Semana 3 · Propor um convite de brincadeira ou criação livre.",
+            "Semana 4 · Ajustar fronteiras para proteger a energia familiar.",
         ],
     },
     "COMO É QUE EVOLUÍMOS JUNTOS": {
@@ -358,14 +385,19 @@ PROJETOS_SAZONAIS = {
         "abre_em": date(2027, 8, 1),
         "fecha_em": ultimo_dia_do_mes(2027, 10),
         "proposta": "Consolidar o percurso anual num registo de memória familiar (caderno, linha do tempo ou carta) que celebre o crescimento conjunto.",
-        "passos": [
-            "Rever os anéis percorridos nos 12 meses e escolher 3 momentos marcantes.",
-            "Escrever uma síntese ou carta sobre o que a família aprendeu a atravessar.",
-            "Definir uma intenção serena para o novo ciclo.",
+        "video_url": "",
+        "audio_url": "",
+        "pdf_url": "",
+        "checklist_semanal": [
+            "Semana 1 · Rever os anéis percorridos nos 12 meses e escolher 3 momentos marcantes.",
+            "Semana 2 · Conversar em família sobre o que aprenderam a atravessar.",
+            "Semana 3 · Escrever uma síntese ou carta sobre o crescimento conjunto.",
+            "Semana 4 · Definir uma intenção serena para o novo ciclo.",
         ],
     },
 }
 
+# --- 6. SESSÕES AO VIVO / BIBLIOTECA DE MENTORIA ---
 SESSOES_MENTORIA = [
     {
         "titulo": "Sessão de Boas Vindas",
@@ -373,7 +405,7 @@ SESSOES_MENTORIA = [
         "tema": "Espaço",
         "video_url": "https://drive.google.com/file/d/1XTjAwHFhuucwQaNfsyccBEs0_eaQYnXs/view?usp=drive_link",
         "resumo": "Bem Vindas ao NINHO 2026.",
-        ],
+        "marcas": [],
     },
     {
         "titulo": "Sessão ao Vivo #01 - Lar",
@@ -389,7 +421,7 @@ SESSOES_MENTORIA = [
     },
 ]
 
-# --- 5. CABEÇALHO ---
+# --- 7. CABEÇALHO ---
 col_h1, col_h2 = st.columns([5, 1])
 with col_h1:
     st.markdown(
@@ -407,7 +439,7 @@ with col_h2:
         st.session_state.autenticado = False
         st.rerun()
 
-# --- 6. MANDALA SVG COM TEXTOS CURVOS NOS 4 ARCOS EXTERNOS ---
+# --- 8. MANDALA SVG COM TEXTOS CURVOS NOS 4 ARCOS EXTERNOS ---
 svg_mandala = """
 <div style="display:flex; justify-content:center; align-items:center; width:100%;">
   <svg viewBox="-375 -375 750 750" width="100%" style="max-width:560px; height:auto; font-family:Georgia, serif;">
@@ -419,20 +451,17 @@ svg_mandala = """
         <stop offset="100%" stop-color="#7B5938"/>
       </radialGradient>
 
-      <!-- Caminhos curvos nos 4 quadrantes externos (raio 318) -->
       <path id="arcoEspaco" d="M 30 -316.6 A 318 318 0 0 1 316.6 30" fill="none"/>
       <path id="arcoTempo" d="M 316.6 30 A 318 318 0 0 1 30 316.6" fill="none"/>
       <path id="arcoEnergia" d="M -30 316.6 A 318 318 0 0 1 -316.6 30" fill="none"/>
       <path id="arcoEvolucao" d="M -316.6 -30 A 318 318 0 0 1 -30 -316.6" fill="none"/>
     </defs>
 
-    <!-- 4 Arcos Externos (Projetos Sazonais) -->
     <path d="M 0 -345 A 345 345 0 0 1 345 0 L 265 0 A 265 265 0 0 0 0 -265 Z" fill="#8FB0B5" opacity="0.88"/>
     <path d="M 345 0 A 345 345 0 0 1 0 345 L 0 265 A 265 265 0 0 0 265 0 Z" fill="#A9B5A8" opacity="0.88"/>
     <path d="M 0 345 A 345 345 0 0 1 -345 0 L -265 0 A 265 265 0 0 0 0 265 Z" fill="#D5B3AE" opacity="0.88"/>
     <path d="M -345 0 A 345 345 0 0 1 0 -345 L 0 -265 A 265 265 0 0 0 -265 0 Z" fill="#D4CFA9" opacity="0.88"/>
 
-    <!-- Textos Curvos dos 4 Quadrantes -->
     <text font-size="13.5" font-weight="bold" letter-spacing="1.8" fill="#1F2D30">
       <textPath href="#arcoEspaco" startOffset="50%" text-anchor="middle">COMO É QUE O ESPAÇO NOS SERVE</textPath>
     </text>
@@ -446,11 +475,9 @@ svg_mandala = """
       <textPath href="#arcoEvolucao" startOffset="50%" text-anchor="middle">COMO É QUE EVOLUÍMOS JUNTOS</textPath>
     </text>
 
-    <!-- Anel dos 12 Temas Mensais -->
     <circle cx="0" cy="0" r="265" fill="#F4F1EC" stroke="#5E564F" stroke-width="1.2"/>
     <circle cx="0" cy="0" r="222" fill="url(#troncoGrad)" stroke="#5E564F" stroke-width="1.5"/>
 
-    <!-- Anéis de Crescimento do Tronco -->
     <circle cx="0" cy="0" r="190" fill="none" stroke="#6E4E2E" stroke-width="0.9" opacity="0.55"/>
     <circle cx="0" cy="0" r="155" fill="none" stroke="#6E4E2E" stroke-width="1.1" opacity="0.5"/>
     <circle cx="0" cy="0" r="120" fill="none" stroke="#6E4E2E" stroke-width="0.8" opacity="0.55"/>
@@ -458,7 +485,6 @@ svg_mandala = """
     <circle cx="0" cy="0" r="50" fill="none" stroke="#6E4E2E" stroke-width="0.9" opacity="0.6"/>
     <circle cx="0" cy="0" r="22" fill="#C9A374" stroke="#6E4E2E" stroke-width="1.2"/>
 
-    <!-- 12 Divisões Radiais -->
     <g stroke="#4A3826" stroke-width="1" opacity="0.75">
       <line x1="0" y1="-22" x2="0" y2="-265"/>
       <line x1="11" y1="-19" x2="132.5" y2="-229.5"/>
@@ -474,7 +500,6 @@ svg_mandala = """
       <line x1="-11" y1="-19" x2="-132.5" y2="-229.5"/>
     </g>
 
-    <!-- Nomes dos 12 Meses no Anel Branco -->
     <g font-size="11.5" font-weight="bold" fill="#2E2A27" text-anchor="middle">
       <text x="63" y="-235" transform="rotate(-75 63 -235)">LAR</text>
       <text x="172" y="-172" transform="rotate(-45 172 -172)">ENVOLVENTE</text>
@@ -496,7 +521,7 @@ svg_mandala = """
 </div>
 """
 
-# --- 7. NAVEGAÇÃO PRINCIPAL ---
+# --- 9. NAVEGAÇÃO PRINCIPAL ---
 aba_mandala, aba_projetos, aba_mentoria, aba_info = st.tabs(
     [
         "🌳 Mandala & Conteúdos Mensais",
@@ -507,6 +532,19 @@ aba_mandala, aba_projetos, aba_mentoria, aba_info = st.tabs(
 )
 
 with aba_mandala:
+    with st.expander("🎬 Vídeos de Boas-Vindas ao NINHO", expanded=True):
+        cols_bv = st.columns(len(VIDEOS_BOAS_VINDAS))
+        for idx_bv, bv in enumerate(VIDEOS_BOAS_VINDAS):
+            with cols_bv[idx_bv]:
+                st.markdown(f"**{bv['titulo']}**")
+                st.caption(bv["descricao"])
+                if bv.get("video_url"):
+                    st.video(bv["video_url"])
+                else:
+                    st.info("Cole o link do vídeo em `VIDEOS_BOAS_VINDAS`.")
+
+    st.divider()
+
     col_esq, col_dir = st.columns([1.15, 1])
 
     with col_esq:
@@ -550,17 +588,20 @@ with aba_mandala:
                 f"Faltam **{dias_restantes}** dia(s)."
             )
         else:
-            # Áudio Mensal (Google Drive / link direto ou ficheiro local)
-            st.markdown("**🎧 Áudio Temático Mensal**")
+            # Áudio / Vídeo Temático Mensal
+            st.markdown("**🎧 Áudio / Conteúdo Temático Mensal**")
             if dados_mes.get("audio_url"):
-                st.audio(link_stream_drive(dados_mes["audio_url"]))
-                st.link_button("Abrir áudio no Google Drive", dados_mes["audio_url"])
+                if "youtu" in dados_mes["audio_url"] or "vimeo" in dados_mes["audio_url"]:
+                    st.video(dados_mes["audio_url"])
+                else:
+                    st.audio(link_stream_drive(dados_mes["audio_url"]))
+                    st.link_button("Abrir no Google Drive", dados_mes["audio_url"])
             elif os.path.exists(dados_mes["audio"]):
                 st.audio(dados_mes["audio"])
             else:
-                st.info("Adicione o link do MP3 do Google Drive em `audio_url` (ou um ficheiro <25MB em `conteudos/`).")
+                st.info("Adicione o link em `audio_url` (ou um ficheiro <25MB em `conteudos/`).")
 
-            # PDF de Apoio (Google Drive ou ficheiro local)
+            # PDF de Apoio
             st.markdown("**📄 Caderno PDF de Apoio**")
             if dados_mes.get("pdf_url"):
                 st.link_button(
@@ -628,9 +669,35 @@ with aba_projetos:
             f"A janela deste projeto sazonal fechou no último dia do mês (**{fecha.strftime('%d/%m/%Y')}**)."
         )
     else:
-        st.markdown("**Passos sugeridos enquanto o projeto está aberto:**")
-        for passo in proj["passos"]:
-            st.markdown(f"* {passo}")
+        if proj.get("video_url"):
+            st.markdown("**🎬 Vídeo de Introdução ao Projeto**")
+            st.video(proj["video_url"])
+
+        c_p1, c_p2 = st.columns(2)
+        with c_p1:
+            st.markdown("**🎧 Áudio do Projeto Trimestral**")
+            if proj.get("audio_url"):
+                if "youtu" in proj["audio_url"] or "vimeo" in proj["audio_url"]:
+                    st.video(proj["audio_url"])
+                else:
+                    st.audio(link_stream_drive(proj["audio_url"]))
+                    st.link_button("Abrir áudio no Google Drive", proj["audio_url"])
+            else:
+                st.info("Cole o link do áudio do projeto em `audio_url`.")
+        with c_p2:
+            st.markdown("**📄 PDF / Guia do Projeto Trimestral**")
+            if proj.get("pdf_url"):
+                st.link_button(
+                    "Abrir / Descarregar PDF do Projeto",
+                    proj["pdf_url"],
+                    use_container_width=True,
+                )
+            else:
+                st.info("Cole o link do PDF do projeto em `pdf_url`.")
+
+        st.markdown("**✅ Checklist Semanal do Projeto:**")
+        for idx_chk, item in enumerate(proj.get("checklist_semanal", [])):
+            st.checkbox(item, key=f"chk_{trimestre_sel}_{idx_chk}")
 
 with aba_mentoria:
     st.subheader("Biblioteca de Gravações · Sessões ao Vivo")
@@ -640,7 +707,8 @@ with aba_mentoria:
     ).strip().lower()
 
     for sessao in SESSOES_MENTORIA:
-        texto_busca = f"{sessao['titulo']} {sessao['tema']} {sessao['resumo']} {' '.join(sessao['marcas'])}".lower()
+        marcas = sessao.get("marcas", [])
+        texto_busca = f"{sessao['titulo']} {sessao['tema']} {sessao['resumo']} {' '.join(marcas)}".lower()
         if termo and termo not in texto_busca:
             continue
 
@@ -648,13 +716,18 @@ with aba_mentoria:
             st.markdown(f"### {sessao['titulo']}")
             st.caption(f"{sessao['data']} · Eixo: {sessao['tema']}")
             st.write(sessao["resumo"])
-            if sessao["video_url"]:
-                st.video(sessao["video_url"])
+            if sessao.get("video_url"):
+                if "drive.google.com" in sessao["video_url"]:
+                    components.iframe(link_preview_drive(sessao["video_url"]), height=360)
+                    st.link_button("Abrir gravação no Google Drive", sessao["video_url"])
+                else:
+                    st.video(sessao["video_url"])
             else:
                 st.info("Adicione o link do vídeo em `video_url` dentro de `SESSOES_MENTORIA`.")
-            st.markdown("**Momentos-chave e perguntas respondidas:**")
-            for marca in sessao["marcas"]:
-                st.markdown(f"* {marca}")
+            if marcas:
+                st.markdown("**Momentos-chave e perguntas respondidas:**")
+                for marca in marcas:
+                    st.markdown(f"* {marca}")
 
 with aba_info:
     st.subheader("Modalidades e Estrutura do Programa NINHO")
