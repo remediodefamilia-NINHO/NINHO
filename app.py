@@ -1,0 +1,590 @@
+import calendar
+from datetime import date
+import os
+import streamlit as st
+import streamlit.components.v1 as components
+
+st.set_page_config(
+    page_title="Programa NINHO · Remédio de Família",
+    page_icon="🪺",
+    layout="wide",
+)
+
+# --- ESTILO EDITORIAL ORGÂNICO ---
+st.markdown(
+    """
+    <style>
+	@media (max-width: 768px) {
+    .ninho-title {
+        font-size: 1.8rem !important;
+    }
+    iframe[title="streamlit_components_v1.html"] {
+        height: 360px !important;
+    }
+}
+        .stApp {
+            background-color: #F4F1EC;
+            color: #3A3531;
+        }
+        .ninho-header {
+            text-align: center;
+            padding: 0.5rem 0 1rem 0;
+        }
+        .ninho-sub {
+            font-style: italic;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            color: #6B625A;
+        }
+        .ninho-title {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 2.6rem;
+            letter-spacing: 0.08em;
+            color: #2E2A27;
+            margin: 0.15rem 0;
+        }
+        .card-box {
+            background-color: #FAF8F5;
+            border: 1px solid #DFD8CE;
+            border-radius: 14px;
+            padding: 1.25rem;
+            margin-bottom: 1rem;
+        }
+        .badge-aberto {
+            display: inline-block;
+            background-color: #DCE7DC;
+            color: #264227;
+            padding: 0.2rem 0.65rem;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 600;
+        }
+        .badge-bloqueado {
+            display: inline-block;
+            background-color: #ECE5DC;
+            color: #6B5E51;
+            padding: 0.2rem 0.65rem;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 600;
+        }
+        .badge-fechado {
+            display: inline-block;
+            background-color: #EAD8D5;
+            color: #632C26;
+            padding: 0.2rem 0.65rem;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 600;
+        }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+
+
+def ultimo_dia_do_mes(ano: int, mes: int) -> date:
+    """Devolve o último dia do calendário para um dado ano e mês."""
+    ultimo_dia = calendar.monthrange(ano, mes)[1]
+    return date(ano, mes, ultimo_dia)
+
+
+# --- 1. AUTENTICAÇÃO SIMPLES PARA CLIENTES TESTE ---
+SENHA_GRUPO_TESTE = "ninho2026"
+
+if "autenticado" not in st.session_state:
+    st.session_state.autenticado = False
+
+if not st.session_state.autenticado:
+    col_l, col_m, col_r = st.columns([1, 1.4, 1])
+    with col_m:
+        st.markdown(
+            """
+            <div class="ninho-header">
+                <div class="ninho-sub">Programa · Remédio de Família</div>
+                <div class="ninho-title">NINHO</div>
+                <p style="color:#5E564F; font-size:0.95rem;">
+                    Espaço de teste para famílias convidadas
+                </p>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+        with st.container(border=True):
+            senha = st.text_input(
+                "Palavra-passe de acesso",
+                type="password",
+                placeholder="Introduza a chave do grupo piloto",
+            )
+            if st.button("Entrar no Ninho", use_container_width=True):
+                if senha.strip() == SENHA_GRUPO_TESTE:
+                    st.session_state.autenticado = True
+                    st.rerun()
+                else:
+                    st.error("Palavra-passe incorreta. Verifique com a facilitadora.")
+    st.stop()
+
+# --- 2. CONTROLO DE DATA (HOJE OU SIMULAÇÃO PARA TESTE) ---
+hoje_real = date.today()
+with st.sidebar:
+    st.markdown("### 📅 Simulador de Data (Teste)")
+    modo_simulacao = st.checkbox("Simular outra data para testar bloqueios", value=False)
+    if modo_simulacao:
+        data_ativa = st.date_input("Escolha a data de referência:", value=hoje_real)
+    else:
+        data_ativa = hoje_real
+    st.caption(f"Data ativa: **{data_ativa.strftime('%d/%m/%Y')}**")
+
+# --- 3. DADOS DOS 12 MESES (ABERTURA SEMPRE NO DIA 1) ---
+# Ajuste o ano/mês de abertura conforme o calendário real do seu ciclo de 12 meses.
+MESES = [
+    {
+        "num": 1,
+        "tema": "LAR",
+        "trimestre": "COMO É QUE O ESPAÇO NOS SERVE",
+        "abre_em": date(2026, 11, 1),
+        "resumo": "Criar um refúgio emocional e físico onde cada membro da família possa baixar a guarda.",
+        "audio": "conteudos/mes_01_lar.mp3",
+        "pdf": "conteudos/mes_01_lar.pdf",
+        "video": "",
+    },
+    {
+        "num": 2,
+        "tema": "ENVOLVENTE",
+        "trimestre": "COMO É QUE O ESPAÇO NOS SERVE",
+        "abre_em": date(2026, 12, 1),
+        "resumo": "Observar o ambiente que rodeia a casa, a luz, os sons e os estímulos do quotidiano.",
+        "audio": "conteudos/mes_02_envolvente.mp3",
+        "pdf": "conteudos/mes_02_envolvente.pdf",
+        "video": "",
+    },
+    {
+        "num": 3,
+        "tema": "PERTENÇA",
+        "trimestre": "COMO É QUE O ESPAÇO NOS SERVE",
+        "abre_em": date(2027, 1, 1),
+        "resumo": "Cultivar o sentimento de fazer parte, ter lugar à mesa e ser ouvido na família.",
+        "audio": "conteudos/mes_03_pertenca.mp3",
+        "pdf": "conteudos/mes_03_pertenca.pdf",
+        "video": "",
+    },
+    {
+        "num": 4,
+        "tema": "RITMOS",
+        "trimestre": "COMO É QUE O TEMPO NOS SERVE",
+        "abre_em": date(2027, 2, 1),
+        "resumo": "Encontrar cadências naturais entre movimento e pausa ao longo do dia e da semana.",
+        "audio": "conteudos/mes_04_ritmos.mp3",
+        "pdf": "conteudos/mes_04_ritmos.pdf",
+        "video": "",
+    },
+    {
+        "num": 5,
+        "tema": "RITUAIS",
+        "trimestre": "COMO É QUE O TEMPO NOS SERVE",
+        "abre_em": date(2027, 3, 1),
+        "resumo": "Pequenos gestos repetidos que dão previsibilidade, segurança e ligação afetiva.",
+        "audio": "conteudos/mes_05_rituais.mp3",
+        "pdf": "conteudos/mes_05_rituais.pdf",
+        "video": "",
+    },
+    {
+        "num": 6,
+        "tema": "CAPACIDADE",
+        "trimestre": "COMO É QUE O TEMPO NOS SERVE",
+        "abre_em": date(2027, 4, 1),
+        "resumo": "Ajustar expectativas ao tempo real da família e reconhecer o que cabe em cada fase.",
+        "audio": "conteudos/mes_06_capacidade.mp3",
+        "pdf": "conteudos/mes_06_capacidade.pdf",
+        "video": "",
+    },
+    {
+        "num": 7,
+        "tema": "LAÇOS",
+        "trimestre": "COMO É QUE A ENERGIA NOS SERVE",
+        "abre_em": date(2027, 5, 1),
+        "resumo": "Cuidar dos vínculos entre adultos e crianças, irmãos e rede próxima sem desgaste.",
+        "audio": "conteudos/mes_07_lacos.mp3",
+        "pdf": "conteudos/mes_07_lacos.pdf",
+        "video": "",
+    },
+    {
+        "num": 8,
+        "tema": "DESCANSO",
+        "trimestre": "COMO É QUE A ENERGIA NOS SERVE",
+        "abre_em": date(2027, 6, 1),
+        "resumo": "Recuperar energia verdadeira — não apenas parar de fazer, mas repor vitalidade.",
+        "audio": "conteudos/mes_08_descanso.mp3",
+        "pdf": "conteudos/mes_08_descanso.pdf",
+        "video": "",
+    },
+    {
+        "num": 9,
+        "tema": "CRIATIVIDADE",
+        "trimestre": "COMO É QUE A ENERGIA NOS SERVE",
+        "abre_em": date(2027, 7, 1),
+        "resumo": "Abrir espaço para o jogo livre, a imaginação e soluções vivas no dia a dia.",
+        "audio": "conteudos/mes_09_criatividade.mp3",
+        "pdf": "conteudos/mes_09_criatividade.pdf",
+        "video": "",
+    },
+    {
+        "num": 10,
+        "tema": "RESILIÊNCIA",
+        "trimestre": "COMO É QUE EVOLUÍMOS JUNTOS",
+        "abre_em": date(2027, 8, 1),
+        "resumo": "Atravessar tempestades, frustrações e mudanças sem perder a bússola relacional.",
+        "audio": "conteudos/mes_10_resiliencia.mp3",
+        "pdf": "conteudos/mes_10_resiliencia.pdf",
+        "video": "",
+    },
+    {
+        "num": 11,
+        "tema": "CARÁCTER",
+        "trimestre": "COMO É QUE EVOLUÍMOS JUNTOS",
+        "abre_em": date(2027, 9, 1),
+        "resumo": "Acompanhar a formação da integridade, empatia e responsabilidade em cada criança.",
+        "audio": "conteudos/mes_11_caracter.mp3",
+        "pdf": "conteudos/mes_11_caracter.pdf",
+        "video": "",
+    },
+    {
+        "num": 12,
+        "tema": "LEGADO",
+        "trimestre": "COMO É QUE EVOLUÍMOS JUNTOS",
+        "abre_em": date(2027, 10, 1),
+        "resumo": "Integrar o caminho percorrido no ano e definir o que fica como semente para o futuro.",
+        "audio": "conteudos/mes_12_legado.mp3",
+        "pdf": "conteudos/mes_12_legado.pdf",
+        "video": "",
+    },
+]
+
+# --- 4. PROJETOS SAZONAIS (ABREM NO DIA 1 E FECHAM NO ÚLTIMO DIA DO MÊS TRIMESTRAL) ---
+PROJETOS_SAZONAIS = {
+    "COMO É QUE O ESPAÇO NOS SERVE": {
+        "meses": "Meses 1 a 3 · Lar, Envolvente e Pertença",
+        "abre_em": date(2026, 11, 1),
+        "fecha_em": ultimo_dia_do_mes(2027, 1),  # Fecha no último dia de janeiro de 2027
+        "proposta": "Mapear os cantos da casa e da rotina envolvente e escolher uma transformação prática que aumente a calma e a pertença.",
+        "passos": [
+            "Fotografar ou desenhar o cantinho de chegada a casa e o espaço de refeições.",
+            "Identificar 2 estímulos que sobrecarregam o ambiente e reduzir 1 esta semana.",
+            "Partilhar na sessão de mentoria o que mudou na dinâmica familiar.",
+        ],
+    },
+    "COMO É QUE O TEMPO NOS SERVE": {
+        "meses": "Meses 4 a 6 · Ritmos, Rituais e Capacidade",
+        "abre_em": date(2027, 2, 1),
+        "fecha_em": ultimo_dia_do_mes(2027, 4),  # Fecha no último dia de abril de 2027
+        "proposta": "Desenhar um ritmo semanal leve e 2 rituais de transição (manhã e fim de dia) ajustados à capacidade real da família.",
+        "passos": [
+            "Listar os momentos de maior pressa ou tensão ao longo da semana.",
+            "Criar um ritual simples de 5 minutos para a transição mais difícil.",
+            "Avaliar ao fim de 3 semanas o que aliviou o cansaço.",
+        ],
+    },
+    "COMO É QUE A ENERGIA NOS SERVE": {
+        "meses": "Meses 7 a 9 · Laços, Descanso e Criatividade",
+        "abre_em": date(2027, 5, 1),
+        "fecha_em": ultimo_dia_do_mes(2027, 7),  # Fecha no último dia de julho de 2027
+        "proposta": "Construir um plano de reposição energética onde descanso, vínculos e brincadeira criativa tenham lugar protegido.",
+        "passos": [
+            "Identificar o que drena e o que nutre a energia de cada adulto e criança.",
+            "Reservar blocos curtos de descanso real e convite criativo sem ecrãs.",
+            "Ajustar fronteiras para proteger a energia familiar.",
+        ],
+    },
+    "COMO É QUE EVOLUÍMOS JUNTOS": {
+        "meses": "Meses 10 a 12 · Resiliência, Carácter e Legado",
+        "abre_em": date(2027, 8, 1),
+        "fecha_em": ultimo_dia_do_mes(2027, 10),  # Fecha no último dia de outubro de 2027
+        "proposta": "Consolidar o percurso anual num registo de memória familiar (caderno, linha do tempo ou carta) que celebre o crescimento conjunto.",
+        "passos": [
+            "Rever os anéis percorridos nos 12 meses e escolher 3 momentos marcantes.",
+            "Escrever uma síntese ou carta sobre o que a família aprendeu a atravessar.",
+            "Definir uma intenção serena para o novo ciclo.",
+        ],
+    },
+}
+
+SESSOES_MENTORIA = [
+    {
+        "titulo": "Sessão ao Vivo #01 · Espaço, Limites e Sobrecarga",
+        "data": "Outubro 2026",
+        "tema": "Espaço",
+        "video_url": "",
+        "resumo": "Conversa sobre como organizar a casa sem rigidez e responder a pedidos constantes de atenção.",
+        "marcas": [
+            "04:15 — Como reorganizar a entrada de casa para diminuir a pressa",
+            "19:40 — Quando a casa parece pequena para tanta energia",
+            "37:10 — Pergunta de cliente: lidar com brinquedos espalhados ao fim do dia",
+        ],
+    },
+    {
+        "titulo": "Sessão ao Vivo #02 · Rotinas Flexíveis e Transições",
+        "data": "Novembro 2026",
+        "tema": "Tempo",
+        "video_url": "",
+        "resumo": "Como criar transições suaves entre atividades sem entrar em conflito diário.",
+        "marcas": [
+            "06:00 — Diferença entre horário rígido e ritmo orgânico",
+            "22:50 — Rituais de fim de tarde quando os adultos chegam exaustos",
+            "41:30 — Pergunta de cliente: recusas na hora de dormir e do banho",
+        ],
+    },
+]
+
+# --- 5. CABEÇALHO ---
+col_h1, col_h2 = st.columns([5, 1])
+with col_h1:
+    st.markdown(
+        """
+        <div class="ninho-header" style="text-align:left; padding-bottom:0.25rem;">
+            <div class="ninho-sub">Programa · Remédio de Família</div>
+            <div class="ninho-title" style="font-size:2.1rem;">NINHO</div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+with col_h2:
+    st.write("")
+    if st.button("Sair", use_container_width=True):
+        st.session_state.autenticado = False
+        st.rerun()
+
+# --- 6. MANDALA SVG ---
+svg_mandala = """
+<div style="display:flex; justify-content:center; align-items:center; width:100%;">
+  <svg viewBox="-340 -340 680 680" width="100%" style="max-width:520px; height:auto; font-family:Georgia, serif;">
+    <defs>
+      <radialGradient id="troncoGrad" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#D9BA92"/>
+        <stop offset="55%" stop-color="#C8A274"/>
+        <stop offset="88%" stop-color="#B18758"/>
+        <stop offset="100%" stop-color="#7B5938"/>
+      </radialGradient>
+    </defs>
+
+    <path d="M 0 -315 A 315 315 0 0 1 315 0 L 265 0 A 265 265 0 0 0 0 -265 Z" fill="#8FB0B5" opacity="0.85"/>
+    <path d="M 315 0 A 315 315 0 0 1 0 315 L 0 265 A 265 265 0 0 0 265 0 Z" fill="#A9B5A8" opacity="0.85"/>
+    <path d="M 0 315 A 315 315 0 0 1 -315 0 L -265 0 A 265 265 0 0 0 0 265 Z" fill="#D5B3AE" opacity="0.85"/>
+    <path d="M -315 0 A 315 315 0 0 1 0 -315 L 0 -265 A 265 265 0 0 0 -265 0 Z" fill="#D4CFA9" opacity="0.85"/>
+
+    <text x="155" y="-175" text-anchor="middle" font-size="13" font-weight="bold" fill="#233134" transform="rotate(45 155 -175)">COMO É QUE O ESPAÇO NOS SERVE</text>
+    <text x="175" y="155" text-anchor="middle" font-size="13" font-weight="bold" fill="#263026" transform="rotate(-45 175 155)">COMO É QUE O TEMPO NOS SERVE</text>
+    <text x="-155" y="175" text-anchor="middle" font-size="13" font-weight="bold" fill="#3B2523" transform="rotate(45 -155 175)">COMO É QUE A ENERGIA NOS SERVE</text>
+    <text x="-175" y="-155" text-anchor="middle" font-size="13" font-weight="bold" fill="#36331E" transform="rotate(-45 -175 -155)">COMO É QUE EVOLUÍMOS JUNTOS</text>
+
+    <circle cx="0" cy="0" r="265" fill="#F4F1EC" stroke="#5E564F" stroke-width="1.2"/>
+    <circle cx="0" cy="0" r="222" fill="url(#troncoGrad)" stroke="#5E564F" stroke-width="1.5"/>
+
+    <circle cx="0" cy="0" r="190" fill="none" stroke="#6E4E2E" stroke-width="0.9" opacity="0.55"/>
+    <circle cx="0" cy="0" r="155" fill="none" stroke="#6E4E2E" stroke-width="1.1" opacity="0.5"/>
+    <circle cx="0" cy="0" r="120" fill="none" stroke="#6E4E2E" stroke-width="0.8" opacity="0.55"/>
+    <circle cx="0" cy="0" r="85" fill="none" stroke="#6E4E2E" stroke-width="1.0" opacity="0.5"/>
+    <circle cx="0" cy="0" r="50" fill="none" stroke="#6E4E2E" stroke-width="0.9" opacity="0.6"/>
+    <circle cx="0" cy="0" r="22" fill="#C9A374" stroke="#6E4E2E" stroke-width="1.2"/>
+
+    <g stroke="#4A3826" stroke-width="1" opacity="0.75">
+      <line x1="0" y1="-22" x2="0" y2="-265"/>
+      <line x1="11" y1="-19" x2="132.5" y2="-229.5"/>
+      <line x1="19" y1="-11" x2="229.5" y2="-132.5"/>
+      <line x1="22" y1="0" x2="265" y2="0"/>
+      <line x1="19" y1="11" x2="229.5" y2="132.5"/>
+      <line x1="11" y1="19" x2="132.5" y2="229.5"/>
+      <line x1="0" y1="22" x2="0" y2="265"/>
+      <line x1="-11" y1="19" x2="-132.5" y2="229.5"/>
+      <line x1="-19" y1="11" x2="-229.5" y2="132.5"/>
+      <line x1="-22" y1="0" x2="-265" y2="0"/>
+      <line x1="-19" y1="-11" x2="-229.5" y2="-132.5"/>
+      <line x1="-11" y1="-19" x2="-132.5" y2="-229.5"/>
+    </g>
+
+    <g font-size="11.5" font-weight="bold" fill="#2E2A27" text-anchor="middle">
+      <text x="63" y="-235" transform="rotate(-75 63 -235)">LAR</text>
+      <text x="172" y="-172" transform="rotate(-45 172 -172)">ENVOLVENTE</text>
+      <text x="235" y="-63" transform="rotate(-15 235 -63)">PERTENÇA</text>
+
+      <text x="235" y="68" transform="rotate(15 235 68)">RITMOS</text>
+      <text x="172" y="178" transform="rotate(45 172 178)">RITUAIS</text>
+      <text x="63" y="242" transform="rotate(75 63 242)">CAPACIDADE</text>
+
+      <text x="-63" y="242" transform="rotate(-75 -63 242)">LAÇOS</text>
+      <text x="-172" y="178" transform="rotate(-45 -172 178)">DESCANSO</text>
+      <text x="-235" y="68" transform="rotate(-15 -235 68)">CRIATIVIDADE</text>
+
+      <text x="-235" y="-63" transform="rotate(15 -235 -63)">RESILIÊNCIA</text>
+      <text x="-172" y="-172" transform="rotate(45 -172 -172)">CARÁCTER</text>
+      <text x="-63" y="-235" transform="rotate(75 -63 -235)">LEGADO</text>
+    </g>
+  </svg>
+</div>
+"""
+
+# --- 7. NAVEGAÇÃO PRINCIPAL ---
+aba_mandala, aba_projetos, aba_mentoria, aba_info = st.tabs(
+    [
+        "🌳 Mandala & Conteúdos Mensais",
+        "🌱 Projetos Sazonais (4)",
+        "🎥 Biblioteca de Mentoria",
+        "🪺 Sobre o Programa",
+    ]
+)
+
+with aba_mandala:
+    col_esq, col_dir = st.columns([1.15, 1])
+
+    with col_esq:
+        components.html(svg_mandala, height=535)
+
+    with col_dir:
+        opcoes_meses = [
+            f"{m['num']}. {m['tema']} {'🟢' if data_ativa >= m['abre_em'] else '🔒'}"
+            for m in MESES
+        ]
+        escolha = st.selectbox("Escolha o mês:", opcoes_meses, index=0)
+        idx = opcoes_meses.index(escolha)
+        dados_mes = MESES[idx]
+
+        mes_aberto = data_ativa >= dados_mes["abre_em"]
+        dias_restantes = (dados_mes["abre_em"] - data_ativa).days
+
+        badge_html = (
+            '<span class="badge-aberto">Aberto</span>'
+            if mes_aberto
+            else f'<span class="badge-bloqueado">Abre dia {dados_mes["abre_em"].strftime("%d/%m/%Y")}</span>'
+        )
+
+        st.markdown(
+            f"""
+            <div class="card-box">
+                <div style="margin-bottom:0.4rem;">{badge_html}</div>
+                <div style="font-size:0.78rem; letter-spacing:0.1em; color:#6B625A; text-transform:uppercase;">
+                    Mês {dados_mes['num']} · {dados_mes['trimestre']}
+                </div>
+                <h3 style="margin:0.25rem 0 0.5rem 0; font-family:Georgia,serif;">{dados_mes['tema']}</h3>
+                <p style="color:#4A433D; margin-bottom:0;">{dados_mes['resumo']}</p>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+
+        if not mes_aberto:
+            st.warning(
+                f"Este conteúdo mensal abre no **dia 1** ({dados_mes['abre_em'].strftime('%d/%m/%Y')}). "
+                f"Faltam **{dias_restantes}** dia(s)."
+            )
+        else:
+            st.markdown("**🎧 Áudio Temático Mensal**")
+            if os.path.exists(dados_mes["audio"]):
+                st.audio(dados_mes["audio"])
+            else:
+                st.info(f"Coloque o ficheiro em `{dados_mes['audio']}` para ativar a reprodução aqui.")
+
+            st.markdown("**📄 Caderno PDF de Apoio**")
+            if os.path.exists(dados_mes["pdf"]):
+                with open(dados_mes["pdf"], "rb") as f_pdf:
+                    st.download_button(
+                        label=f"Descarregar PDF · {dados_mes['tema']}",
+                        data=f_pdf.read(),
+                        file_name=os.path.basename(dados_mes["pdf"]),
+                        mime="application/pdf",
+                        use_container_width=True,
+                    )
+            else:
+                st.info(f"Coloque o ficheiro em `{dados_mes['pdf']}` para disponibilizar o download.")
+
+            if dados_mes["video"]:
+                st.markdown("**🎬 Vídeo de Apoio**")
+                st.video(dados_mes["video"])
+
+with aba_projetos:
+    st.subheader("Projetos Sazonais (Abrem no dia 1 e fecham no último dia do mês)")
+    trimestre_sel = st.selectbox(
+        "Selecione o eixo trimestral:",
+        list(PROJETOS_SAZONAIS.keys()),
+    )
+    proj = PROJETOS_SAZONAIS[trimestre_sel]
+    abre = proj["abre_em"]
+    fecha = proj["fecha_em"]
+
+    if data_ativa < abre:
+        estado_proj = "por_abrir"
+        badge_proj = f'<span class="badge-bloqueado">Abre em {abre.strftime("%d/%m/%Y")}</span>'
+    elif data_ativa <= fecha:
+        estado_proj = "aberto"
+        badge_proj = f'<span class="badge-aberto">Aberto até {fecha.strftime("%d/%m/%Y")}</span>'
+    else:
+        estado_proj = "fechado"
+        badge_proj = f'<span class="badge-fechado">Encerrado em {fecha.strftime("%d/%m/%Y")}</span>'
+
+    st.markdown(
+        f"""
+        <div class="card-box">
+            <div style="margin-bottom:0.4rem;">{badge_proj}</div>
+            <div style="font-size:0.8rem; color:#6B625A;">{proj['meses']}</div>
+            <h3 style="margin:0.2rem 0 0.5rem 0; font-family:Georgia,serif;">{trimestre_sel}</h3>
+            <p style="font-size:1.02rem;">{proj['proposta']}</p>
+            <div style="font-size:0.85rem; color:#5E564F;">
+                <strong>Janela do projeto:</strong> {abre.strftime("%d/%m/%Y")} a {fecha.strftime("%d/%m/%Y")} (último dia do mês)
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    if estado_proj == "por_abrir":
+        st.info(
+            f"Este projeto sazonal abrirá no dia **{abre.strftime('%d/%m/%Y')}** e encerrará no último dia do mês (**{fecha.strftime('%d/%m/%Y')}**)."
+        )
+    elif estado_proj == "fechado":
+        st.warning(
+            f"A janela deste projeto sazonal fechou no último dia do mês (**{fecha.strftime('%d/%m/%Y')}**)."
+        )
+    else:
+        st.markdown("**Passos sugeridos enquanto o projeto está aberto:**")
+        for passo in proj["passos"]:
+            st.markdown(f"* {passo}")
+
+with aba_mentoria:
+    st.subheader("Biblioteca de Gravações · Sessões ao Vivo")
+    termo = st.text_input(
+        "Pesquisar por tema, palavra-chave ou dúvida (ex: sono, limites, casa, rotinas):",
+        placeholder="Escreva para filtrar as sessões...",
+    ).strip().lower()
+
+    for sessao in SESSOES_MENTORIA:
+        texto_busca = f"{sessao['titulo']} {sessao['tema']} {sessao['resumo']} {' '.join(sessao['marcas'])}".lower()
+        if termo and termo not in texto_busca:
+            continue
+
+        with st.container(border=True):
+            st.markdown(f"### {sessao['titulo']}")
+            st.caption(f"{sessao['data']} · Eixo: {sessao['tema']}")
+            st.write(sessao["resumo"])
+            if sessao["video_url"]:
+                st.video(sessao["video_url"])
+            else:
+                st.info("Adicione o link do vídeo em `video_url` dentro de `SESSOES_MENTORIA`.")
+            st.markdown("**Momentos-chave e perguntas respondidas:**")
+            for marca in sessao["marcas"]:
+                st.markdown(f"* {marca}")
+
+with aba_info:
+    st.subheader("Modalidades e Estrutura do Programa NINHO")
+    c1, c2 = st.columns(2)
+    with c1:
+        with st.container(border=True):
+            st.markdown("### Ninho · 50€/mês (Online)")
+            st.markdown("* 1 áudio temático mensal + PDF de apoio")
+            st.markdown("* 2 sessões de mentoria/coaching de grupo mensais")
+            st.markdown("* 1 projeto sazonal por trimestre")
+            st.markdown("* Comunidade")
+    with c2:
+        with st.container(border=True):
+            st.markdown("### Ninho+ · 150€/mês (Online + 2h presenciais)")
+            st.markdown("* Tudo o que está incluído na modalidade Ninho")
+            st.markdown("* 2 horas presenciais mensais")
+    st.caption("Contacto: remediodefamilia@gmail.com")
