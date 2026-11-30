@@ -173,13 +173,13 @@ with st.sidebar:
 VIDEOS_BOAS_VINDAS = [
     {
         "titulo": "Bem Vindas ao NINHO!",
-        "descricao": "Chegada ao programa e ao espírito de cuidado em família.",
-        "video_url": "",
+        "descricao": "Chegaste ao Ninho! Aqui podes encontrar as primeiras orientações para te deliciares com o NINHO!",
+        "video_url": "https://youtu.be/F6oDffRsQqo",
     },
     {
         "titulo": "Como funciona o NINHO?",
-        "descricao": "Como navegar na mandala, nos temas mensais, nos projetos trimestrais e na mentoria.",
-        "video_url": "",
+        "descricao": "Como navegar no NINHO, nos temas mensais, nos projetos trimestrais e na mentoria.",
+        "video_url": "https://youtu.be/izXft3EeRk8",
     },
 ]
 
@@ -190,7 +190,7 @@ MESES = [
         "tema": "LAR",
         "trimestre": "COMO É QUE O ESPAÇO NOS SERVE",
         "abre_em": date(2026, 11, 1),
-        "resumo": "Criar um refúgio emocional e físico onde cada membro da família possa baixar a guarda.",
+        "resumo": "Criar um Lar - Raizes e Asas.",
         "audio": "conteudos/mes_01_lar.mp3",
         "audio_url": "https://youtu.be/_35gH9pZao4",
         "pdf": "conteudos/mes_01_lar.pdf",
@@ -400,6 +400,13 @@ PROJETOS_SAZONAIS = {
 # --- 6. SESSÕES AO VIVO / BIBLIOTECA DE MENTORIA ---
 SESSOES_MENTORIA = [
     {
+        "titulo": "Como funciona o Safe Q",
+        "data": "Novembro 2026",
+        "tema": "Sessões ao Vivo e o Questionário Safe Q",
+        "video_url": "https://youtu.be/PfMjnBmuN_w",
+        "resumo": "Como funionam as sessão ao vivo orientadas pelo Safe Q.",
+        "marcas": [],
+    },{
         "titulo": "Sessão de Boas Vindas",
         "data": "Outubro 2026",
         "tema": "Espaço",
@@ -524,7 +531,7 @@ svg_mandala = """
 # --- 9. NAVEGAÇÃO PRINCIPAL ---
 aba_mandala, aba_projetos, aba_mentoria, aba_info = st.tabs(
     [
-        "🌳 Mandala & Conteúdos Mensais",
+        "🌳 Ninho - Mensal",
         "🌱 Projetos Sazonais (4)",
         "🎥 Biblioteca de Mentoria",
         "🪺 Sobre o Programa",
