@@ -6,7 +6,7 @@ import streamlit as st
 import streamlit.components.v1 as components
 
 st.set_page_config(
-    page_title="Programa NINHO · Remédio de Família",
+    page_title="NINHO · a dor começa e acaba na família",
     page_icon="🪺",
     layout="wide",
 )
@@ -333,18 +333,49 @@ MESES = [
 # --- 5. PROJETOS SAZONAIS / TRIMESTRAIS ---
 PROJETOS_SAZONAIS = {
     "COMO É QUE O ESPAÇO NOS SERVE": {
-        "meses": "Meses 1 a 3 · Lar, Envolvente e Pertença",
+        "meses": "Meses 1 a 3 · Projeto Espaço: Refúgio de brincadeira independente",
         "abre_em": date(2026, 11, 1),
-        "fecha_em": ultimo_dia_do_mes(2027, 1),
-        "proposta": "Mapear os cantos da casa e da rotina envolvente e escolher uma transformação prática que aumente a calma e a pertença.",
+        "fecha_em": ultimo_dia_do_mes(2027, 31, 1),
+        "proposta": "Vamos criar um Refúgio!!
+A tua casa tem o poder de ser o teu co-parente. Pensa nos dias mais caóticos, de pandemias, apagões, tempestades, teletrabalho, doença, fins de semana presos em casa! Imagina se a tua casa trabalhar contigo, para ti, para os teus filhos, a sua criatividade, a sua concentração, o seu aborrecimento
+
+Este é um projeto para desenvolver entre 15 de janeiro e 31 de março, durante a Estação Espaço!
+Nestes 11 semanas vais tornar-te uma designer do espaço de infância, configurar as 5 zonas cruciais de brincadeira independente e transformar o teu espaço num refúgio que estimula a brincadeira. Não estamos a falar de remodelações dispendiosas — trata-se de usar o que já tens para "Criar um Refúgio".
+
+É por isso,  fundamental pensarmos na forma como organizamos o espaço onde as crianças vivem e brincam. Uma das formas mais eficazes de o fazer é dividindo a casa por zonas. Existem 5 zonas de brincadeira independente
+1) ZONA DE IMAGINAÇÃO - Construir, Criar, Fingir (Faz de Conta);
+2) ZONA DA CONFUSÃO (ou SUJA, que na realidade é Sensorial!) - Criar, Expressar, Trabalhar Manualmente;
+3) ZONA DE MOVIMENTO - Mexer o corpo - Esticar, Equilibrar, Girar
+4) ZONA DE SILÊNCIO - Descansar, Ler, Regular;
+5) ZONA DE FOCO - Experimentar, Estudar, Explorar
+
+Usa este mapa construído dia a dia, semana a semana, para acompanhares o teu progresso ao longo do projeto do teu lar! Não precisas de ser rígida com os dias e as semanas. São sugestões para chegares ao teu destino de criares um Refúgio. Mas és tu que podes determinar as paragens e o caminho!
+Vamos começar! Está na hora de vestires o teu chapéu de designer!",
         "video_url": "",
         "audio_url": "",
         "pdf_url": "",
         "checklist_semanal": [
-            "Semana 1 · Fotografar ou desenhar o cantinho de chegada a casa e o espaço de refeições.",
-            "Semana 2 · Identificar 2 estímulos que sobrecarregam o ambiente e reduzir 1 esta semana.",
-            "Semana 3 · Ajustar um detalhe prático de acolhimento no espaço familiar.",
-            "Semana 4 · Partilhar na sessão de mentoria o que mudou na dinâmica familiar.",
+            "Semana 1 · Desafio da Semana 1 - Observação (sugestão 15 a 21 de janeiro)
+
+Esta primeira semana é para reservares um momento para ti, consultares o guia e aúdio, começares a simplificar e seres honesta contigo própria sobre como está o jogo autónomo dos teus miúdos neste momento — e onde gostarias que estivesse.
+
+Sem pressão, sem perfeição. Apenas presença e descobrires como a brincadeira independente se encaixa nos teus valores..",
+            "Dia 1 · #Antes - Antes de começares a fazer alterações físicas em casa, tira uma fotografia das zonas de brincadeira já existentes na tua casa, antes de criares o quer que seja;.",
+            "Dia 2 - Ouve o Áudio do projeto e faz o download e imprime o Guia;.",
+            "Dia 3 - Clarificar o teu "porquê": Porque é que é importante Criar um Refúgio de Brincadeira independente!Quando a rotina diária nos consome, é muito fácil olhar para a organização dos espaços de brincar como mais uma tarefa exaustiva na nossa imensa lista de afazeres. “Para que serve ter o trabalho de montar zonas específicas, se os miúdos vão desarrumar tudo dali a cinco minutos?” Quando a rotina diária nos consome, é muito fácil olhar para a organização dos espaços de brincar como mais uma tarefa exaustiva na nossa imensa lista de afazeres. “Para que serve ter o trabalho de montar zonas específicas, se os miúdos vão desarrumar tudo dali a cinco minutos?”;.",
+            "Dia 4 - Dá a ti mesma permissão radical para deitar fora crenças antigas sobre como a casa "deve" ser e usa o processo para criar o teu próprio refúgio. Identifica-as usando o Guia;."
+            "Dia 5, 6 e 7 - Repara no que já tens, ou seja Observa o Brincar dos teus filhos 3 Vezes.
+            Os miúdos já brincam sozinhos mais do que imaginas, mas nem sempre reconhecemos a brincadeira (às vezes parece que estão só a vaguear, a fazer tolice ou a criar confusão).
+            Por isso observa hoje e repara em três momentos em que eles brinquem de forma autónoma (a explorar, absorvidos em algo, por escolha própria)."
+            "Bloco de Notas Rápido no Telemóvel:;."
+            "Cria uma nota fixa com o nome "Momentos de Brincadeira" e, sempre que apanhares os miúdos absorvidos em algo sozinhos (mesmo que seja a alinhar carrinhos ou a olhar fixamente para as formigas no chão), escreve apenas uma linha rápida: 10:15 - A construir uma torre com caixas de sapatos; 14:30 - A inventar uma história com os bonecos."
+            "O "Bloco de Notas de Bolso" de Papel:."
+            "Deixa um pequeno bloco de notas e uma caneta em cima da bancada da cozinha ou na mesa de centro. A ideia é ser físico e imediato: passas, vês, rabiscas duas palavras e segues com a tua vida.."
+            "O Registo Fotográfico Silencioso:"
+            "Se não tens pachorras para escrever apontamentos, usa a câmara do telemóvel. Tira uma fotografia rápida e discreta (sem flash) de três momentos diferentes em que eles estejam a brincar de forma autónoma. No final do dia, tens o registo visual perfeito na tua galeria."
+            "O "Check-in" Mental ao Fim do Dia:."
+            "Se fores daquelas pessoas que prefere não carregar tralha atrás, usa os momentos de transição (por exemplo, quando te deitas à noite ou enquanto bebes o teu chá) para recordar o dia e apontar mentalmente ou num papel: "Hoje vi o João a inventar um jogo com almofadas e a Maria a desenhar sozinha durante 10 minutos."
+            "Partilha connosco as fotos do Antes + Depois e/ou da observação que fizeste dos 3 momentos de brincadeira autonoma!"
         ],
     },
     "COMO É QUE O TEMPO NOS SERVE": {
