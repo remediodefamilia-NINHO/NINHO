@@ -1,5 +1,5 @@
 import calendar
-from datetime import date
+from datetime import date, datetime
 import os
 import re
 import streamlit as st
@@ -43,6 +43,13 @@ st.markdown(
             border-radius: 14px;
             padding: 1.25rem;
             margin-bottom: 1rem;
+        }
+        .comentario-box {
+            background-color: #FAF8F5;
+            border-left: 3px solid #8FB0B5;
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            margin-bottom: 0.6rem;
         }
         .badge-aberto {
             display: inline-block;
@@ -120,6 +127,12 @@ def link_preview_drive(url: str) -> str:
     if file_id:
         return f"https://drive.google.com/file/d/{file_id}/preview"
     return url
+
+
+@st.cache_resource
+def obter_mural_comentarios() -> dict[int, list[dict]]:
+    """Armazena os comentários em memória partilhada enquanto o servidor estiver ativo."""
+    return {m_num: [] for m_num in range(1, 13)}
 
 
 # --- 1. AUTENTICAÇÃO SIMPLES PARA CLIENTES TESTE ---
@@ -683,30 +696,17 @@ svg_mandala = """
 </div>
 """
 
-# --- 9. NAVEGAÇÃO PRINCIPAL ---
-aba_boas_vindas, aba_mandala, aba_projetos, aba_mentoria, aba_info = st.tabs(
+# --- 9. NAVEGAÇÃO PRINCIPAL (LANDING PAGE EM "NINHO - MENSAL") ---
+aba_mandala, aba_boas_vindas, aba_projetos, aba_mentoria, aba_info = st.tabs(
     [
-        "🎬 Bem Vindas",
         "🌳 Ninho - Mensal",
+        "🎬 Bem Vindas",
         "🌱 Projetos Sazonais (4)",
-        "🎥 Biblioteca de Mentoria",
+        "🎥 Sessões ao Vivo - Biblioteca de Mentoria",
+        "𔓘 Flor NIA - Ninho em IA",
         "🪺 Sobre o Programa",
     ]
 )
-
-with aba_boas_vindas:
-    st.subheader("Bem Vindas ao NINHO")
-    st.caption("Comece por aqui para conhecer o espaço e a dinâmica do programa.")
-    cols_bv = st.columns(len(VIDEOS_BOAS_VINDAS))
-    for idx_bv, bv in enumerate(VIDEOS_BOAS_VINDAS):
-        with cols_bv[idx_bv]:
-            with st.container(border=True):
-                st.markdown(f"### {bv['titulo']}")
-                st.write(bv["descricao"])
-                if bv.get("video_url"):
-                    st.video(bv["video_url"])
-                else:
-                    st.info("Cole o link do vídeo em `VIDEOS_BOAS_VINDAS`.")
 
 with aba_mandala:
     col_esq, col_dir = st.columns([1.15, 1])
@@ -786,6 +786,68 @@ with aba_mandala:
             if dados_mes.get("video"):
                 st.markdown("**🎬 Vídeo de Apoio**")
                 st.video(dados_mes["video"])
+
+            # --- CAIXA DE COMENTÁRIOS POR CONTEÚDO MENSAL ---
+            st.divider()
+            st.markdown(f"**💬 Partilhas e Comentários · {dados_mes['tema']}**")
+            mural = obter_mural_comentarios()
+            mes_num = dados_mes["num"]
+
+            with st.form(key=f"form_comentario_mes_{mes_num}", clear_on_submit=True):
+                autor = st.text_input(
+                    "O teu nome (ou família):",
+                    placeholder="Ex: Ana",
+                )
+                texto_comentario = st.text_area(
+                    "Deixa a tua reflexão, dúvida ou partilha sobre este mês:",
+                    placeholder="O que ressoou contigo neste tema?",
+                    height=90,
+                )
+                enviado = st.form_submit_button("Publicar comentário", use_container_width=True)
+                if enviado:
+                    if texto_comentario.strip():
+                        mural[mes_num].append(
+                            {
+                                "autor": autor.strip() or "Família Ninho",
+                                "data": datetime.now().strftime("%d/%m/%Y %H:%M"),
+                                "texto": texto_comentario.strip(),
+                            }
+                        )
+                        st.success("Comentário publicado neste mês!")
+                        st.rerun()
+                    else:
+                        st.warning("Escreve uma mensagem antes de publicar.")
+
+            comentarios_lista = mural.get(mes_num, [])
+            if comentarios_lista:
+                for item_c in reversed(comentarios_lista):
+                    st.markdown(
+                        f"""
+                        <div class="comentario-box">
+                            <div style="font-size:0.82rem; color:#6B625A; margin-bottom:0.2rem;">
+                                <strong>{item_c['autor']}</strong> · {item_c['data']}
+                            </div>
+                            <div style="color:#2E2A27; white-space:pre-line;">{item_c['texto']}</div>
+                        </div>
+                        """,
+                        unsafe_allow_html=True,
+                    )
+            else:
+                st.caption("Ainda não há comentários neste mês. Sê a primeira a partilhar!")
+
+with aba_boas_vindas:
+    st.subheader("Bem Vindas ao NINHO")
+    st.caption("Comece por aqui para conhecer o espaço e a dinâmica do programa.")
+    cols_bv = st.columns(len(VIDEOS_BOAS_VINDAS))
+    for idx_bv, bv in enumerate(VIDEOS_BOAS_VINDAS):
+        with cols_bv[idx_bv]:
+            with st.container(border=True):
+                st.markdown(f"### {bv['titulo']}")
+                st.write(bv["descricao"])
+                if bv.get("video_url"):
+                    st.video(bv["video_url"])
+                else:
+                    st.info("Cole o link do vídeo em `VIDEOS_BOAS_VINDAS`.")
 
 with aba_projetos:
     st.subheader("Projetos Sazonais (Abrem no dia 1 e fecham no último dia do mês)")
