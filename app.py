@@ -226,7 +226,7 @@ MESES = [
         "tema": "PERTENÇA",
         "trimestre": "COMO É QUE O ESPAÇO NOS SERVE",
         "abre_em": date(2027, 1, 1),
-        "resumo": "Cultivar o sentimento de fazer parte, ter lugar à mesa e ser ouvido na família.",
+        "resumo": "Pertencer, tem lugar à mesa.",
         "audio": "conteudos/mes_03_pertenca.mp3",
         "audio_url": "",
         "pdf": "conteudos/mes_03_pertenca.pdf",
@@ -375,7 +375,7 @@ PROJETOS_SAZONAIS = {
         "pdf_url": "",
         "semanas": [
             {
-                "semana": "Semana 1 · Observação (sugestão 15 a 21 de janeiro)",
+                "semana": "Semana 1 · Observação (sugestão: de 15 a 21 de janeiro)",
                 "resumo_semana": (
                     "Esta primeira semana é para reservares um momento para ti, consultares o guia e áudio, "
                     "começares a simplificar e seres honesta contigo própria sobre como está o jogo autónomo "
@@ -442,13 +442,28 @@ PROJETOS_SAZONAIS = {
                 ],
             },
             {
-                "semana": "Semana 2 · Ajuste e Simplificação",
-                "resumo_semana": "Pequenos ajustes práticos nas zonas observadas na Semana 1.",
+                "semana": "Semana 2 · Remover (sugestão: de 22 a 28 janeiro) ",
+                "resumo_semana": "Vamos começar a preparar o terreno, abrindo espaço físico e mental em casa.",
                 "dias": [
-                    {"dia": "Dia 1", "tarefa": "Escolher a primeira zona prioritária a simplificar."},
-                    {"dia": "Dia 2", "tarefa": "Retirar objetos sem uso ou em excesso dessa zona."},
-                    {"dia": "Dia 3", "tarefa": "Organizar os materiais restantes ao alcance da criança."},
-                    {"dia": "Dias 4 a 7", "tarefa": "Observar como a criança interage com a zona ajustada."},
+                    {"dia": "Dia 1 a 7", "Retira, destralha e elimina três brinquedos, por dia ou ao longo da semana"},
+                    {"dia": "a) brinquedos ou peças partidas;"},
+                    {"dia": "b) com peças em falta;"},
+                    {"dia": "c) que geram ruído visual;"},
+                    {"dia": "d) que brincam pela criança (automáticos, em que a criança só observa, ou só ouve);"},
+                    {"dia": "Coloca esses itens no lixo, na reciclagem ou doa-os, criando espaço em branco."},
+                    {"dia": "Tira uma fotografia dos três artigos que decidiste retirar e partilha."},
+                    {"dia": "Partilha connosco as fotos do Antes + Depois e/ou do que removeste!"},
+                ],
+            },
+            {
+                "semana": "Semana 3 · Remover (Sugestão de 29 de janeiro a 5 de fevereiro) ",
+                "resumo_semana": "Rotação e Limpeza de Superfícies: Vamos dar uma nova perpectiva ao que já tens e a limpar o campo de ação.",
+                "dias": [
+                    {"dia": "Dia 1 a 3", "Escolhe três brinquedos ou categorias de brinquedos (como um conjunto de Lego ou um saco de bonecas)"},
+                    {"dia": "e guarda-os num armário fora de vista por um tempo;"},
+                    {"dia": "Dia 4 a 7", "Identifica três superfícies de brincadeira (como a mesa de centro, a mesa de jantar ou um tapete);"},
+                    {"dia": "e limpa-as completamente, removendo tudo para prepará-las para as futuras zonas."},
+                    {"dia": "Partilha connosco as fotos do Antes + Depois  e/ou dos brinquedos que guardaste ou mesmo das superfícies que desimpediste!!"},
                 ],
             },
         ],
