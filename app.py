@@ -330,52 +330,114 @@ MESES = [
     },
 ]
 
-# --- 5. PROJETOS SAZONAIS / TRIMESTRAIS ---
+# --- 5. PROJETOS SAZONAIS / TRIMESTRAIS (CHECKLIST POR SEMANAS E POR DIAS) ---
 PROJETOS_SAZONAIS = {
     "COMO É QUE O ESPAÇO NOS SERVE": {
         "meses": "Meses 1 a 3 · Projeto Espaço: Refúgio de brincadeira independente",
         "abre_em": date(2026, 11, 1),
-        "fecha_em": ultimo_dia_do_mes(2027, 31, 1),
-        "proposta": "Vamos criar um Refúgio!!
-A tua casa tem o poder de ser o teu co-parente. Pensa nos dias mais caóticos, de pandemias, apagões, tempestades, teletrabalho, doença, fins de semana presos em casa! Imagina se a tua casa trabalhar contigo, para ti, para os teus filhos, a sua criatividade, a sua concentração, o seu aborrecimento
-
-Este é um projeto para desenvolver entre 15 de janeiro e 31 de março, durante a Estação Espaço!
-Nestes 11 semanas vais tornar-te uma designer do espaço de infância, configurar as 5 zonas cruciais de brincadeira independente e transformar o teu espaço num refúgio que estimula a brincadeira. Não estamos a falar de remodelações dispendiosas — trata-se de usar o que já tens para "Criar um Refúgio".
-
-É por isso,  fundamental pensarmos na forma como organizamos o espaço onde as crianças vivem e brincam. Uma das formas mais eficazes de o fazer é dividindo a casa por zonas. Existem 5 zonas de brincadeira independente
-1) ZONA DE IMAGINAÇÃO - Construir, Criar, Fingir (Faz de Conta);
-2) ZONA DA CONFUSÃO (ou SUJA, que na realidade é Sensorial!) - Criar, Expressar, Trabalhar Manualmente;
-3) ZONA DE MOVIMENTO - Mexer o corpo - Esticar, Equilibrar, Girar
-4) ZONA DE SILÊNCIO - Descansar, Ler, Regular;
-5) ZONA DE FOCO - Experimentar, Estudar, Explorar
-
-Usa este mapa construído dia a dia, semana a semana, para acompanhares o teu progresso ao longo do projeto do teu lar! Não precisas de ser rígida com os dias e as semanas. São sugestões para chegares ao teu destino de criares um Refúgio. Mas és tu que podes determinar as paragens e o caminho!
-Vamos começar! Está na hora de vestires o teu chapéu de designer!",
+        "fecha_em": ultimo_dia_do_mes(2027, 1),
+        "proposta": (
+            "Vamos criar um Refúgio!! A tua casa tem o poder de ser o teu co-parente. "
+            "Pensa nos dias mais caóticos, de pandemias, apagões, tempestades, teletrabalho, doença, "
+            "fins de semana presos em casa! Imagina se a tua casa trabalhar contigo, para ti, para os teus filhos, "
+            "a sua criatividade, a sua concentração, o seu aborrecimento.\n\n"
+            "Este é um projeto para desenvolver entre 15 de janeiro e 31 de março, durante a Estação Espaço! "
+            "Nestas 11 semanas vais tornar-te uma designer do espaço de infância, configurar as 5 zonas cruciais "
+            "de brincadeira independente e transformar o teu espaço num refúgio que estimula a brincadeira. "
+            "Não estamos a falar de remodelações dispendiosas — trata-se de usar o que já tens para 'Criar um Refúgio'.\n\n"
+            "É por isso fundamental pensarmos na forma como organizamos o espaço onde as crianças vivem e brincam. "
+            "Uma das formas mais eficazes de o fazer é dividindo a casa por zonas. Existem 5 zonas de brincadeira independente:\n"
+            "1) ZONA DE IMAGINAÇÃO - Construir, Criar, Fingir (Faz de Conta);\n"
+            "2) ZONA DA CONFUSÃO (ou SUJA, que na realidade é Sensorial!) - Criar, Expressar, Trabalhar Manualmente;\n"
+            "3) ZONA DE MOVIMENTO - Mexer o corpo - Esticar, Equilibrar, Girar;\n"
+            "4) ZONA DE SILÊNCIO - Descansar, Ler, Regular;\n"
+            "5) ZONA DE FOCO - Experimentar, Estudar, Explorar.\n\n"
+            "Usa este mapa construído dia a dia, semana a semana, para acompanhares o teu progresso ao longo do projeto "
+            "do teu lar! Não precisas de ser rígida com os dias e as semanas. São sugestões para chegares ao teu destino "
+            "de criares um Refúgio. Mas és tu que podes determinar as paragens e o caminho! "
+            "Vamos começar! Está na hora de vestires o teu chapéu de designer!"
+        ),
         "video_url": "",
         "audio_url": "",
         "pdf_url": "",
-        "checklist_semanal": [
-            "Semana 1 · Desafio da Semana 1 - Observação (sugestão 15 a 21 de janeiro)
-
-Esta primeira semana é para reservares um momento para ti, consultares o guia e aúdio, começares a simplificar e seres honesta contigo própria sobre como está o jogo autónomo dos teus miúdos neste momento — e onde gostarias que estivesse.
-
-Sem pressão, sem perfeição. Apenas presença e descobrires como a brincadeira independente se encaixa nos teus valores..",
-            "Dia 1 · #Antes - Antes de começares a fazer alterações físicas em casa, tira uma fotografia das zonas de brincadeira já existentes na tua casa, antes de criares o quer que seja;.",
-            "Dia 2 - Ouve o Áudio do projeto e faz o download e imprime o Guia;.",
-            "Dia 3 - Clarificar o teu "porquê": Porque é que é importante Criar um Refúgio de Brincadeira independente!Quando a rotina diária nos consome, é muito fácil olhar para a organização dos espaços de brincar como mais uma tarefa exaustiva na nossa imensa lista de afazeres. “Para que serve ter o trabalho de montar zonas específicas, se os miúdos vão desarrumar tudo dali a cinco minutos?” Quando a rotina diária nos consome, é muito fácil olhar para a organização dos espaços de brincar como mais uma tarefa exaustiva na nossa imensa lista de afazeres. “Para que serve ter o trabalho de montar zonas específicas, se os miúdos vão desarrumar tudo dali a cinco minutos?”;.",
-            "Dia 4 - Dá a ti mesma permissão radical para deitar fora crenças antigas sobre como a casa "deve" ser e usa o processo para criar o teu próprio refúgio. Identifica-as usando o Guia;."
-            "Dia 5, 6 e 7 - Repara no que já tens, ou seja Observa o Brincar dos teus filhos 3 Vezes.
-            Os miúdos já brincam sozinhos mais do que imaginas, mas nem sempre reconhecemos a brincadeira (às vezes parece que estão só a vaguear, a fazer tolice ou a criar confusão).
-            Por isso observa hoje e repara em três momentos em que eles brinquem de forma autónoma (a explorar, absorvidos em algo, por escolha própria)."
-            "Bloco de Notas Rápido no Telemóvel:;."
-            "Cria uma nota fixa com o nome "Momentos de Brincadeira" e, sempre que apanhares os miúdos absorvidos em algo sozinhos (mesmo que seja a alinhar carrinhos ou a olhar fixamente para as formigas no chão), escreve apenas uma linha rápida: 10:15 - A construir uma torre com caixas de sapatos; 14:30 - A inventar uma história com os bonecos."
-            "O "Bloco de Notas de Bolso" de Papel:."
-            "Deixa um pequeno bloco de notas e uma caneta em cima da bancada da cozinha ou na mesa de centro. A ideia é ser físico e imediato: passas, vês, rabiscas duas palavras e segues com a tua vida.."
-            "O Registo Fotográfico Silencioso:"
-            "Se não tens pachorras para escrever apontamentos, usa a câmara do telemóvel. Tira uma fotografia rápida e discreta (sem flash) de três momentos diferentes em que eles estejam a brincar de forma autónoma. No final do dia, tens o registo visual perfeito na tua galeria."
-            "O "Check-in" Mental ao Fim do Dia:."
-            "Se fores daquelas pessoas que prefere não carregar tralha atrás, usa os momentos de transição (por exemplo, quando te deitas à noite ou enquanto bebes o teu chá) para recordar o dia e apontar mentalmente ou num papel: "Hoje vi o João a inventar um jogo com almofadas e a Maria a desenhar sozinha durante 10 minutos."
-            "Partilha connosco as fotos do Antes + Depois e/ou da observação que fizeste dos 3 momentos de brincadeira autonoma!"
+        "semanas": [
+            {
+                "semana": "Semana 1 · Observação (sugestão 15 a 21 de janeiro)",
+                "resumo_semana": (
+                    "Esta primeira semana é para reservares um momento para ti, consultares o guia e áudio, "
+                    "começares a simplificar e seres honesta contigo própria sobre como está o jogo autónomo "
+                    "dos teus miúdos neste momento — e onde gostarias que estivesse. "
+                    "Sem pressão, sem perfeição. Apenas presença e descobrires como a brincadeira independente "
+                    "se encaixa nos teus valores."
+                ),
+                "dias": [
+                    {
+                        "dia": "Dia 1",
+                        "tarefa": (
+                            "#Antes - Antes de começares a fazer alterações físicas em casa, tira uma fotografia "
+                            "das zonas de brincadeira já existentes na tua casa, antes de criares o quer que seja."
+                        ),
+                    },
+                    {
+                        "dia": "Dia 2",
+                        "tarefa": "Ouve o Áudio do projeto e faz o download e imprime o Guia.",
+                    },
+                    {
+                        "dia": "Dia 3",
+                        "tarefa": (
+                            "Clarificar o teu 'porquê': Porque é que é importante Criar um Refúgio de Brincadeira "
+                            "independente! Quando a rotina diária nos consome, é muito fácil olhar para a organização "
+                            "dos espaços de brincar como mais uma tarefa exaustiva na nossa imensa lista de afazeres. "
+                            "'Para que serve ter o trabalho de montar zonas específicas, se os miúdos vão desarrumar "
+                            "tudo dali a cinco minutos?'"
+                        ),
+                    },
+                    {
+                        "dia": "Dia 4",
+                        "tarefa": (
+                            "Dá a ti mesma permissão radical para deitar fora crenças antigas sobre como a casa "
+                            "'deve' ser e usa o processo para criar o teu próprio refúgio. Identifica-as usando o Guia."
+                        ),
+                    },
+                    {
+                        "dia": "Dias 5, 6 e 7",
+                        "tarefa": (
+                            "Repara no que já tens, ou seja, Observa o Brincar dos teus filhos 3 Vezes. "
+                            "Os miúdos já brincam sozinhos mais do que imaginas, mas nem sempre reconhecemos a brincadeira "
+                            "(às vezes parece que estão só a vaguear, a fazer tolice ou a criar confusão). "
+                            "Por isso observa hoje e repara em três momentos em que eles brinquem de forma autónoma "
+                            "(a explorar, absorvidos em algo, por escolha própria).\n"
+                            "• Bloco de Notas Rápido no Telemóvel: cria uma nota fixa com o nome 'Momentos de Brincadeira' "
+                            "e, sempre que apanhares os miúdos absorvidos em algo sozinhos (mesmo que seja a alinhar "
+                            "carrinhos ou a olhar fixamente para as formigas no chão), escreve apenas uma linha rápida: "
+                            "10:15 - A construir uma torre com caixas de sapatos; 14:30 - A inventar uma história com os bonecos.\n"
+                            "• O 'Bloco de Notas de Bolso' de Papel: deixa um pequeno bloco de notas e uma caneta em cima "
+                            "da bancada da cozinha ou na mesa de centro. A ideia é ser físico e imediato: passas, vês, "
+                            "rabiscas duas palavras e segues com a tua vida.\n"
+                            "• O Registo Fotográfico Silencioso: se não tens pachorras para escrever apontamentos, usa a "
+                            "câmara do telemóvel. Tira uma fotografia rápida e discreta (sem flash) de três momentos "
+                            "diferentes em que eles estejam a brincar de forma autónoma. No final do dia, tens o registo "
+                            "visual perfeito na tua galeria.\n"
+                            "• O 'Check-in' Mental ao Fim do Dia: se fores daquelas pessoas que prefere não carregar tralha "
+                            "atrás, usa os momentos de transição (por exemplo, quando te deitas à noite ou enquanto bebes o teu "
+                            "chá) para recordar o dia e apontar mentalmente ou num papel: 'Hoje vi o João a inventar um jogo "
+                            "com almofadas e a Maria a desenhar sozinha durante 10 minutos.'\n"
+                            "• Partilha connosco as fotos do Antes + Depois e/ou da observação que fizeste dos 3 momentos "
+                            "de brincadeira autónoma!"
+                        ),
+                    },
+                ],
+            },
+            {
+                "semana": "Semana 2 · Ajuste e Simplificação",
+                "resumo_semana": "Pequenos ajustes práticos nas zonas observadas na Semana 1.",
+                "dias": [
+                    {"dia": "Dia 1", "tarefa": "Escolher a primeira zona prioritária a simplificar."},
+                    {"dia": "Dia 2", "tarefa": "Retirar objetos sem uso ou em excesso dessa zona."},
+                    {"dia": "Dia 3", "tarefa": "Organizar os materiais restantes ao alcance da criança."},
+                    {"dia": "Dias 4 a 7", "tarefa": "Observar como a criança interage com a zona ajustada."},
+                ],
+            },
         ],
     },
     "COMO É QUE O TEMPO NOS SERVE": {
@@ -386,11 +448,27 @@ Sem pressão, sem perfeição. Apenas presença e descobrires como a brincadeira
         "video_url": "",
         "audio_url": "",
         "pdf_url": "",
-        "checklist_semanal": [
-            "Semana 1 · Listar os momentos de maior pressa ou tensão ao longo da semana.",
-            "Semana 2 · Criar um ritual simples de 5 minutos para a transição mais difícil.",
-            "Semana 3 · Ajustar compromissos ao tempo e capacidade real da família.",
-            "Semana 4 · Avaliar ao fim de 3 semanas o que aliviou o cansaço.",
+        "semanas": [
+            {
+                "semana": "Semana 1 · Mapear Ritmos e Transições",
+                "resumo_semana": "Observar onde há mais pressa ou desgaste ao longo da semana.",
+                "dias": [
+                    {"dia": "Dia 1", "tarefa": "Anotar os momentos de maior pressa na rotina da manhã."},
+                    {"dia": "Dia 2", "tarefa": "Anotar os momentos de maior tensão no fim do dia."},
+                    {"dia": "Dia 3", "tarefa": "Identificar o que pode ser simplificado sem perder o essencial."},
+                    {"dia": "Dias 4 a 7", "tarefa": "Testar pequenas pausas de transição."},
+                ],
+            },
+            {
+                "semana": "Semana 2 · Rituais de Ancoragem",
+                "resumo_semana": "Criar rituais simples e previsíveis para a família.",
+                "dias": [
+                    {"dia": "Dia 1", "tarefa": "Escolher um ritual curto para a manhã."},
+                    {"dia": "Dia 2", "tarefa": "Escolher um ritual curto para o fim da tarde/deitar."},
+                    {"dia": "Dia 3", "tarefa": "Explicar os rituais às crianças de forma simples."},
+                    {"dia": "Dias 4 a 7", "tarefa": "Praticar e ajustar à capacidade real da família."},
+                ],
+            },
         ],
     },
     "COMO É QUE A ENERGIA NOS SERVE": {
@@ -401,11 +479,27 @@ Sem pressão, sem perfeição. Apenas presença e descobrires como a brincadeira
         "video_url": "",
         "audio_url": "",
         "pdf_url": "",
-        "checklist_semanal": [
-            "Semana 1 · Identificar o que drena e o que nutre a energia de cada adulto e criança.",
-            "Semana 2 · Reservar blocos curtos de descanso real sem ecrãs.",
-            "Semana 3 · Propor um convite de brincadeira ou criação livre.",
-            "Semana 4 · Ajustar fronteiras para proteger a energia familiar.",
+        "semanas": [
+            {
+                "semana": "Semana 1 · Radar de Energia",
+                "resumo_semana": "Reconhecer o que recarrega e o que esgota cada membro da família.",
+                "dias": [
+                    {"dia": "Dia 1", "tarefa": "Listar 3 coisas que recarregam a tua energia."},
+                    {"dia": "Dia 2", "tarefa": "Listar 3 coisas que drenam a tua energia."},
+                    {"dia": "Dia 3", "tarefa": "Observar o nível de energia das crianças ao longo do dia."},
+                    {"dia": "Dias 4 a 7", "tarefa": "Ajustar o ritmo diário aos picos de energia."},
+                ],
+            },
+            {
+                "semana": "Semana 2 · Descanso e Criatividade",
+                "resumo_semana": "Reservar tempo protegido para descanso real e criação.",
+                "dias": [
+                    {"dia": "Dia 1", "tarefa": "Marcar um bloco curto de descanso sem ecrãs."},
+                    {"dia": "Dia 2", "tarefa": "Propor um convite criativo simples em família."},
+                    {"dia": "Dia 3", "tarefa": "Cuidar de um momento de ligação tranquila a dois ou em grupo."},
+                    {"dia": "Dias 4 a 7", "tarefa": "Avaliar como a família se sente com estas pausas."},
+                ],
+            },
         ],
     },
     "COMO É QUE EVOLUÍMOS JUNTOS": {
@@ -416,11 +510,27 @@ Sem pressão, sem perfeição. Apenas presença e descobrires como a brincadeira
         "video_url": "",
         "audio_url": "",
         "pdf_url": "",
-        "checklist_semanal": [
-            "Semana 1 · Rever os anéis percorridos nos 12 meses e escolher 3 momentos marcantes.",
-            "Semana 2 · Conversar em família sobre o que aprenderam a atravessar.",
-            "Semana 3 · Escrever uma síntese ou carta sobre o crescimento conjunto.",
-            "Semana 4 · Definir uma intenção serena para o novo ciclo.",
+        "semanas": [
+            {
+                "semana": "Semana 1 · Memória do Ano",
+                "resumo_semana": "Rever os passos dados ao longo dos meses.",
+                "dias": [
+                    {"dia": "Dia 1", "tarefa": "Rever os temas mensais e escolher 3 momentos marcantes."},
+                    {"dia": "Dia 2", "tarefa": "Conversar em família sobre o que superaram juntos."},
+                    {"dia": "Dia 3", "tarefa": "Reunir fotos, desenhos ou notas do percurso."},
+                    {"dia": "Dias 4 a 7", "tarefa": "Começar o registo de memória familiar."},
+                ],
+            },
+            {
+                "semana": "Semana 2 · Carta e Intenção de Legado",
+                "resumo_semana": "Escrever o que fica como semente para o futuro.",
+                "dias": [
+                    {"dia": "Dia 1", "tarefa": "Escrever uma mensagem ou carta para a família."},
+                    {"dia": "Dia 2", "tarefa": "Identificar valores que querem cultivar no próximo ciclo."},
+                    {"dia": "Dia 3", "tarefa": "Partilhar o registo num momento sereno."},
+                    {"dia": "Dias 4 a 7", "tarefa": "Guardar o registo e celebrar o caminho."},
+                ],
+            },
         ],
     },
 }
@@ -487,13 +597,11 @@ svg_mandala = """
         <stop offset="100%" stop-color="#7B5938"/>
       </radialGradient>
 
-      <!-- Caminhos curvos nos 4 quadrantes externos (raio 318) -->
       <path id="arcoEspaco" d="M 30 -316.6 A 318 318 0 0 1 316.6 30" fill="none"/>
       <path id="arcoTempo" d="M 316.6 30 A 318 318 0 0 1 30 316.6" fill="none"/>
       <path id="arcoEnergia" d="M -30 316.6 A 318 318 0 0 1 -316.6 30" fill="none"/>
       <path id="arcoEvolucao" d="M -316.6 -30 A 318 318 0 0 1 -30 -316.6" fill="none"/>
 
-      <!-- 12 Caminhos curvos no anel dos meses (raio 243) virados para os arcos -->
       <path id="mesArc0" d="M 7.5 -242.9 A 243 243 0 0 1 118.2 -212.3" fill="none"/>
       <path id="mesArc1" d="M 124.8 -208.5 A 243 243 0 0 1 208.5 -124.8" fill="none"/>
       <path id="mesArc2" d="M 212.3 -118.2 A 243 243 0 0 1 242.9 -7.5" fill="none"/>
@@ -511,13 +619,11 @@ svg_mandala = """
       <path id="mesArc11" d="M -118.2 -212.3 A 243 243 0 0 1 -7.5 -242.9" fill="none"/>
     </defs>
 
-    <!-- 4 Arcos Externos (Projetos Sazonais) -->
     <path d="M 0 -345 A 345 345 0 0 1 345 0 L 265 0 A 265 265 0 0 0 0 -265 Z" fill="#8FB0B5" opacity="0.88"/>
     <path d="M 345 0 A 345 345 0 0 1 0 345 L 0 265 A 265 265 0 0 0 265 0 Z" fill="#A9B5A8" opacity="0.88"/>
     <path d="M 0 345 A 345 345 0 0 1 -345 0 L -265 0 A 265 265 0 0 0 0 265 Z" fill="#D5B3AE" opacity="0.88"/>
     <path d="M -345 0 A 345 345 0 0 1 0 -345 L 0 -265 A 265 265 0 0 0 -265 0 Z" fill="#D4CFA9" opacity="0.88"/>
 
-    <!-- Textos Curvos dos 4 Quadrantes -->
     <text font-size="13.5" font-weight="bold" letter-spacing="1.8" fill="#1F2D30">
       <textPath href="#arcoEspaco" startOffset="50%" text-anchor="middle">COMO É QUE O ESPAÇO NOS SERVE</textPath>
     </text>
@@ -531,11 +637,9 @@ svg_mandala = """
       <textPath href="#arcoEvolucao" startOffset="50%" text-anchor="middle">COMO É QUE EVOLUÍMOS JUNTOS</textPath>
     </text>
 
-    <!-- Anel dos 12 Temas Mensais -->
     <circle cx="0" cy="0" r="265" fill="#F4F1EC" stroke="#5E564F" stroke-width="1.2"/>
     <circle cx="0" cy="0" r="222" fill="url(#troncoGrad)" stroke="#5E564F" stroke-width="1.5"/>
 
-    <!-- Anéis de Crescimento do Tronco -->
     <circle cx="0" cy="0" r="190" fill="none" stroke="#6E4E2E" stroke-width="0.9" opacity="0.55"/>
     <circle cx="0" cy="0" r="155" fill="none" stroke="#6E4E2E" stroke-width="1.1" opacity="0.5"/>
     <circle cx="0" cy="0" r="120" fill="none" stroke="#6E4E2E" stroke-width="0.8" opacity="0.55"/>
@@ -543,7 +647,6 @@ svg_mandala = """
     <circle cx="0" cy="0" r="50" fill="none" stroke="#6E4E2E" stroke-width="0.9" opacity="0.6"/>
     <circle cx="0" cy="0" r="22" fill="#C9A374" stroke="#6E4E2E" stroke-width="1.2"/>
 
-    <!-- 12 Divisões Radiais -->
     <g stroke="#4A3826" stroke-width="1" opacity="0.75">
       <line x1="0" y1="-22" x2="0" y2="-265"/>
       <line x1="11" y1="-19" x2="132.5" y2="-229.5"/>
@@ -559,7 +662,6 @@ svg_mandala = """
       <line x1="-11" y1="-19" x2="-132.5" y2="-229.5"/>
     </g>
 
-    <!-- Nomes dos 12 Meses Curvos ao Longo do Anel -->
     <g font-size="10.5" font-weight="bold" letter-spacing="1.2" fill="#2E2A27">
       <text><textPath href="#mesArc0" startOffset="50%" text-anchor="middle">LAR</textPath></text>
       <text><textPath href="#mesArc1" startOffset="50%" text-anchor="middle">ENVOLVENTE</textPath></text>
@@ -581,7 +683,7 @@ svg_mandala = """
 </div>
 """
 
-# --- 9. NAVEGAÇÃO PRINCIPAL (COM SEPARADOR "BEM VINDAS" EM CIMA) ---
+# --- 9. NAVEGAÇÃO PRINCIPAL ---
 aba_boas_vindas, aba_mandala, aba_projetos, aba_mentoria, aba_info = st.tabs(
     [
         "🎬 Bem Vindas",
@@ -705,14 +807,16 @@ with aba_projetos:
         estado_proj = "fechado"
         badge_proj = f'<span class="badge-fechado">Encerrado em {fecha.strftime("%d/%m/%Y")}</span>'
 
+    proposta_formatada = proj["proposta"].replace("\n\n", "<br><br>").replace("\n", "<br>")
+
     st.markdown(
         f"""
         <div class="card-box">
             <div style="margin-bottom:0.4rem;">{badge_proj}</div>
             <div style="font-size:0.8rem; color:#6B625A;">{proj['meses']}</div>
             <h3 style="margin:0.2rem 0 0.5rem 0; font-family:Georgia,serif;">{trimestre_sel}</h3>
-            <p style="font-size:1.02rem;">{proj['proposta']}</p>
-            <div style="font-size:0.85rem; color:#5E564F;">
+            <p style="font-size:1.02rem; line-height:1.55;">{proposta_formatada}</p>
+            <div style="font-size:0.85rem; color:#5E564F; margin-top:0.75rem;">
                 <strong>Janela do projeto:</strong> {abre.strftime("%d/%m/%Y")} a {fecha.strftime("%d/%m/%Y")} (último dia do mês)
             </div>
         </div>
@@ -755,9 +859,22 @@ with aba_projetos:
             else:
                 st.info("Cole o link do PDF do projeto em `pdf_url`.")
 
-        st.markdown("**✅ Checklist Semanal do Projeto:**")
-        for idx_chk, item in enumerate(proj.get("checklist_semanal", [])):
-            st.checkbox(item, key=f"chk_{trimestre_sel}_{idx_chk}")
+        st.markdown("### 🗓️ Plano por Semanas e Checklist por Dias")
+        semanas_lista = proj.get("semanas", [])
+        if semanas_lista:
+            abas_sem = st.tabs([s["semana"] for s in semanas_lista])
+            for idx_sem, sem in enumerate(semanas_lista):
+                with abas_sem[idx_sem]:
+                    st.markdown(f"**{sem['semana']}**")
+                    if sem.get("resumo_semana"):
+                        st.write(sem["resumo_semana"])
+                    st.divider()
+                    for idx_dia, d_item in enumerate(sem.get("dias", [])):
+                        rotulo = f"**{d_item['dia']}** — {d_item['tarefa']}"
+                        st.checkbox(
+                            rotulo,
+                            key=f"chk_{trimestre_sel}_{idx_sem}_{idx_dia}",
+                        )
 
 with aba_mentoria:
     st.subheader("Biblioteca de Gravações · Sessões ao Vivo")
