@@ -697,7 +697,7 @@ svg_mandala = """
 """
 
 # --- 9. NAVEGAÇÃO PRINCIPAL (LANDING PAGE EM "NINHO - MENSAL") ---
-aba_mandala, aba_boas_vindas, aba_projetos, aba_mentoria, aba_info = st.tabs(
+aba_mandala, aba_boas_vindas, aba_projetos, aba_mentoria, aba_flor_nia, aba_info = st.tabs(
     [
         "🌳 Ninho - Mensal",
         "🎬 Bem Vindas",
@@ -968,6 +968,9 @@ with aba_mentoria:
                 for marca in marcas:
                     st.markdown(f"* {marca}")
 
+with aba_flor_nia::
+    st.subheader("Brevemente! A o Ninho e a Tânia no teu bolso! estamos só a treinar a IA com as Vossas perguntas e as minhas respostas!")
+    
 with aba_info:
     st.subheader("Modalidades e Estrutura do Programa NINHO")
     c1, c2 = st.columns(2)
