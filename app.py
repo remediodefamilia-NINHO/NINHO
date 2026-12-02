@@ -968,7 +968,7 @@ with aba_mentoria:
                 for marca in marcas:
                     st.markdown(f"* {marca}")
 
-with aba_flor_nia::
+with aba_flor_nia:
     st.subheader("Brevemente! A o Ninho e a Tânia no teu bolso! estamos só a treinar a IA com as Vossas perguntas e as minhas respostas!")
     
 with aba_info:
