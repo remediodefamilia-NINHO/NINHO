@@ -1,90 +1,1018 @@
-import hashlib
+import calendar
+from datetime import date, datetime
+import os
+import re
 import streamlit as st
+import streamlit.components.v1 as components
 
-SENHA_ADMIN_BACKOFFICE = "admin-ninho-2026"
-CLIENTES_BLOQUEADOS_INICIAIS = set()  # ex.: {"exemplo@familia.pt"}
+st.set_page_config(
+    page_title="NINHO · a dor começa e acaba na família",
+    page_icon="🪺",
+    layout="wide",
+)
+
+# --- ESTILO EDITORIAL ORGÂNICO ---
+st.markdown(
+    """
+    <style>
+        .stApp {
+            background-color: #F4F1EC;
+            color: #3A3531;
+        }
+        .ninho-header {
+            text-align: center;
+            padding: 0.5rem 0 1rem 0;
+        }
+        .ninho-sub {
+            font-style: italic;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            color: #6B625A;
+        }
+        .ninho-title {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 2.6rem;
+            letter-spacing: 0.08em;
+            color: #2E2A27;
+            margin: 0.15rem 0;
+        }
+        .card-box {
+            background-color: #FAF8F5;
+            border: 1px solid #DFD8CE;
+            border-radius: 14px;
+            padding: 1.25rem;
+            margin-bottom: 1rem;
+        }
+        .comentario-box {
+            background-color: #FAF8F5;
+            border-left: 3px solid #8FB0B5;
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            margin-bottom: 0.6rem;
+        }
+        .badge-aberto {
+            display: inline-block;
+            background-color: #DCE7DC;
+            color: #264227;
+            padding: 0.2rem 0.65rem;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 600;
+        }
+        .badge-bloqueado {
+            display: inline-block;
+            background-color: #ECE5DC;
+            color: #6B5E51;
+            padding: 0.2rem 0.65rem;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 600;
+        }
+        .badge-fechado {
+            display: inline-block;
+            background-color: #EAD8D5;
+            color: #632C26;
+            padding: 0.2rem 0.65rem;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 600;
+        }
+        @media (max-width: 768px) {
+            .ninho-title {
+                font-size: 1.8rem !important;
+            }
+            iframe[title="streamlit_components_v1.html"] {
+                height: 360px !important;
+            }
+        }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+
+
+def ultimo_dia_do_mes(ano: int, mes: int) -> date:
+    """Devolve o último dia do calendário para um dado ano e mês."""
+    ultimo_dia = calendar.monthrange(ano, mes)[1]
+    return date(ano, mes, ultimo_dia)
+
+
+def extrair_id_drive(url: str) -> str | None:
+    """Extrai o ID de um ficheiro do Google Drive a partir do link de partilha."""
+    if not url:
+        return None
+    padroes = [
+        r"/file/d/([a-zA-Z0-9_-]+)",
+        r"id=([a-zA-Z0-9_-]+)",
+    ]
+    for padrao in padroes:
+        match = re.search(padrao, url)
+        if match:
+            return match.group(1)
+    return None
+
+
+def link_stream_drive(url: str) -> str:
+    """Converte um link de partilha do Google Drive num URL direto para áudio/vídeo/PDF."""
+    file_id = extrair_id_drive(url)
+    if file_id:
+        return f"https://drive.google.com/uc?export=download&id={file_id}"
+    return url
+
+
+def link_preview_drive(url: str) -> str:
+    """Converte um link do Google Drive para pré-visualização no navegador."""
+    file_id = extrair_id_drive(url)
+    if file_id:
+        return f"https://drive.google.com/file/d/{file_id}/preview"
+    return url
 
 
 @st.cache_resource
-def obter_gestao_acessos() -> dict:
-    """Guarda clientes bloqueados e registo de entradas em memória do servidor."""
-    return {
-        "bloqueados": set(CLIENTES_BLOQUEADOS_INICIAIS),
-        "entradas": [],
-    }
+def obter_mural_comentarios() -> dict[int, list[dict]]:
+    """Armazena os comentários em memória partilhada enquanto o servidor estiver ativo."""
+    return {m_num: [] for m_num in range(1, 13)}
 
 
-def normalizar_id_cliente(identificador: str) -> str:
-    return identificador.strip().lower()
+# --- 1. AUTENTICAÇÃO SIMPLES PARA CLIENTES TESTE ---
+SENHA_GRUPO_TESTE = "ninho2026"
 
+if "autenticado" not in st.session_state:
+    st.session_state.autenticado = False
 
-def cliente_esta_bloqueado(identificador: str) -> bool:
-    gestao = obter_gestao_acessos()
-    return normalizar_id_cliente(identificador) in gestao["bloqueados"]
-
-
-# --- NO ECRÃ DE ENTRADA (APÓS VALIDAR A PALAVRA-PASSE DO GRUPO) ---
-id_cliente = st.text_input(
-    "E-mail ou código da sua família",
-    placeholder="Ex: familia.silva@exemplo.com",
-)
-# Ao clicar em "Entrar no Ninho":
-# id_limpo = normalizar_id_cliente(id_cliente)
-# st.session_state.cliente_id = id_limpo
-# gestao = obter_gestao_acessos()
-# if id_limpo and id_limpo not in gestao["entradas"]:
-#     gestao["entradas"].append(id_limpo)
-
-
-# --- BLOQUEIO DE CONTEÚDOS QUANDO O CLIENTE ESTÁ NA LISTA ---
-cliente_atual = st.session_state.get("cliente_id", "")
-if cliente_atual and cliente_esta_bloqueado(cliente_atual):
-    st.error("Acesso temporariamente suspenso por regularização pendente.")
-    st.info(
-        "A sua palavra-passe geral mantém-se igual. Assim que o pagamento for "
-        "confirmado, o acesso é reativado sem necessidade de alterar chaves. "
-        "Contacto: remediodefamilia@gmail.com"
-    )
+if not st.session_state.autenticado:
+    col_l, col_m, col_r = st.columns([1, 1.4, 1])
+    with col_m:
+        st.markdown(
+            """
+            <div class="ninho-header">
+                <div class="ninho-sub">Programa · Remédio de Família</div>
+                <div class="ninho-title">NINHO</div>
+                <p style="color:#5E564F; font-size:0.95rem;">
+                    Espaço de teste para famílias convidadas
+                </p>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+        with st.container(border=True):
+            senha = st.text_input(
+                "Palavra-passe de acesso",
+                type="password",
+                placeholder="Introduza a chave do grupo piloto",
+            )
+            if st.button("Entrar no Ninho", use_container_width=True):
+                if senha.strip() == SENHA_GRUPO_TESTE:
+                    st.session_state.autenticado = True
+                    st.rerun()
+                else:
+                    st.error("Palavra-passe incorreta. Verifique com a facilitadora.")
     st.stop()
 
-
-# --- MINI-BACKOFFICE NA BARRA LATERAL ---
+# --- 2. CONTROLO DE DATA (HOJE OU SIMULAÇÃO PARA TESTE) ---
+hoje_real = date.today()
 with st.sidebar:
-    st.divider()
-    st.markdown("### 🔐 Backoffice (Facilitadora)")
-    senha_admin = st.text_input(
-        "Chave de administração",
-        type="password",
-        key="admin_senha_input",
+    st.markdown("### 📅 Simulador de Data (Teste)")
+    modo_simulacao = st.checkbox("Simular outra data para testar bloqueios", value=False)
+    if modo_simulacao:
+        data_ativa = st.date_input("Escolha a data de referência:", value=hoje_real)
+    else:
+        data_ativa = hoje_real
+    st.caption(f"Data ativa: **{data_ativa.strftime('%d/%m/%Y')}**")
+
+# --- 3. VÍDEOS DE BOAS-VINDAS ---
+VIDEOS_BOAS_VINDAS = [
+    {
+        "titulo": "Bem Vindas ao NINHO!",
+        "descricao": "Chegaste ao Ninho! Aqui podes encontrar as primeiras orientações para te deliciares com o NINHO!",
+        "video_url": "https://youtu.be/F6oDffRsQqo",
+    },
+    {
+        "titulo": "Como funciona o NINHO?",
+        "descricao": "Como navegar no NINHO, nos temas mensais, nos projetos trimestrais e na mentoria.",
+        "video_url": "https://youtu.be/izXft3EeRk8",
+    },
+]
+
+# --- 4. DADOS DOS 12 MESES (ABERTURA SEMPRE NO DIA 1) ---
+MESES = [
+    {
+        "num": 1,
+        "tema": "LAR",
+        "trimestre": "COMO É QUE O ESPAÇO NOS SERVE",
+        "abre_em": date(2026, 11, 1),
+        "resumo": "Criar um Lar - Raizes e Asas.",
+        "audio": "conteudos/mes_01_lar.mp3",
+        "audio_url": "https://youtu.be/_35gH9pZao4",
+        "pdf": "conteudos/mes_01_lar.pdf",
+        "pdf_url": "https://drive.google.com/file/d/15YnG0VENNH1IeHZ3vSgLDtOo-TbGDxjw/view?usp=drive_link",
+        "video": "",
+    },
+    {
+        "num": 2,
+        "tema": "ENVOLVENTE",
+        "trimestre": "COMO É QUE O ESPAÇO NOS SERVE",
+        "abre_em": date(2026, 12, 1),
+        "resumo": "Observar o ambiente que rodeia a casa, a luz, os sons e os estímulos do quotidiano.",
+        "audio": "conteudos/mes_02_envolvente.mp3",
+        "audio_url": "https://youtu.be/Ur_83AGeCM4",
+        "pdf": "conteudos/mes_02_envolvente.pdf",
+        "pdf_url": "https://drive.google.com/file/d/1jf5IS4mkvWwybkp_jQWngaBKJcsmh93x/view?usp=drive_link",
+        "video": "",
+    },
+    {
+        "num": 3,
+        "tema": "PERTENÇA",
+        "trimestre": "COMO É QUE O ESPAÇO NOS SERVE",
+        "abre_em": date(2027, 1, 1),
+        "resumo": "Pertencer, tem lugar à mesa.",
+        "audio": "conteudos/mes_03_pertenca.mp3",
+        "audio_url": "",
+        "pdf": "conteudos/mes_03_pertenca.pdf",
+        "pdf_url": "",
+        "video": "",
+    },
+    {
+        "num": 4,
+        "tema": "RITMOS",
+        "trimestre": "COMO É QUE O TEMPO NOS SERVE",
+        "abre_em": date(2027, 2, 1),
+        "resumo": "Encontrar cadências naturais entre movimento e pausa ao longo do dia e da semana.",
+        "audio": "conteudos/mes_04_ritmos.mp3",
+        "audio_url": "",
+        "pdf": "conteudos/mes_04_ritmos.pdf",
+        "pdf_url": "",
+        "video": "",
+    },
+    {
+        "num": 5,
+        "tema": "RITUAIS",
+        "trimestre": "COMO É QUE O TEMPO NOS SERVE",
+        "abre_em": date(2027, 3, 1),
+        "resumo": "Pequenos gestos repetidos que dão previsibilidade, segurança e ligação afetiva.",
+        "audio": "conteudos/mes_05_rituais.mp3",
+        "audio_url": "",
+        "pdf": "conteudos/mes_05_rituais.pdf",
+        "pdf_url": "",
+        "video": "",
+    },
+    {
+        "num": 6,
+        "tema": "CAPACIDADE",
+        "trimestre": "COMO É QUE O TEMPO NOS SERVE",
+        "abre_em": date(2027, 4, 1),
+        "resumo": "Ajustar expectativas ao tempo real da família e reconhecer o que cabe em cada fase.",
+        "audio": "conteudos/mes_06_capacidade.mp3",
+        "audio_url": "",
+        "pdf": "conteudos/mes_06_capacidade.pdf",
+        "pdf_url": "",
+        "video": "",
+    },
+    {
+        "num": 7,
+        "tema": "LAÇOS",
+        "trimestre": "COMO É QUE A ENERGIA NOS SERVE",
+        "abre_em": date(2027, 5, 1),
+        "resumo": "Cuidar dos vínculos entre adultos e crianças, irmãos e rede próxima sem desgaste.",
+        "audio": "conteudos/mes_07_lacos.mp3",
+        "audio_url": "",
+        "pdf": "conteudos/mes_07_lacos.pdf",
+        "pdf_url": "",
+        "video": "",
+    },
+    {
+        "num": 8,
+        "tema": "DESCANSO",
+        "trimestre": "COMO É QUE A ENERGIA NOS SERVE",
+        "abre_em": date(2027, 6, 1),
+        "resumo": "Recuperar energia verdadeira — não apenas parar de fazer, mas repor vitalidade.",
+        "audio": "conteudos/mes_08_descanso.mp3",
+        "audio_url": "",
+        "pdf": "conteudos/mes_08_descanso.pdf",
+        "pdf_url": "",
+        "video": "",
+    },
+    {
+        "num": 9,
+        "tema": "CRIATIVIDADE",
+        "trimestre": "COMO É QUE A ENERGIA NOS SERVE",
+        "abre_em": date(2027, 7, 1),
+        "resumo": "Abrir espaço para o jogo livre, a imaginação e soluções vivas no dia a dia.",
+        "audio": "conteudos/mes_09_criatividade.mp3",
+        "audio_url": "",
+        "pdf": "conteudos/mes_09_criatividade.pdf",
+        "pdf_url": "",
+        "video": "",
+    },
+    {
+        "num": 10,
+        "tema": "RESILIÊNCIA",
+        "trimestre": "COMO É QUE EVOLUÍMOS JUNTOS",
+        "abre_em": date(2027, 8, 1),
+        "resumo": "Atravessar tempestades, frustrações e mudanças sem perder a bússola relacional.",
+        "audio": "conteudos/mes_10_resiliencia.mp3",
+        "audio_url": "",
+        "pdf": "conteudos/mes_10_resiliencia.pdf",
+        "pdf_url": "",
+        "video": "",
+    },
+    {
+        "num": 11,
+        "tema": "CARÁCTER",
+        "trimestre": "COMO É QUE EVOLUÍMOS JUNTOS",
+        "abre_em": date(2027, 9, 1),
+        "resumo": "Acompanhar a formação da integridade, empatia e responsabilidade em cada criança.",
+        "audio": "conteudos/mes_11_caracter.mp3",
+        "audio_url": "",
+        "pdf": "conteudos/mes_11_caracter.pdf",
+        "pdf_url": "",
+        "video": "",
+    },
+    {
+        "num": 12,
+        "tema": "LEGADO",
+        "trimestre": "COMO É QUE EVOLUÍMOS JUNTOS",
+        "abre_em": date(2027, 10, 1),
+        "resumo": "Integrar o caminho percorrido no ano e definir o que fica como semente para o futuro.",
+        "audio": "conteudos/mes_12_legado.mp3",
+        "audio_url": "",
+        "pdf": "conteudos/mes_12_legado.pdf",
+        "pdf_url": "",
+        "video": "",
+    },
+]
+
+# --- 5. PROJETOS SAZONAIS / TRIMESTRAIS (CHECKLIST POR SEMANAS E POR DIAS) ---
+PROJETOS_SAZONAIS = {
+    "COMO É QUE O ESPAÇO NOS SERVE": {
+        "meses": "Meses 1 a 3 · Projeto Espaço: Refúgio de brincadeira independente",
+        "abre_em": date(2026, 11, 1),
+        "fecha_em": ultimo_dia_do_mes(2027, 1),
+        "proposta": (
+            "Vamos criar um Refúgio!! A tua casa tem o poder de ser o teu co-parente. "
+            "Pensa nos dias mais caóticos, de pandemias, apagões, tempestades, teletrabalho, doença, "
+            "fins de semana presos em casa! Imagina se a tua casa trabalhar contigo, para ti, para os teus filhos, "
+            "a sua criatividade, a sua concentração, o seu aborrecimento.\n\n"
+            "Este é um projeto para desenvolver entre 15 de janeiro e 31 de março, durante a Estação Espaço! "
+            "Nestas 11 semanas vais tornar-te uma designer do espaço de infância, configurar as 5 zonas cruciais "
+            "de brincadeira independente e transformar o teu espaço num refúgio que estimula a brincadeira. "
+            "Não estamos a falar de remodelações dispendiosas — trata-se de usar o que já tens para 'Criar um Refúgio'.\n\n"
+            "É por isso fundamental pensarmos na forma como organizamos o espaço onde as crianças vivem e brincam. "
+            "Uma das formas mais eficazes de o fazer é dividindo a casa por zonas. Existem 5 zonas de brincadeira independente:\n"
+            "1) ZONA DE IMAGINAÇÃO - Construir, Criar, Fingir (Faz de Conta);\n"
+            "2) ZONA DA CONFUSÃO (ou SUJA, que na realidade é Sensorial!) - Criar, Expressar, Trabalhar Manualmente;\n"
+            "3) ZONA DE MOVIMENTO - Mexer o corpo - Esticar, Equilibrar, Girar;\n"
+            "4) ZONA DE SILÊNCIO - Descansar, Ler, Regular;\n"
+            "5) ZONA DE FOCO - Experimentar, Estudar, Explorar.\n\n"
+            "Usa este mapa construído dia a dia, semana a semana, para acompanhares o teu progresso ao longo do projeto "
+            "do teu lar! Não precisas de ser rígida com os dias e as semanas. São sugestões para chegares ao teu destino "
+            "de criares um Refúgio. Mas és tu que podes determinar as paragens e o caminho! "
+            "Vamos começar! Está na hora de vestires o teu chapéu de designer!"
+        ),
+        "video_url": "",
+        "audio_url": "",
+        "pdf_url": "",
+        "semanas": [
+            {
+                "semana": "Semana 1 · Observação (sugestão: de 15 a 21 de janeiro)",
+                "resumo_semana": (
+                    "Esta primeira semana é para reservares um momento para ti, consultares o guia e áudio, "
+                    "começares a simplificar e seres honesta contigo própria sobre como está o jogo autónomo "
+                    "dos teus miúdos neste momento — e onde gostarias que estivesse. "
+                    "Sem pressão, sem perfeição. Apenas presença e descobrires como a brincadeira independente "
+                    "se encaixa nos teus valores."
+                ),
+                "dias": [
+                    {
+                        "dia": "Dia 1",
+                        "tarefa": (
+                            "#Antes - Antes de começares a fazer alterações físicas em casa, tira uma fotografia "
+                            "das zonas de brincadeira já existentes na tua casa, antes de criares o quer que seja."
+                        ),
+                    },
+                    {
+                        "dia": "Dia 2",
+                        "tarefa": "Ouve o Áudio do projeto e faz o download e imprime o Guia.",
+                    },
+                    {
+                        "dia": "Dia 3",
+                        "tarefa": (
+                            "Clarificar o teu 'porquê': Porque é que é importante Criar um Refúgio de Brincadeira "
+                            "independente! Quando a rotina diária nos consome, é muito fácil olhar para a organização "
+                            "dos espaços de brincar como mais uma tarefa exaustiva na nossa imensa lista de afazeres. "
+                            "'Para que serve ter o trabalho de montar zonas específicas, se os miúdos vão desarrumar "
+                            "tudo dali a cinco minutos?'"
+                        ),
+                    },
+                    {
+                        "dia": "Dia 4",
+                        "tarefa": (
+                            "Dá a ti mesma permissão radical para deitar fora crenças antigas sobre como a casa "
+                            "'deve' ser e usa o processo para criar o teu próprio refúgio. Identifica-as usando o Guia."
+                        ),
+                    },
+                    {
+                        "dia": "Dias 5, 6 e 7",
+                        "tarefa": (
+                            "Repara no que já tens, ou seja, Observa o Brincar dos teus filhos 3 Vezes. "
+                            "Os miúdos já brincam sozinhos mais do que imaginas, mas nem sempre reconhecemos a brincadeira "
+                            "(às vezes parece que estão só a vaguear, a fazer tolice ou a criar confusão). "
+                            "Por isso observa hoje e repara em três momentos em que eles brinquem de forma autónoma "
+                            "(a explorar, absorvidos em algo, por escolha própria).\n"
+                            "• Bloco de Notas Rápido no Telemóvel: cria uma nota fixa com o nome 'Momentos de Brincadeira' "
+                            "e, sempre que apanhares os miúdos absorvidos em algo sozinhos (mesmo que seja a alinhar "
+                            "carrinhos ou a olhar fixamente para as formigas no chão), escreve apenas uma linha rápida: "
+                            "10:15 - A construir uma torre com caixas de sapatos; 14:30 - A inventar uma história com os bonecos.\n"
+                            "• O 'Bloco de Notas de Bolso' de Papel: deixa um pequeno bloco de notas e uma caneta em cima "
+                            "da bancada da cozinha ou na mesa de centro. A ideia é ser físico e imediato: passas, vês, "
+                            "rabiscas duas palavras e segues com a tua vida.\n"
+                            "• O Registo Fotográfico Silencioso: se não tens pachorras para escrever apontamentos, usa a "
+                            "câmara do telemóvel. Tira uma fotografia rápida e discreta (sem flash) de três momentos "
+                            "diferentes em que eles estejam a brincar de forma autónoma. No final do dia, tens o registo "
+                            "visual perfeito na tua galeria.\n"
+                            "• O 'Check-in' Mental ao Fim do Dia: se fores daquelas pessoas que prefere não carregar tralha "
+                            "atrás, usa os momentos de transição (por exemplo, quando te deitas à noite ou enquanto bebes o teu "
+                            "chá) para recordar o dia e apontar mentalmente ou num papel: 'Hoje vi o João a inventar um jogo "
+                            "com almofadas e a Maria a desenhar sozinha durante 10 minutos.'\n"
+                            "• Partilha connosco as fotos do Antes + Depois e/ou da observação que fizeste dos 3 momentos "
+                            "de brincadeira autónoma!"
+                        ),
+                    },
+                ],
+            },
+            {
+                "semana": "Semana 2 · Remover (sugestão: de 22 a 28 janeiro)",
+                "resumo_semana": "Vamos começar a preparar o terreno, abrindo espaço físico e mental em casa.",
+                "dias": [
+                    {
+                        "dia": "Dias 1 a 7",
+                        "tarefa": (
+                            "Retira, destralha e elimina três brinquedos, por dia ou ao longo da semana: "
+                            "a) brinquedos ou peças partidas; b) com peças em falta; c) que geram ruído visual; "
+                            "d) que brincam pela criança (automáticos, em que a criança só observa ou só ouve). "
+                            "Coloca esses itens no lixo, na reciclagem ou doa-os, criando espaço em branco. "
+                            "Tira uma fotografia dos três artigos que decidiste retirar e partilha. "
+                            "Partilha connosco as fotos do Antes + Depois e/ou do que removeste!"
+                        ),
+                    },
+                ],
+            },
+            {
+                "semana": "Semana 3 · Remover (sugestão: de 29 de janeiro a 5 de fevereiro)",
+                "resumo_semana": "Rotação e Limpeza de Superfícies: Vamos dar uma nova perspetiva ao que já tens e limpar o campo de ação.",
+                "dias": [
+                    {
+                        "dia": "Dias 1 a 3",
+                        "tarefa": (
+                            "Escolhe três brinquedos ou categorias de brinquedos (como um conjunto de Lego ou um saco de bonecas) "
+                            "e guarda-os num armário fora de vista por um tempo."
+                        ),
+                    },
+                    {
+                        "dia": "Dias 4 a 7",
+                        "tarefa": (
+                            "Identifica três superfícies de brincadeira (como a mesa de centro, a mesa de jantar ou um tapete) "
+                            "e limpa-as completamente, removendo tudo para prepará-las para as futuras zonas. "
+                            "Partilha connosco as fotos do Antes + Depois e/ou dos brinquedos que guardaste ou mesmo das "
+                            "superfícies que desimpediste!!"
+                        ),
+                    },
+                ],
+            },
+        ],
+    },
+    "COMO É QUE O TEMPO NOS SERVE": {
+        "meses": "Meses 4 a 6 · Ritmos, Rituais e Capacidade",
+        "abre_em": date(2027, 2, 1),
+        "fecha_em": ultimo_dia_do_mes(2027, 4),
+        "proposta": "Desenhar um ritmo semanal leve e 2 rituais de transição (manhã e fim de dia) ajustados à capacidade real da família.",
+        "video_url": "",
+        "audio_url": "",
+        "pdf_url": "",
+        "semanas": [
+            {
+                "semana": "Semana 1 · Mapear Ritmos e Transições",
+                "resumo_semana": "Observar onde há mais pressa ou desgaste ao longo da semana.",
+                "dias": [
+                    {"dia": "Dia 1", "tarefa": "Anotar os momentos de maior pressa na rotina da manhã."},
+                    {"dia": "Dia 2", "tarefa": "Anotar os momentos de maior tensão no fim do dia."},
+                    {"dia": "Dia 3", "tarefa": "Identificar o que pode ser simplificado sem perder o essencial."},
+                    {"dia": "Dias 4 a 7", "tarefa": "Testar pequenas pausas de transição."},
+                ],
+            },
+            {
+                "semana": "Semana 2 · Rituais de Ancoragem",
+                "resumo_semana": "Criar rituais simples e previsíveis para a família.",
+                "dias": [
+                    {"dia": "Dia 1", "tarefa": "Escolher um ritual curto para a manhã."},
+                    {"dia": "Dia 2", "tarefa": "Escolher um ritual curto para o fim da tarde/deitar."},
+                    {"dia": "Dia 3", "tarefa": "Explicar os rituais às crianças de forma simples."},
+                    {"dia": "Dias 4 a 7", "tarefa": "Praticar e ajustar à capacidade real da família."},
+                ],
+            },
+        ],
+    },
+    "COMO É QUE A ENERGIA NOS SERVE": {
+        "meses": "Meses 7 a 9 · Laços, Descanso e Criatividade",
+        "abre_em": date(2027, 5, 1),
+        "fecha_em": ultimo_dia_do_mes(2027, 7),
+        "proposta": "Construir um plano de reposição energética onde descanso, vínculos e brincadeira criativa tenham lugar protegido.",
+        "video_url": "",
+        "audio_url": "",
+        "pdf_url": "",
+        "semanas": [
+            {
+                "semana": "Semana 1 · Radar de Energia",
+                "resumo_semana": "Reconhecer o que recarrega e o que esgota cada membro da família.",
+                "dias": [
+                    {"dia": "Dia 1", "tarefa": "Listar 3 coisas que recarregam a tua energia."},
+                    {"dia": "Dia 2", "tarefa": "Listar 3 coisas que drenam a tua energia."},
+                    {"dia": "Dia 3", "tarefa": "Observar o nível de energia das crianças ao longo do dia."},
+                    {"dia": "Dias 4 a 7", "tarefa": "Ajustar o ritmo diário aos picos de energia."},
+                ],
+            },
+            {
+                "semana": "Semana 2 · Descanso e Criatividade",
+                "resumo_semana": "Reservar tempo protegido para descanso real e criação.",
+                "dias": [
+                    {"dia": "Dia 1", "tarefa": "Marcar um bloco curto de descanso sem ecrãs."},
+                    {"dia": "Dia 2", "tarefa": "Propor um convite criativo simples em família."},
+                    {"dia": "Dia 3", "tarefa": "Cuidar de um momento de ligação tranquila a dois ou em grupo."},
+                    {"dia": "Dias 4 a 7", "tarefa": "Avaliar como a família se sente com estas pausas."},
+                ],
+            },
+        ],
+    },
+    "COMO É QUE EVOLUÍMOS JUNTOS": {
+        "meses": "Meses 10 a 12 · Resiliência, Carácter e Legado",
+        "abre_em": date(2027, 8, 1),
+        "fecha_em": ultimo_dia_do_mes(2027, 10),
+        "proposta": "Consolidar o percurso anual num registo de memória familiar (caderno, linha do tempo ou carta) que celebre o crescimento conjunto.",
+        "video_url": "",
+        "audio_url": "",
+        "pdf_url": "",
+        "semanas": [
+            {
+                "semana": "Semana 1 · Memória do Ano",
+                "resumo_semana": "Rever os passos dados ao longo dos meses.",
+                "dias": [
+                    {"dia": "Dia 1", "tarefa": "Rever os temas mensais e escolher 3 momentos marcantes."},
+                    {"dia": "Dia 2", "tarefa": "Conversar em família sobre o que superaram juntos."},
+                    {"dia": "Dia 3", "tarefa": "Reunir fotos, desenhos ou notas do percurso."},
+                    {"dia": "Dias 4 a 7", "tarefa": "Começar o registo de memória familiar."},
+                ],
+            },
+            {
+                "semana": "Semana 2 · Carta e Intenção de Legado",
+                "resumo_semana": "Escrever o que fica como semente para o futuro.",
+                "dias": [
+                    {"dia": "Dia 1", "tarefa": "Escrever uma mensagem ou carta para a família."},
+                    {"dia": "Dia 2", "tarefa": "Identificar valores que querem cultivar no próximo ciclo."},
+                    {"dia": "Dia 3", "tarefa": "Partilhar o registo num momento sereno."},
+                    {"dia": "Dias 4 a 7", "tarefa": "Guardar o registo e celebrar o caminho."},
+                ],
+            },
+        ],
+    },
+}
+
+# --- 6. SESSÕES AO VIVO / BIBLIOTECA DE MENTORIA ---
+SESSOES_MENTORIA = [
+    {
+        "titulo": "Como funciona o Safe Q",
+        "data": "Novembro 2026",
+        "tema": "Sessões ao Vivo e o Questionário Safe Q",
+        "video_url": "https://youtu.be/PfMjnBmuN_w",
+        "resumo": "Como funionam as sessão ao vivo orientadas pelo Safe Q.",
+        "marcas": [],
+    },
+    {
+        "titulo": "Sessão de Boas Vindas",
+        "data": "Outubro 2026",
+        "tema": "Espaço",
+        "video_url": "https://drive.google.com/file/d/1XTjAwHFhuucwQaNfsyccBEs0_eaQYnXs/view?usp=drive_link",
+        "resumo": "Bem Vindas ao NINHO 2026.",
+        "marcas": [],
+    },
+    {
+        "titulo": "Sessão ao Vivo #01 - Lar",
+        "data": "Novembro 2026",
+        "tema": "Tempo",
+        "video_url": "https://drive.google.com/file/d/1dFi8xnfE10Xqo5LgSIhIR2tBgQL9a9qH/view?usp=drive_link",
+        "resumo": "Como criar transições suaves entre atividades sem entrar em conflito diário.",
+        "marcas": [
+            "06:00 — teste 1 - Brincadeira independente",
+            "22:50 — teste2 - ",
+            "41:30 — teste 3 -",
+        ],
+    },
+]
+
+# --- 7. CABEÇALHO ---
+col_h1, col_h2 = st.columns([5, 1])
+with col_h1:
+    st.markdown(
+        """
+        <div class="ninho-header" style="text-align:left; padding-bottom:0.25rem;">
+            <div class="ninho-sub">Programa · Remédio de Família</div>
+            <div class="ninho-title" style="font-size:2.1rem;">NINHO</div>
+        </div>
+        """,
+        unsafe_allow_html=True,
     )
-    if senha_admin == SENHA_ADMIN_BACKOFFICE:
-        gestao = obter_gestao_acessos()
+with col_h2:
+    st.write("")
+    if st.button("Sair", use_container_width=True):
+        st.session_state.autenticado = False
+        st.rerun()
 
-        with st.form("form_bloquear_cliente", clear_on_submit=True):
-            alvo_bloquear = st.text_input(
-                "E-mail ou código a bloquear",
-                placeholder="cliente@exemplo.com",
+# --- 8. MANDALA SVG COM TEXTOS CURVOS NOS 4 ARCOS E NOS 12 MESES ---
+svg_mandala = """
+<div style="display:flex; justify-content:center; align-items:center; width:100%;">
+  <svg viewBox="-375 -375 750 750" width="100%" style="max-width:560px; height:auto; font-family:Georgia, serif;">
+    <defs>
+      <radialGradient id="troncoGrad" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#D9BA92"/>
+        <stop offset="55%" stop-color="#C8A274"/>
+        <stop offset="88%" stop-color="#B18758"/>
+        <stop offset="100%" stop-color="#7B5938"/>
+      </radialGradient>
+
+      <path id="arcoEspaco" d="M 30 -316.6 A 318 318 0 0 1 316.6 30" fill="none"/>
+      <path id="arcoTempo" d="M 316.6 30 A 318 318 0 0 1 30 316.6" fill="none"/>
+      <path id="arcoEnergia" d="M -30 316.6 A 318 318 0 0 1 -316.6 30" fill="none"/>
+      <path id="arcoEvolucao" d="M -316.6 -30 A 318 318 0 0 1 -30 -316.6" fill="none"/>
+
+      <path id="mesArc0" d="M 7.5 -242.9 A 243 243 0 0 1 118.2 -212.3" fill="none"/>
+      <path id="mesArc1" d="M 124.8 -208.5 A 243 243 0 0 1 208.5 -124.8" fill="none"/>
+      <path id="mesArc2" d="M 212.3 -118.2 A 243 243 0 0 1 242.9 -7.5" fill="none"/>
+
+      <path id="mesArc3" d="M 242.9 7.5 A 243 243 0 0 1 212.3 118.2" fill="none"/>
+      <path id="mesArc4" d="M 208.5 124.8 A 243 243 0 0 1 124.8 208.5" fill="none"/>
+      <path id="mesArc5" d="M 118.2 212.3 A 243 243 0 0 1 7.5 242.9" fill="none"/>
+
+      <path id="mesArc6" d="M -7.5 242.9 A 243 243 0 0 1 -118.2 212.3" fill="none"/>
+      <path id="mesArc7" d="M -124.8 208.5 A 243 243 0 0 1 -208.5 124.8" fill="none"/>
+      <path id="mesArc8" d="M -212.3 118.2 A 243 243 0 0 1 -242.9 7.5" fill="none"/>
+
+      <path id="mesArc9" d="M -242.9 -7.5 A 243 243 0 0 1 -212.3 -118.2" fill="none"/>
+      <path id="mesArc10" d="M -208.5 -124.8 A 243 243 0 0 1 -124.8 -208.5" fill="none"/>
+      <path id="mesArc11" d="M -118.2 -212.3 A 243 243 0 0 1 -7.5 -242.9" fill="none"/>
+    </defs>
+
+    <path d="M 0 -345 A 345 345 0 0 1 345 0 L 265 0 A 265 265 0 0 0 0 -265 Z" fill="#8FB0B5" opacity="0.88"/>
+    <path d="M 345 0 A 345 345 0 0 1 0 345 L 0 265 A 265 265 0 0 0 265 0 Z" fill="#A9B5A8" opacity="0.88"/>
+    <path d="M 0 345 A 345 345 0 0 1 -345 0 L -265 0 A 265 265 0 0 0 0 265 Z" fill="#D5B3AE" opacity="0.88"/>
+    <path d="M -345 0 A 345 345 0 0 1 0 -345 L 0 -265 A 265 265 0 0 0 -265 0 Z" fill="#D4CFA9" opacity="0.88"/>
+
+    <text font-size="13.5" font-weight="bold" letter-spacing="1.8" fill="#1F2D30">
+      <textPath href="#arcoEspaco" startOffset="50%" text-anchor="middle">COMO É QUE O ESPAÇO NOS SERVE</textPath>
+    </text>
+    <text font-size="13.5" font-weight="bold" letter-spacing="1.8" fill="#232D23">
+      <textPath href="#arcoTempo" startOffset="50%" text-anchor="middle">COMO É QUE O TEMPO NOS SERVE</textPath>
+    </text>
+    <text font-size="13.5" font-weight="bold" letter-spacing="1.8" fill="#3B2320">
+      <textPath href="#arcoEnergia" startOffset="50%" text-anchor="middle">COMO É QUE A ENERGIA NOS SERVE</textPath>
+    </text>
+    <text font-size="13.5" font-weight="bold" letter-spacing="1.8" fill="#34301B">
+      <textPath href="#arcoEvolucao" startOffset="50%" text-anchor="middle">COMO É QUE EVOLUÍMOS JUNTOS</textPath>
+    </text>
+
+    <circle cx="0" cy="0" r="265" fill="#F4F1EC" stroke="#5E564F" stroke-width="1.2"/>
+    <circle cx="0" cy="0" r="222" fill="url(#troncoGrad)" stroke="#5E564F" stroke-width="1.5"/>
+
+    <circle cx="0" cy="0" r="190" fill="none" stroke="#6E4E2E" stroke-width="0.9" opacity="0.55"/>
+    <circle cx="0" cy="0" r="155" fill="none" stroke="#6E4E2E" stroke-width="1.1" opacity="0.5"/>
+    <circle cx="0" cy="0" r="120" fill="none" stroke="#6E4E2E" stroke-width="0.8" opacity="0.55"/>
+    <circle cx="0" cy="0" r="85" fill="none" stroke="#6E4E2E" stroke-width="1.0" opacity="0.5"/>
+    <circle cx="0" cy="0" r="50" fill="none" stroke="#6E4E2E" stroke-width="0.9" opacity="0.6"/>
+    <circle cx="0" cy="0" r="22" fill="#C9A374" stroke="#6E4E2E" stroke-width="1.2"/>
+
+    <g stroke="#4A3826" stroke-width="1" opacity="0.75">
+      <line x1="0" y1="-22" x2="0" y2="-265"/>
+      <line x1="11" y1="-19" x2="132.5" y2="-229.5"/>
+      <line x1="19" y1="-11" x2="229.5" y2="-132.5"/>
+      <line x1="22" y1="0" x2="265" y2="0"/>
+      <line x1="19" y1="11" x2="229.5" y2="132.5"/>
+      <line x1="11" y1="19" x2="132.5" y2="229.5"/>
+      <line x1="0" y1="22" x2="0" y2="265"/>
+      <line x1="-11" y1="19" x2="-132.5" y2="229.5"/>
+      <line x1="-19" y1="11" x2="-229.5" y2="132.5"/>
+      <line x1="-22" y1="0" x2="-265" y2="0"/>
+      <line x1="-19" y1="-11" x2="-229.5" y2="-132.5"/>
+      <line x1="-11" y1="-19" x2="-132.5" y2="-229.5"/>
+    </g>
+
+    <g font-size="10.5" font-weight="bold" letter-spacing="1.2" fill="#2E2A27">
+      <text><textPath href="#mesArc0" startOffset="50%" text-anchor="middle">LAR</textPath></text>
+      <text><textPath href="#mesArc1" startOffset="50%" text-anchor="middle">ENVOLVENTE</textPath></text>
+      <text><textPath href="#mesArc2" startOffset="50%" text-anchor="middle">PERTENÇA</textPath></text>
+
+      <text><textPath href="#mesArc3" startOffset="50%" text-anchor="middle">RITMOS</textPath></text>
+      <text><textPath href="#mesArc4" startOffset="50%" text-anchor="middle">RITUAIS</textPath></text>
+      <text><textPath href="#mesArc5" startOffset="50%" text-anchor="middle">CAPACIDADE</textPath></text>
+
+      <text><textPath href="#mesArc6" startOffset="50%" text-anchor="middle">LAÇOS</textPath></text>
+      <text><textPath href="#mesArc7" startOffset="50%" text-anchor="middle">DESCANSO</textPath></text>
+      <text><textPath href="#mesArc8" startOffset="50%" text-anchor="middle">CRIATIVIDADE</textPath></text>
+
+      <text><textPath href="#mesArc9" startOffset="50%" text-anchor="middle">RESILIÊNCIA</textPath></text>
+      <text><textPath href="#mesArc10" startOffset="50%" text-anchor="middle">CARÁCTER</textPath></text>
+      <text><textPath href="#mesArc11" startOffset="50%" text-anchor="middle">LEGADO</textPath></text>
+    </g>
+  </svg>
+</div>
+"""
+
+# --- 9. NAVEGAÇÃO PRINCIPAL (LANDING PAGE EM "NINHO - MENSAL") ---
+aba_mandala, aba_boas_vindas, aba_projetos, aba_mentoria, aba_flor_nia, aba_info = st.tabs(
+    [
+        "🌳 Ninho - Mensal",
+        "🎬 Bem Vindas",
+        "🌱 Projetos Sazonais (4)",
+        "🎥 Sessões ao Vivo - Biblioteca de Mentoria",
+        "𔓘 Flor NIA - Ninho em IA",
+        "🪺 Sobre o Programa",
+    ]
+)
+
+with aba_mandala:
+    col_esq, col_dir = st.columns([1.15, 1])
+
+    with col_esq:
+        components.html(svg_mandala, height=565)
+
+    with col_dir:
+        opcoes_meses = [
+            f"{m['num']}. {m['tema']} {'🟢' if data_ativa >= m['abre_em'] else '🔒'}"
+            for m in MESES
+        ]
+        escolha = st.selectbox("Escolha o mês:", opcoes_meses, index=0)
+        idx = opcoes_meses.index(escolha)
+        dados_mes = MESES[idx]
+
+        mes_aberto = data_ativa >= dados_mes["abre_em"]
+        dias_restantes = (dados_mes["abre_em"] - data_ativa).days
+
+        badge_html = (
+            '<span class="badge-aberto">Aberto</span>'
+            if mes_aberto
+            else f'<span class="badge-bloqueado">Abre dia {dados_mes["abre_em"].strftime("%d/%m/%Y")}</span>'
+        )
+
+        st.markdown(
+            f"""
+            <div class="card-box">
+                <div style="margin-bottom:0.4rem;">{badge_html}</div>
+                <div style="font-size:0.78rem; letter-spacing:0.1em; color:#6B625A; text-transform:uppercase;">
+                    Mês {dados_mes['num']} · {dados_mes['trimestre']}
+                </div>
+                <h3 style="margin:0.25rem 0 0.5rem 0; font-family:Georgia,serif;">{dados_mes['tema']}</h3>
+                <p style="color:#4A433D; margin-bottom:0;">{dados_mes['resumo']}</p>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+
+        if not mes_aberto:
+            st.warning(
+                f"Este conteúdo mensal abre no **dia 1** ({dados_mes['abre_em'].strftime('%d/%m/%Y')}). "
+                f"Faltam **{dias_restantes}** dia(s)."
             )
-            if st.form_submit_button("Bloquear acesso", use_container_width=True):
-                limpo = normalizar_id_cliente(alvo_bloquear)
-                if limpo:
-                    gestao["bloqueados"].add(limpo)
-                    st.success(f"Acesso bloqueado para: {limpo}")
-                    st.rerun()
-
-        if gestao["bloqueados"]:
-            st.markdown("**Clientes bloqueados:**")
-            for cli in sorted(gestao["bloqueados"]):
-                col_a, col_b = st.columns([2.2, 1])
-                col_a.write(cli)
-                if col_b.button("Libertar", key=f"lib_{hashlib.md5(cli.encode()).hexdigest()}"):
-                    gestao["bloqueados"].remove(cli)
-                    st.rerun()
         else:
-            st.caption("Nenhum cliente bloqueado de momento.")
+            st.markdown("**🎧 Áudio / Conteúdo Temático Mensal**")
+            if dados_mes.get("audio_url"):
+                if "youtu" in dados_mes["audio_url"] or "vimeo" in dados_mes["audio_url"]:
+                    st.video(dados_mes["audio_url"])
+                else:
+                    st.audio(link_stream_drive(dados_mes["audio_url"]))
+                    st.link_button("Abrir no Google Drive", dados_mes["audio_url"])
+            elif os.path.exists(dados_mes["audio"]):
+                st.audio(dados_mes["audio"])
+            else:
+                st.info("Adicione o link em `audio_url` (ou um ficheiro <25MB em `conteudos/`).")
 
-        if gestao["entradas"]:
-            st.markdown("**Entradas registadas (sessão atual):**")
-            for ent in reversed(gestao["entradas"][-10:]):
-                estado = "🔒 Bloqueado" if ent in gestao["bloqueados"] else "🟢 Ativo"
-                st.caption(f"{ent} — {estado}")
+            st.markdown("**📄 Caderno PDF de Apoio**")
+            if dados_mes.get("pdf_url"):
+                st.link_button(
+                    f"Abrir / Descarregar PDF · {dados_mes['tema']}",
+                    dados_mes["pdf_url"],
+                    use_container_width=True,
+                )
+            elif os.path.exists(dados_mes["pdf"]):
+                with open(dados_mes["pdf"], "rb") as f_pdf:
+                    st.download_button(
+                        label=f"Descarregar PDF · {dados_mes['tema']}",
+                        data=f_pdf.read(),
+                        file_name=os.path.basename(dados_mes["pdf"]),
+                        mime="application/pdf",
+                        use_container_width=True,
+                    )
+            else:
+                st.info("Adicione o link do PDF do Google Drive em `pdf_url` (ou um ficheiro <25MB em `conteudos/`).")
+
+            if dados_mes.get("video"):
+                st.markdown("**🎬 Vídeo de Apoio**")
+                st.video(dados_mes["video"])
+
+            # --- CAIXA DE COMENTÁRIOS POR CONTEÚDO MENSAL ---
+            st.divider()
+            st.markdown(f"**💬 Partilhas e Comentários · {dados_mes['tema']}**")
+            mural = obter_mural_comentarios()
+            mes_num = dados_mes["num"]
+
+            with st.form(key=f"form_comentario_mes_{mes_num}", clear_on_submit=True):
+                autor = st.text_input(
+                    "O teu nome (ou família):",
+                    placeholder="Ex: Ana",
+                )
+                texto_comentario = st.text_area(
+                    "Deixa a tua reflexão, dúvida ou partilha sobre este mês:",
+                    placeholder="O que ressoou contigo neste tema?",
+                    height=90,
+                )
+                enviado = st.form_submit_button("Publicar comentário", use_container_width=True)
+                if enviado:
+                    if texto_comentario.strip():
+                        mural[mes_num].append(
+                            {
+                                "autor": autor.strip() or "Família Ninho",
+                                "data": datetime.now().strftime("%d/%m/%Y %H:%M"),
+                                "texto": texto_comentario.strip(),
+                            }
+                        )
+                        st.success("Comentário publicado neste mês!")
+                        st.rerun()
+                    else:
+                        st.warning("Escreve uma mensagem antes de publicar.")
+
+            comentarios_lista = mural.get(mes_num, [])
+            if comentarios_lista:
+                for item_c in reversed(comentarios_lista):
+                    st.markdown(
+                        f"""
+                        <div class="comentario-box">
+                            <div style="font-size:0.82rem; color:#6B625A; margin-bottom:0.2rem;">
+                                <strong>{item_c['autor']}</strong> · {item_c['data']}
+                            </div>
+                            <div style="color:#2E2A27; white-space:pre-line;">{item_c['texto']}</div>
+                        </div>
+                        """,
+                        unsafe_allow_html=True,
+                    )
+            else:
+                st.caption("Ainda não há comentários neste mês. Sê a primeira a partilhar!")
+
+with aba_boas_vindas:
+    st.subheader("Bem Vindas ao NINHO")
+    st.caption("Comece por aqui para conhecer o espaço e a dinâmica do programa.")
+    cols_bv = st.columns(len(VIDEOS_BOAS_VINDAS))
+    for idx_bv, bv in enumerate(VIDEOS_BOAS_VINDAS):
+        with cols_bv[idx_bv]:
+            with st.container(border=True):
+                st.markdown(f"### {bv['titulo']}")
+                st.write(bv["descricao"])
+                if bv.get("video_url"):
+                    st.video(bv["video_url"])
+                else:
+                    st.info("Cole o link do vídeo em `VIDEOS_BOAS_VINDAS`.")
+
+with aba_projetos:
+    st.subheader("Projetos Sazonais (Abrem no dia 1 e fecham no último dia do mês)")
+    trimestre_sel = st.selectbox(
+        "Selecione o eixo trimestral:",
+        list(PROJETOS_SAZONAIS.keys()),
+    )
+    proj = PROJETOS_SAZONAIS[trimestre_sel]
+    abre = proj["abre_em"]
+    fecha = proj["fecha_em"]
+
+    if data_ativa < abre:
+        estado_proj = "por_abrir"
+        badge_proj = f'<span class="badge-bloqueado">Abre em {abre.strftime("%d/%m/%Y")}</span>'
+    elif data_ativa <= fecha:
+        estado_proj = "aberto"
+        badge_proj = f'<span class="badge-aberto">Aberto até {fecha.strftime("%d/%m/%Y")}</span>'
+    else:
+        estado_proj = "fechado"
+        badge_proj = f'<span class="badge-fechado">Encerrado em {fecha.strftime("%d/%m/%Y")}</span>'
+
+    proposta_formatada = proj["proposta"].replace("\n\n", "<br><br>").replace("\n", "<br>")
+
+    st.markdown(
+        f"""
+        <div class="card-box">
+            <div style="margin-bottom:0.4rem;">{badge_proj}</div>
+            <div style="font-size:0.8rem; color:#6B625A;">{proj['meses']}</div>
+            <h3 style="margin:0.2rem 0 0.5rem 0; font-family:Georgia,serif;">{trimestre_sel}</h3>
+            <p style="font-size:1.02rem; line-height:1.55;">{proposta_formatada}</p>
+            <div style="font-size:0.85rem; color:#5E564F; margin-top:0.75rem;">
+                <strong>Janela do projeto:</strong> {abre.strftime("%d/%m/%Y")} a {fecha.strftime("%d/%m/%Y")} (último dia do mês)
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    if estado_proj == "por_abrir":
+        st.info(
+            f"Este projeto sazonal abrirá no dia **{abre.strftime('%d/%m/%Y')}** e encerrará no último dia do mês (**{fecha.strftime('%d/%m/%Y')}**)."
+        )
+    elif estado_proj == "fechado":
+        st.warning(
+            f"A janela deste projeto sazonal fechou no último dia do mês (**{fecha.strftime('%d/%m/%Y')}**)."
+        )
+    else:
+        if proj.get("video_url"):
+            st.markdown("**🎬 Vídeo de Introdução ao Projeto**")
+            st.video(proj["video_url"])
+
+        c_p1, c_p2 = st.columns(2)
+        with c_p1:
+            st.markdown("**🎧 Áudio do Projeto Trimestral**")
+            if proj.get("audio_url"):
+                if "youtu" in proj["audio_url"] or "vimeo" in proj["audio_url"]:
+                    st.video(proj["audio_url"])
+                else:
+                    st.audio(link_stream_drive(proj["audio_url"]))
+                    st.link_button("Abrir áudio no Google Drive", proj["audio_url"])
+            else:
+                st.info("Cole o link do áudio do projeto em `audio_url`.")
+        with c_p2:
+            st.markdown("**📄 PDF / Guia do Projeto Trimestral**")
+            if proj.get("pdf_url"):
+                st.link_button(
+                    "Abrir / Descarregar PDF do Projeto",
+                    proj["pdf_url"],
+                    use_container_width=True,
+                )
+            else:
+                st.info("Cole o link do PDF do projeto em `pdf_url`.")
+
+        st.markdown("### 🗓️ Plano por Semanas e Checklist por Dias")
+        semanas_lista = proj.get("semanas", [])
+        if semanas_lista:
+            abas_sem = st.tabs([s["semana"] for s in semanas_lista])
+            for idx_sem, sem in enumerate(semanas_lista):
+                with abas_sem[idx_sem]:
+                    st.markdown(f"**{sem['semana']}**")
+                    if sem.get("resumo_semana"):
+                        st.write(sem["resumo_semana"])
+                    st.divider()
+                    for idx_dia, d_item in enumerate(sem.get("dias", [])):
+                        rotulo = f"**{d_item['dia']}** — {d_item['tarefa']}"
+                        st.checkbox(
+                            rotulo,
+                            key=f"chk_{trimestre_sel}_{idx_sem}_{idx_dia}",
+                        )
+
+with aba_mentoria:
+    st.subheader("Biblioteca de Gravações · Sessões ao Vivo")
+    termo = st.text_input(
+        "Pesquisar por tema, palavra-chave ou dúvida (ex: sono, limites, casa, rotinas):",
+        placeholder="Escreva para filtrar as sessões...",
+    ).strip().lower()
+
+    for sessao in SESSOES_MENTORIA:
+        marcas = sessao.get("marcas", [])
+        texto_busca = f"{sessao['titulo']} {sessao['tema']} {sessao['resumo']} {' '.join(marcas)}".lower()
+        if termo and termo not in texto_busca:
+            continue
+
+        with st.container(border=True):
+            st.markdown(f"### {sessao['titulo']}")
+            st.caption(f"{sessao['data']} · Eixo: {sessao['tema']}")
+            st.write(sessao["resumo"])
+            if sessao.get("video_url"):
+                if "drive.google.com" in sessao["video_url"]:
+                    components.iframe(link_preview_drive(sessao["video_url"]), height=360)
+                    st.link_button("Abrir gravação no Google Drive", sessao["video_url"])
+                else:
+                    st.video(sessao["video_url"])
+            else:
+                st.info("Adicione o link do vídeo em `video_url` dentro de `SESSOES_MENTORIA`.")
+            if marcas:
+                st.markdown("**Momentos-chave e perguntas respondidas:**")
+                for marca in marcas:
+                    st.markdown(f"* {marca}")
+
+with aba_flor_nia:
+    st.subheader("Brevemente! O Ninho e a Tânia no teu bolso! Estamos só a treinar a IA com as vossas perguntas e as minhas respostas!")
+
+with aba_info:
+    st.subheader("Modalidades e Estrutura do Programa NINHO")
+    c1, c2 = st.columns(2)
+    with c1:
+        with st.container(border=True):
+            st.markdown("### Ninho · 50€/mês (Online)")
+            st.markdown("* 1 áudio temático mensal + PDF de apoio")
+            st.markdown("* 2 sessões de mentoria/coaching de grupo mensais")
+            st.markdown("* 1 projeto sazonal por trimestre")
+            st.markdown("* Comunidade")
+    with c2:
+        with st.container(border=True):
+            st.markdown("### Ninho+ · 150€/mês (Online + 2h presenciais)")
+            st.markdown("* Tudo o que está incluído na modalidade Ninho")
+            st.markdown("* 2 horas presenciais mensais")
+    st.caption("Contacto: remediodefamilia@gmail.com")
