@@ -170,17 +170,8 @@ if not st.session_state.autenticado:
                     st.error("Palavra-passe incorreta. Verifique com a facilitadora.")
     st.stop()
 
-# --- 2. CONTROLO DE DATA (HOJE OU SIMULAÇÃO PARA TESTE) ---
-hoje_real = date.today()
-with st.sidebar:
-    st.markdown("### 📅 Simulador de Data (Teste)")
-    modo_simulacao = st.checkbox("Simular outra data para testar bloqueios", value=False)
-    if modo_simulacao:
-        data_ativa = st.date_input("Escolha a data de referência:", value=hoje_real)
-    else:
-        data_ativa = hoje_real
-    st.caption(f"Data ativa: **{data_ativa.strftime('%d/%m/%Y')}**")
-
+# --- 2. DATA ATIVA ---
+data_ativa = date.today()
 # --- 3. VÍDEOS DE BOAS-VINDAS ---
 VIDEOS_BOAS_VINDAS = [
     {
