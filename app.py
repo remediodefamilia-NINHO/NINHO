@@ -1,15 +1,20 @@
 import calendar
 from datetime import date, datetime
 import os
+from pathlib import Path
 import re
 import streamlit as st
 import streamlit.components.v1 as components
+from google import genai
+from google.genai import types
 
 st.set_page_config(
     page_title="NINHO · a dor começa e acaba na família",
     page_icon="🪺",
     layout="wide",
 )
+
+PASTA_TREINO_FLOR_NIA = Path("treino_flor_nia")
 
 # --- ESTILO EDITORIAL ORGÂNICO ---
 st.markdown(
@@ -143,6 +148,23 @@ def link_preview_drive(url: str) -> str:
 def obter_mural_comentarios() -> dict[int, list[dict]]:
     """Armazena os comentários em memória partilhada enquanto o servidor estiver ativo."""
     return {m_num: [] for m_num in range(1, 13)}
+
+
+@st.cache_data
+def carregar_biblioteca_flor_nia() -> tuple[str, list[str]]:
+    """Lê todos os ficheiros .txt da pasta de treino da Flor NIA e devolve o texto e os nomes."""
+    if not PASTA_TREINO_FLOR_NIA.exists():
+        return "", []
+
+    blocos = []
+    nomes = []
+    for caminho in sorted(PASTA_TREINO_FLOR_NIA.glob("*.txt")):
+        conteudo = caminho.read_text(encoding="utf-8").strip()
+        if conteudo:
+            nomes.append(caminho.name)
+            blocos.append(f"=== FONTE: {caminho.name} ===\n{conteudo}")
+
+    return "\n\n".join(blocos), nomes
 
 
 # --- 1. AUTENTICAÇÃO SIMPLES PARA CLIENTES TESTE ---
@@ -1058,7 +1080,77 @@ with aba_mentoria:
                     st.markdown(f"* {marca}")
 
 with aba_flor_nia:
-    st.subheader("Brevemente! O Ninho e a Tânia no teu bolso! Estamos só a treinar a IA com as vossas perguntas e as minhas respostas!")
+    st.subheader("𔓘 Flor NIA · O Ninho no teu bolso")
+    st.caption(
+        "Espaço de apoio treinado com as perguntas das famílias e as respostas da Tânia."
+    )
+
+    biblioteca_txt, ficheiros_treino = carregar_biblioteca_flor_nia()
+    if ficheiros_treino:
+        st.caption(f"Biblioteca ativa ({len(ficheiros_treino)} ficheiro(s)): {', '.join(ficheiros_treino)}")
+    else:
+        st.info(
+            f"Crie a pasta `{PASTA_TREINO_FLOR_NIA}` e coloque lá os seus ficheiros `.txt` de treino."
+        )
+
+    api_key = st.secrets.get("GEMINI_API_KEY", os.getenv("GEMINI_API_KEY", ""))
+    if not api_key:
+        st.warning(
+            "Configure `GEMINI_API_KEY` em `.streamlit/secrets.toml` (ou nas variáveis de ambiente) para ativar o chat da Flor NIA."
+        )
+    else:
+        instrucoes_flor_nia = f"""
+És a Flor NIA, a assistente de apoio do programa NINHO (Remédio de Família), criada pela Tânia.
+Responde sempre em português de Portugal, com empatia, clareza, acolhimento e sem julgamentos.
+Usa a biblioteca de treino abaixo como fonte principal de conhecimento, tom de voz e respostas.
+Se a pergunta não estiver respondida nos textos da biblioteca, diz com honestidade que vale a pena levar o tema para a mentoria ou para a Tânia, sem inventar regras do programa.
+
+BIBLIOTECA DE TREINO (FICHEIROS .TXT):
+{biblioteca_txt if biblioteca_txt else "(Sem ficheiros de treino carregados ainda.)"}
+"""
+
+        if "mensagens_flor_nia" not in st.session_state:
+            st.session_state.mensagens_flor_nia = [
+                {
+                    "role": "assistant",
+                    "content": "Olá! Sou a Flor NIA. Em que tema do Ninho ou do dia a dia da família te posso acompanhar hoje?",
+                }
+            ]
+
+        for msg in st.session_state.mensagens_flor_nia:
+            with st.chat_message(msg["role"]):
+                st.markdown(msg["content"])
+
+        pergunta = st.chat_input("Escreve a tua pergunta para a Flor NIA...")
+        if pergunta:
+            st.session_state.mensagens_flor_nia.append(
+                {"role": "user", "content": pergunta}
+            )
+            with st.chat_message("user"):
+                st.markdown(pergunta)
+
+            client = genai.Client(api_key=api_key)
+            historico_texto = "\n".join(
+                f"{'Família' if m['role'] == 'user' else 'Flor NIA'}: {m['content']}"
+                for m in st.session_state.mensagens_flor_nia[-8:]
+            )
+
+            with st.chat_message("assistant"):
+                with st.spinner("A Flor NIA está a pensar..."):
+                    resposta = client.models.generate_content(
+                        model="gemini-2.5-flash",
+                        contents=historico_texto,
+                        config=types.GenerateContentConfig(
+                            system_instruction=instrucoes_flor_nia,
+                            temperature=0.4,
+                        ),
+                    )
+                    texto_resposta = resposta.text or "Não consegui gerar resposta agora."
+                    st.markdown(texto_resposta)
+
+            st.session_state.mensagens_flor_nia.append(
+                {"role": "assistant", "content": texto_resposta}
+            )
 
 with aba_info:
     st.subheader("Modalidades e Estrutura do Programa NINHO")
