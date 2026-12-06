@@ -78,12 +78,22 @@ st.markdown(
             font-size: 0.78rem;
             font-weight: 600;
         }
+        div[data-testid="stVideo"] {
+            max-width: 520px;
+        }
         @media (max-width: 768px) {
             .ninho-title {
                 font-size: 1.8rem !important;
             }
             iframe[title="streamlit_components_v1.html"] {
-                height: 360px !important;
+                height: 300px !important;
+            }
+            div[data-testid="stVideo"] {
+                max-width: 100%;
+            }
+            div[data-testid="stVideo"] iframe,
+            div[data-testid="stVideo"] video {
+                max-height: 220px !important;
             }
         }
     </style>
@@ -964,25 +974,29 @@ with aba_projetos:
             st.markdown("**🎬 Vídeo de Introdução ao Projeto**")
             st.video(proj["video_url"])
 
-        st.markdown("**🎧 Áudio do Projeto Trimestral**")
-        if proj.get("audio_url"):
-            if "youtu" in proj["audio_url"] or "vimeo" in proj["audio_url"]:
-                st.video(proj["audio_url"])
-            else:
-                st.audio(link_stream_drive(proj["audio_url"]))
-                st.link_button("Abrir áudio no Google Drive", proj["audio_url"])
-        else:
-            st.info("Cole o link do áudio do projeto em `audio_url`.")
+        col_media, col_pdf = st.columns([1.3, 1])
 
-        st.markdown("**📄 PDF / Guia do Projeto Trimestral**")
-        if proj.get("pdf_url"):
-            st.link_button(
-                "Abrir / Descarregar PDF do Projeto",
-                proj["pdf_url"],
-                use_container_width=True,
-            )
-        else:
-            st.info("Cole o link do PDF do projeto em `pdf_url`.")
+        with col_media:
+            st.markdown("**🎧 Áudio do Projeto Trimestral**")
+            if proj.get("audio_url"):
+                if "youtu" in proj["audio_url"] or "vimeo" in proj["audio_url"]:
+                    st.video(proj["audio_url"])
+                else:
+                    st.audio(link_stream_drive(proj["audio_url"]))
+                    st.link_button("Abrir áudio no Google Drive", proj["audio_url"])
+            else:
+                st.info("Cole o link do áudio do projeto em `audio_url`.")
+
+        with col_pdf:
+            st.markdown("**📄 PDF / Guia do Projeto Trimestral**")
+            if proj.get("pdf_url"):
+                st.link_button(
+                    "Abrir / Descarregar PDF do Projeto",
+                    proj["pdf_url"],
+                    use_container_width=True,
+                )
+            else:
+                st.info("Cole o link do PDF do projeto em `pdf_url`.")
 
         st.divider()
         st.markdown("### 🗓️ Plano por Semanas e Checklist por Dias")
