@@ -961,10 +961,7 @@ with aba_projetos:
         )
     else:
         if proj.get("video_url"):
-            st.markdown("**🎬 Vídeo de Introdução ao Projeto**")
-            st.video(proj["video_url"])
-
-        c_p1, c_p2 = st.columns(2)
+            sc_p1, c_p2 = st.columns(2)
         with c_p1:
             st.markdown("**🎧 Áudio do Projeto Trimestral**")
             if proj.get("audio_url"):
