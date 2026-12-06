@@ -961,35 +961,48 @@ with aba_projetos:
         )
     else:
         if proj.get("video_url"):
-            sc_p1, c_p2 = st.columns(2)
-        with c_p1:
-            st.markdown("**🎧 Áudio do Projeto Trimestral**")
-            if proj.get("audio_url"):
-                if "youtu" in proj["audio_url"] or "vimeo" in proj["audio_url"]:
-                    st.video(proj["audio_url"])
-                else:
-                    st.audio(link_stream_drive(proj["audio_url"]))
-                    st.link_button("Abrir áudio no Google Drive", proj["audio_url"])
-            else:
-                st.info("Cole o link do áudio do projeto em `audio_url`.")
-        with c_p2:
-            st.markdown("**📄 PDF / Guia do Projeto Trimestral**")
-            if proj.get("pdf_url"):
-                st.link_button(
-                    "Abrir / Descarregar PDF do Projeto",
-                    proj["pdf_url"],
-                    use_container_width=True,
-                )
-            else:
-                st.info("Cole o link do PDF do projeto em `pdf_url`.")
+            st.markdown("**🎬 Vídeo de Introdução ao Projeto**")
+            st.video(proj["video_url"])
 
+        st.markdown("**🎧 Áudio do Projeto Trimestral**")
+        if proj.get("audio_url"):
+            if "youtu" in proj["audio_url"] or "vimeo" in proj["audio_url"]:
+                st.video(proj["audio_url"])
+            else:
+                st.audio(link_stream_drive(proj["audio_url"]))
+                st.link_button("Abrir áudio no Google Drive", proj["audio_url"])
+        else:
+            st.info("Cole o link do áudio do projeto em `audio_url`.")
+
+        st.markdown("**📄 PDF / Guia do Projeto Trimestral**")
+        if proj.get("pdf_url"):
+            st.link_button(
+                "Abrir / Descarregar PDF do Projeto",
+                proj["pdf_url"],
+                use_container_width=True,
+            )
+        else:
+            st.info("Cole o link do PDF do projeto em `pdf_url`.")
+
+        st.divider()
         st.markdown("### 🗓️ Plano por Semanas e Checklist por Dias")
         semanas_lista = proj.get("semanas", [])
         if semanas_lista:
-            abas_sem = st.tabs([s["semana"] for s in semanas_lista])
-            for idx_sem, sem in enumerate(semanas_lista):
-                with abas_sem[idx_sem]:
-                    st.markdown(f"**{sem['semana']}**")
+            col_nav_sem, col_conteudo_sem = st.columns([1, 2.2])
+
+            with col_nav_sem:
+                nomes_semanas = [s["semana"] for s in semanas_lista]
+                semana_escolhida = st.radio(
+                    "Escolha a semana:",
+                    nomes_semanas,
+                    key=f"radio_sem_{trimestre_sel}",
+                )
+                idx_sem = nomes_semanas.index(semana_escolhida)
+                sem = semanas_lista[idx_sem]
+
+            with col_conteudo_sem:
+                with st.container(border=True):
+                    st.markdown(f"#### {sem['semana']}")
                     if sem.get("resumo_semana"):
                         st.write(sem["resumo_semana"])
                     st.divider()
