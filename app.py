@@ -479,51 +479,51 @@ PROJETOS_SAZONAIS = {
                         ),
                     },
                 ],
-                {
+            },
+            {
                 "semana": "Semana 4 · Inspiração (sugestão: de 6 de dezembro a 12 de dezembro)",
                 "resumo_semana": "Aprende a dar o primeiro impulso sem assumires o papel de animador de serviço constante.",
-                ),
                 "dias": [
                     {
                         "dia": "Dia 1",
                         "tarefa": (
-                            "Modelar: Experimenta modelar a brincadeira de forma discreta (por exemplo, pegar numa boneca e dar-lhe boa noite ou juntar blocos) para acender a faísca e deixar que a criança assuma o comando."
-                        "• repara em como reage quando te afastas — se pedir colo ou atenção, volta mais cedo, faz uma breve conexão calma e recomeça sem drama nem julgamentos.\n"
-" ),
+                            "Modelar: Experimenta modelar a brincadeira de forma discreta (por exemplo, pegar numa boneca e dar-lhe boa noite ou juntar blocos) "
+                            "para acender a faísca e deixar que a criança assuma o comando.\n"
+                            "• Repara em como reage quando te afastas — se pedir colo ou atenção, volta mais cedo, faz uma breve conexão calma e recomeça sem drama nem julgamentos."
+                        ),
                     },
                     {
                         "dia": "Dia 2",
-                        "tarefa": "Repetir o impulso com leveza: volta a modelar de forma discreta noutra altura do dia, evitando assumir o papel de animadora ou de quem dirige o jogo.
-",
-                         "• repara em como reage quando te afastas — se pedir colo ou atenção, volta mais cedo, faz uma breve conexão calma e recomeça sem drama nem julgamentos.\n"
-"
+                        "tarefa": (
+                            "Repetir o impulso com leveza: volta a modelar de forma discreta noutra altura do dia, evitando assumir o papel de animadora ou de quem dirige o jogo.\n"
+                            "• Repara em como reage quando te afastas — se pedir colo ou atenção, volta mais cedo, faz uma breve conexão calma e recomeça sem drama nem julgamentos."
+                        ),
                     },
                     {
                         "dia": "Dia 3",
                         "tarefa": (
-                            "Os primeiros 30 segundos do "já venho": quando a vira já absorvida a brincar, avisa com naturalidade que vais tratar de algo rápido (como pousar um copo ou carregar a máquina) e diz "já venho", regressando ao fim de cerca de 30 segundos."
-                         "• repara em como reage quando te afastas — se pedir colo ou atenção, volta mais cedo, faz uma breve conexão calma e recomeça sem drama nem julgamentos.\n"
-"
+                            "Os primeiros 30 segundos do 'já venho': quando a vires já absorvida a brincar, avisa com naturalidade que vais tratar de algo rápido "
+                            "(como pousar um copo ou carregar a máquina) e diz 'já venho', regressando ao fim de cerca de 30 segundos.\n"
+                            "• Repara em como reage quando te afastas — se pedir colo ou atenção, volta mais cedo, faz uma breve conexão calma e recomeça sem drama nem julgamentos."
                         ),
                     },
                     {
                         "dia": "Dia 4",
                         "tarefa": (
-                            "Aumentar ligeiramente o tempo: repete a técnica do "já venho" num ou dois momentos do dia, alargando a ausência para cerca de 1 a 2 minutos, sempre com regresso previsível e tranquilo.
-                              "• repara em como reage quando te afastas — se pedir colo ou atenção, volta mais cedo, faz uma breve conexão calma e recomeça sem drama nem julgamentos.\n"
-"
+                            "Aumentar ligeiramente o tempo: repete a técnica do 'já venho' num ou dois momentos do dia, alargando a ausência para cerca de 1 a 2 minutos, "
+                            "sempre com regresso previsível e tranquilo.\n"
+                            "• Repara em como reage quando te afastas — se pedir colo ou atenção, volta mais cedo, faz uma breve conexão calma e recomeça sem drama nem julgamentos."
                         ),
                     },
                     {
                         "dia": "Dias 5, 6 e 7",
                         "tarefa": (
-                            "Caçar os 3 minutos: sempre que notares que entrou numa brincadeira contínua, ativa o modo "pés de lã": fala em voz baixa, coloca o telemóvel em silêncio, não interrompas e cronometra discretamente até aos 3 minutos."
-                            "• Partilha connosco as fotos do Antes + Depois e/ou da observação que fizeste dos 3 momentos "
-                            "de brincadeira autónoma! E celebra, partilhando connosco estas novas conquistas"
+                            "Caçar os 3 minutos: sempre que notares que entrou numa brincadeira contínua, ativa o modo 'pés de lã': fala em voz baixa, coloca o telemóvel em silêncio, "
+                            "não interrompas e cronometra discretamente até aos 3 minutos.\n"
+                            "• Partilha connosco as fotos do Antes + Depois e/ou da observação que fizeste dos 3 momentos de brincadeira autónoma! E celebra, partilhando connosco estas novas conquistas."
                         ),
                     },
                 ],
-
             },
         ],
     },
