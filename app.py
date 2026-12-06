@@ -371,7 +371,7 @@ PROJETOS_SAZONAIS = {
             "Vamos começar! Está na hora de vestires o teu chapéu de designer!"
         ),
         "video_url": "",
-        "audio_url": "",
+        "audio_url": "https://youtu.be/cOkBFm2woH8",
         "pdf_url": "",
         "semanas": [
             {
