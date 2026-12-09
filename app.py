@@ -652,6 +652,7 @@ SESSOES_MENTORIA = [
             "22:50 — teste2 - ",
             "41:30 — teste 3 -",
         ],
+      }, 
     {
         "titulo": "Sessão ao Vivo #01 - Envolvente",
         "data": "9 de dezembro de 2026",
