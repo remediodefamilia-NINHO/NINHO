@@ -642,16 +642,23 @@ SESSOES_MENTORIA = [
         "marcas": [],
     },
     {
-        "titulo": "Sessão ao Vivo #01 - Lar",
+        "titulo": "Sessão ao Vivo #02 - Lar",
         "data": "Novembro 2026",
-        "tema": "Tempo",
+        "tema": "Autoridade",
         "video_url": "https://drive.google.com/file/d/1dFi8xnfE10Xqo5LgSIhIR2tBgQL9a9qH/view?usp=drive_link",
-        "resumo": "Como criar transições suaves entre atividades sem entrar em conflito diário.",
+        "resumo": "Como manter autoridade sem ser autoriária, Rotina dos Banhos.",
         "marcas": [
             "06:00 — teste 1 - Brincadeira independente",
             "22:50 — teste2 - ",
             "41:30 — teste 3 -",
         ],
+    {
+        "titulo": "Sessão ao Vivo #01 - Envolvente",
+        "data": "9 de dezembro de 2026",
+        "tema": "Tolerância às esmoções 'negativas'",
+        "video_url": "https://drive.google.com/file/d/1Qqbf1jRnNt9AZ4dgpx-WHH3xSGndYBIW/view?usp=drive_link",
+        "resumo": "Nova App Ninho, aborrecimento e ecrãs, tolerância às esmoções 'negativas', albuns de fotografias, diferença entre recordar e ficar preso no passado.",
+        "marcas": [],
     },
 ]
 
