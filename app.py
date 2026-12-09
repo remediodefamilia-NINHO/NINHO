@@ -659,7 +659,7 @@ SESSOES_MENTORIA = [
         "video_url": "https://drive.google.com/file/d/1Qqbf1jRnNt9AZ4dgpx-WHH3xSGndYBIW/view?usp=drive_link",
         "resumo": "Nova App Ninho, aborrecimento e ecrãs, tolerância às esmoções 'negativas', albuns de fotografias, diferença entre recordar e ficar preso no passado.",
         "marcas": [],
-    },
+    }
 
 # --- 7. CABEÇALHO ---
 col_h1, col_h2 = st.columns([5, 1])
