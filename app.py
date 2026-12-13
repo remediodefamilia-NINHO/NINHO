@@ -1,15 +1,20 @@
 import calendar
 from datetime import date, datetime
 import os
+from pathlib import Path
 import re
 import streamlit as st
 import streamlit.components.v1 as components
+from google import genai
+from google.genai import types
 
 st.set_page_config(
     page_title="NINHO · a dor começa e acaba na família",
     page_icon="🪺",
     layout="wide",
 )
+
+PASTA_TREINO_FLOR_NIA = Path("treino_flor_nia")
 
 # --- ESTILO EDITORIAL ORGÂNICO ---
 st.markdown(
@@ -145,6 +150,23 @@ def obter_mural_comentarios() -> dict[int, list[dict]]:
     return {m_num: [] for m_num in range(1, 13)}
 
 
+@st.cache_data
+def carregar_biblioteca_flor_nia() -> tuple[str, list[str]]:
+    """Lê todos os ficheiros .txt da pasta de treino da Flor NIA e devolve o texto e os nomes."""
+    if not PASTA_TREINO_FLOR_NIA.exists():
+        return "", []
+
+    blocos = []
+    nomes = []
+    for caminho in sorted(PASTA_TREINO_FLOR_NIA.glob("*.txt")):
+        conteudo = caminho.read_text(encoding="utf-8").strip()
+        if conteudo:
+            nomes.append(caminho.name)
+            blocos.append(f"=== FONTE: {caminho.name} ===\n{conteudo}")
+
+    return "\n\n".join(blocos), nomes
+
+
 # --- 1. AUTENTICAÇÃO SIMPLES PARA CLIENTES TESTE ---
 SENHA_GRUPO_TESTE = "ninho2026"
 
@@ -182,6 +204,7 @@ if not st.session_state.autenticado:
 
 # --- 2. DATA ATIVA ---
 data_ativa = date.today()
+
 # --- 3. VÍDEOS DE BOAS-VINDAS ---
 VIDEOS_BOAS_VINDAS = [
     {
@@ -524,56 +547,68 @@ PROJETOS_SAZONAIS = {
                             "• Partilha connosco as fotos do Antes + Depois e/ou da observação que fizeste dos 3 momentos de brincadeira autónoma! E celebra, partilhando connosco estas novas conquistas."
                         ),
                     },
-                    {
+                ],
+            },
+            {
                 "semana": "Semana 5 · Zonas: Imaginação e Confusão (sugestão: de 13 de dezembro a 19 de dezembro)",
-                "resumo_semana": "Começamos a estruturar oficialmente as primeiras zonas físicas de autonomia.
-O Desafio Prático
-.",
+                "resumo_semana": "Começamos a estruturar oficialmente as primeiras zonas físicas de autonomia.\nO Desafio Prático.",
                 "dias": [
                     {
                         "dia": "Dia 1",
                         "tarefa": (
-                            "Escolher o sítio e a superfície da Zona da Imaginação: escolhe uma das superfícies que limpaste na semana 3 (ou um canto com boa luz natural e perto de ti, como a sala ou a cozinha) e prepara um tabuleiro móvel ou usa a própria mesa de centro para que a criança possa construir e guardar criações a meio."
+                            "Escolher o sítio e a superfície da Zona da Imaginação: escolhe uma das superfícies que limpaste na semana 3 "
+                            "(ou um canto com boa luz natural e perto de ti, como a sala ou a cozinha) e prepara um tabuleiro móvel "
+                            "ou usa a própria mesa de centro para que a criança possa construir e guardar criações a meio."
                         ),
                     },
                     {
                         "dia": "Dia 2",
                         "tarefa": (
-                            "Reunir e curar os materiais da Zona da Imaginação: junta elementos de faz de conta simples e abertos, como blocos, carrinhos, bonecos, figuras, fantoches ou roupas de disfarce (evitando peças pequenas se houver um bebé por perto), colocando-os num cesto ou caixa baixa acessível."
+                            "Reunir e curar os materiais da Zona da Imaginação: junta elementos de faz de conta simples e abertos, "
+                            "como blocos, carrinhos, bonecos, figuras, fantoches ou roupas de disfarce (evitando peças pequenas se houver um bebé por perto), "
+                            "colocando-os num cesto ou caixa baixa acessível."
                         ),
                     },
                     {
                         "dia": "Dia 3",
                         "tarefa": (
-                            "Estrear a Zona da Imaginação: deixa o espaço pronto e convida a brincadeira de forma leve, permitindo que a criança decida o cenário, as personagens e a história sem interrupções."
+                            "Estrear a Zona da Imaginação: deixa o espaço pronto e convida a brincadeira de forma leve, "
+                            "permitindo que a criança decida o cenário, as personagens e a história sem interrupções."
                         ),
                     },
                     {
                         "dia": "Dia 4",
                         "tarefa": (
-                            "Escolher o local mais prático para a Zona da Confusão (pop-up): escolhe um sítio onde possas limpar sem stress (longe de alcatifas ou sofás difíceis), como a cozinha, a mesa de jantar, a varanda ou a banheira, e prepara uma base protetora (tabuleiro, cavalete ou folha de plástico)."
+                            "Escolher o local mais prático para a Zona da Confusão (pop-up): escolhe um sítio onde possas limpar sem stress "
+                            "(longe de alcatifas ou sofás difíceis), como a cozinha, a mesa de jantar, a varanda ou a banheira, "
+                            "e prepara uma base protetora (tabuleiro, cavalete ou folha de plástico)."
                         ),
                     },
                     {
                         "dia": "Dia 5",
                         "tarefa": (
-                            "Reunir os materiais sensoriais e combinar limites: separa um material tátil — como espuma de barbear, tintas laváveis, arroz, feijão, massa, plasticina ou areia cinética — e define uma regra simples e clara antes de começar (por exemplo, que tudo fica dentro do tabuleiro ou da banheira)."
+                            "Reunir os materiais sensoriais e combinar limites: separa um material tátil — como espuma de barbear, "
+                            "tintas laváveis, arroz, feijão, massa, plasticina ou areia cinética — e define uma regra simples e clara antes de começar "
+                            "(por exemplo, que tudo fica dentro do tabuleiro ou da banheira)."
                         ),
                     },
                     {
                         "dia": "Dia 6",
                         "tarefa": (
-                            "Montar e explorar a Zona da Confusão: apresenta a proposta sensorial num formato pop-up (como uma "lavagem de carros" com água e esponjas no pátio, pintura na mesa ou exploração na banheira) e observa como a criança explora texturas e movimentos com o corpo."
+                            "Montar e explorar a Zona da Confusão: apresenta a proposta sensorial num formato pop-up "
+                            "(como uma 'lavagem de carros' com água e esponjas no pátio, pintura na mesa ou exploração na banheira) "
+                            "e observa como a criança explora texturas e movimentos com o corpo."
                         ),
                     },
                     {
                         "dia": "Dia 7",
                         "tarefa": (
-                            "Encerrar, limpar e ajustar: faz a arrumação em conjunto ou de forma tranquila, repara no que funcionou melhor para a tua paciência e para a autonomia da criança, e tira uma fotografia para registar o progresso antes de avançar."
-                            "• Partilha connosco as fotos do Antes + Depois e/ou da observação que fizeste das 2 zonas ou de apenas uma delas! E celebra, partilhando connosco estas novas conquistas."
+                            "Encerrar, limpar e ajustar: faz a arrumação em conjunto ou de forma tranquila, repara no que funcionou melhor "
+                            "para a tua paciência e para a autonomia da criança, e tira uma fotografia para registar o progresso antes de avançar.\n"
+                            "• Partilha connosco as fotos do Antes + Depois e/ou da observação que fizeste das 2 zonas ou de apenas uma delas! "
+                            "E celebra, partilhando connosco estas novas conquistas."
                         ),
                     },
-                ],
                 ],
             },
         ],
@@ -702,7 +737,7 @@ SESSOES_MENTORIA = [
             "22:50 — teste2 - ",
             "41:30 — teste 3 -",
         ],
-      }, 
+    },
     {
         "titulo": "Sessão ao Vivo #01 - Envolvente",
         "data": "9 de dezembro de 2026",
@@ -710,8 +745,9 @@ SESSOES_MENTORIA = [
         "video_url": "https://drive.google.com/file/d/1Qqbf1jRnNt9AZ4dgpx-WHH3xSGndYBIW/view?usp=drive_link",
         "resumo": "Nova App Ninho, aborrecimento e ecrãs, tolerância às esmoções 'negativas', albuns de fotografias, diferença entre recordar e ficar preso no passado.",
         "marcas": [],
-    }
+    },
 ]
+
 # --- 7. CABEÇALHO ---
 col_h1, col_h2 = st.columns([5, 1])
 with col_h1:
@@ -1115,7 +1151,77 @@ with aba_mentoria:
                     st.markdown(f"* {marca}")
 
 with aba_flor_nia:
-    st.subheader("Brevemente! O Ninho e a Tânia no teu bolso! Estamos só a treinar a IA com as vossas perguntas e as minhas respostas!")
+    st.subheader("𔓘 Flor NIA · O Ninho no teu bolso")
+    st.caption(
+        "Espaço de apoio treinado com as perguntas das famílias e as respostas da Tânia."
+    )
+
+    biblioteca_txt, ficheiros_treino = carregar_biblioteca_flor_nia()
+    if ficheiros_treino:
+        st.caption(f"Biblioteca ativa ({len(ficheiros_treino)} ficheiro(s)): {', '.join(ficheiros_treino)}")
+    else:
+        st.info(
+            f"Crie a pasta `{PASTA_TREINO_FLOR_NIA}` e coloque lá os seus ficheiros `.txt` de treino."
+        )
+
+    api_key = st.secrets.get("GEMINI_API_KEY", os.getenv("GEMINI_API_KEY", ""))
+    if not api_key:
+        st.warning(
+            "Configure `GEMINI_API_KEY` em `.streamlit/secrets.toml` (ou nas variáveis de ambiente) para ativar o chat da Flor NIA."
+        )
+    else:
+        instrucoes_flor_nia = f"""
+És a Flor NIA, a assistente de apoio do programa NINHO (Remédio de Família), criada pela Tânia.
+Responde sempre em português de Portugal, com empatia, clareza, acolhimento e sem julgamentos.
+Usa a biblioteca de treino abaixo como fonte principal de conhecimento, tom de voz e respostas.
+Se a pergunta não estiver respondida nos textos da biblioteca, diz com honestidade que vale a pena levar o tema para a mentoria ou para a Tânia, sem inventar regras do programa.
+
+BIBLIOTECA DE TREINO (FICHEIROS .TXT):
+{biblioteca_txt if biblioteca_txt else "(Sem ficheiros de treino carregados ainda.)"}
+"""
+
+        if "mensagens_flor_nia" not in st.session_state:
+            st.session_state.mensagens_flor_nia = [
+                {
+                    "role": "assistant",
+                    "content": "Olá! Sou a Flor NIA. Em que tema do Ninho ou do dia a dia da família te posso acompanhar hoje?",
+                }
+            ]
+
+        for msg in st.session_state.mensagens_flor_nia:
+            with st.chat_message(msg["role"]):
+                st.markdown(msg["content"])
+
+        pergunta = st.chat_input("Escreve a tua pergunta para a Flor NIA...")
+        if pergunta:
+            st.session_state.mensagens_flor_nia.append(
+                {"role": "user", "content": pergunta}
+            )
+            with st.chat_message("user"):
+                st.markdown(pergunta)
+
+            client = genai.Client(api_key=api_key)
+            historico_texto = "\n".join(
+                f"{'Família' if m['role'] == 'user' else 'Flor NIA'}: {m['content']}"
+                for m in st.session_state.mensagens_flor_nia[-8:]
+            )
+
+            with st.chat_message("assistant"):
+                with st.spinner("A Flor NIA está a pensar..."):
+                    resposta = client.models.generate_content(
+                        model="gemini-2.5-flash",
+                        contents=historico_texto,
+                        config=types.GenerateContentConfig(
+                            system_instruction=instrucoes_flor_nia,
+                            temperature=0.4,
+                        ),
+                    )
+                    texto_resposta = resposta.text or "Não consegui gerar resposta agora."
+                    st.markdown(texto_resposta)
+
+            st.session_state.mensagens_flor_nia.append(
+                {"role": "assistant", "content": texto_resposta}
+            )
 
 with aba_info:
     st.subheader("Modalidades e Estrutura do Programa NINHO")
