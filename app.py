@@ -524,6 +524,56 @@ PROJETOS_SAZONAIS = {
                             "• Partilha connosco as fotos do Antes + Depois e/ou da observação que fizeste dos 3 momentos de brincadeira autónoma! E celebra, partilhando connosco estas novas conquistas."
                         ),
                     },
+                    {
+                "semana": "Semana 5 · Zonas: Imaginação e Confusão (sugestão: de 13 de dezembro a 19 de dezembro)",
+                "resumo_semana": "Começamos a estruturar oficialmente as primeiras zonas físicas de autonomia.
+O Desafio Prático
+.",
+                "dias": [
+                    {
+                        "dia": "Dia 1",
+                        "tarefa": (
+                            "Escolher o sítio e a superfície da Zona da Imaginação: escolhe uma das superfícies que limpaste na semana 3 (ou um canto com boa luz natural e perto de ti, como a sala ou a cozinha) e prepara um tabuleiro móvel ou usa a própria mesa de centro para que a criança possa construir e guardar criações a meio."
+                        ),
+                    },
+                    {
+                        "dia": "Dia 2",
+                        "tarefa": (
+                            "Reunir e curar os materiais da Zona da Imaginação: junta elementos de faz de conta simples e abertos, como blocos, carrinhos, bonecos, figuras, fantoches ou roupas de disfarce (evitando peças pequenas se houver um bebé por perto), colocando-os num cesto ou caixa baixa acessível."
+                        ),
+                    },
+                    {
+                        "dia": "Dia 3",
+                        "tarefa": (
+                            "Estrear a Zona da Imaginação: deixa o espaço pronto e convida a brincadeira de forma leve, permitindo que a criança decida o cenário, as personagens e a história sem interrupções."
+                        ),
+                    },
+                    {
+                        "dia": "Dia 4",
+                        "tarefa": (
+                            "Escolher o local mais prático para a Zona da Confusão (pop-up): escolhe um sítio onde possas limpar sem stress (longe de alcatifas ou sofás difíceis), como a cozinha, a mesa de jantar, a varanda ou a banheira, e prepara uma base protetora (tabuleiro, cavalete ou folha de plástico)."
+                        ),
+                    },
+                    {
+                        "dia": "Dia 5",
+                        "tarefa": (
+                            "Reunir os materiais sensoriais e combinar limites: separa um material tátil — como espuma de barbear, tintas laváveis, arroz, feijão, massa, plasticina ou areia cinética — e define uma regra simples e clara antes de começar (por exemplo, que tudo fica dentro do tabuleiro ou da banheira)."
+                        ),
+                    },
+                    {
+                        "dia": "Dia 6",
+                        "tarefa": (
+                            "Montar e explorar a Zona da Confusão: apresenta a proposta sensorial num formato pop-up (como uma "lavagem de carros" com água e esponjas no pátio, pintura na mesa ou exploração na banheira) e observa como a criança explora texturas e movimentos com o corpo."
+                        ),
+                    },
+                    {
+                        "dia": "Dia 7",
+                        "tarefa": (
+                            "Encerrar, limpar e ajustar: faz a arrumação em conjunto ou de forma tranquila, repara no que funcionou melhor para a tua paciência e para a autonomia da criança, e tira uma fotografia para registar o progresso antes de avançar."
+                            "• Partilha connosco as fotos do Antes + Depois e/ou da observação que fizeste das 2 zonas ou de apenas uma delas! E celebra, partilhando connosco estas novas conquistas."
+                        ),
+                    },
+                ],
                 ],
             },
         ],
