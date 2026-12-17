@@ -230,7 +230,7 @@ MESES = [
         "abre_em": date(2027, 1, 1),
         "resumo": "Pertencer, tem lugar à mesa.",
         "audio": "conteudos/mes_03_pertenca.mp3",
-        "audio_url": "",
+        "audio_url": "https://youtu.be/suXney1xsVY",
         "pdf": "conteudos/mes_03_pertenca.pdf",
         "pdf_url": "",
         "video": "",
