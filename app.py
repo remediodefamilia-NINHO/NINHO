@@ -1543,11 +1543,11 @@ with aba_canteiro:
             {"texto": "«Queimaste um mês de mesada por um copo partido.»", "certo": "DESPROPORCIONAL", "explicacao": "Acidente tratado como falta moral grave."},
         ]
         render_jogo_drag_drop(
-            titulo="Identifica o tipo de resposta do adulto",
-            subtitulo="Todas os "maus" comportamentos são oportunidades para Treinar uma competência.",
+            titulo="Identifica Reações desproporcionadas ou Ações para aprendizagem",
+            subtitulo="Todas os 'maus' comportamentos são oportunidades para Treinar uma competência.",
             zonas=zonas_ahah,
             cartoes=cartoes_ahah,
-            nota_rodape="Dica: sempre que se reduz uma criança a um rótulo (normalemnte um adjetivo "negativo"), é uma reação que impede a aprendizagem.",
+            nota_rodape="Dica: sempre que se reduz uma criança a um rótulo (normalemnte um adjetivo "negativo"), é uma reação que impede a aprendizagem. As crianças nascem com todas as emoções e nenhuma competência. Nós estamos lá para os ensinar e treinar nas competências que lhes vão ser úteis com as suas emoções",
             altura=920,
         )
 
@@ -1560,7 +1560,7 @@ with aba_canteiro:
             {"texto": "«Está a fazer isto de propósito para me tirar do sério.»", "certo": "PENSAMENTO_AUTO", "explicacao": "Pressupõe intenção hostil; aumenta a reatividade. Para, e larga este Pressuposto e redireciona para : A minha criança não me está a dar um mau bocado, está a PASSAR por um mau bocado."},
             {"texto": "«Está cansado e sem recursos; precisa de validação + limite calmo.»", "certo": "REFOCO", "explicacao": "Separa imaturidade de maldade e redireciona para Aprendizagem"},
             {"texto": "«Se eu ceder agora, vai ser um mimado para sempre.»", "certo": "PENSAMENTO_AUTO", "explicacao": "Catastrofiza o futuro a partir de um momento. Isto, não é uma mergência, é uma oportunidade de aprendizagem."},
-            {"texto": "«Posso acolher o sentimento e manter a regra sem drama.»", "certo": "REFOCO", "explicacao": "Une firmeza e ligação."},
+            {"texto": "«Posso acolher o sentimento e manter a regra, mesmo que haja darama.»", "certo": "REFOCO", "explicacao": "Une firmeza e ligação. O drama das crianças (também conhecimdas como emoções e sentimentos" são normais. Nós mantemos a autoridade com o drama das crianças."},
             {"texto": "«Falhei como mãe porque houve gritos hoje.»", "certo": "PENSAMENTO_AUTO", "explicacao": "Culpa global que paralisa a reparação. Precisamos tanto de culpa, com um GPS! Não precisamos de todo, ela aparece para redirecionar o nosso comportamento e aprendermos as nossas reações e sabermos reparar."},
             {"texto": "«Perdi a paciência; posso reparar e voltar a tentar.»", "certo": "REFOCO", "explicacao": "Modela responsabilidade relacional, que é o mais delicioso e forticante comportamento humano."},
             {"texto": "«Ele nunca vai conseguir vestir-se sozinho.»", "certo": "PENSAMENTO_AUTO", "explicacao": "Generalização rígida: Enviasamentos Tudo ou Nada, sempre Nunca, são sempre para desconfiar. Substituir por 'Ainda' ou 'Às vezes', respirar fundo e redirecionar para o próximo pequeno passo de Aprendizagem."},
@@ -1571,7 +1571,7 @@ with aba_canteiro:
             subtitulo="Reconhece o que passa pela cabeça antes de responder e treina o refoco ou seja o Pensamento útil.",
             zonas=zonas_refoco,
             cartoes=cartoes_refoco,
-            nota_rodape="Nota: Os pensamentos estão sempre por trás de sentimentos. Muda o pensamento, mudas como te sentes e ages melhor.",
+            nota_rodape="Nota: Os pensamentos estão sempre por trás de sentimentos. Muda o pensamento, mudas como te sentes e ages mais alinhada com os teus valores.",
             altura=780,
         )
 
