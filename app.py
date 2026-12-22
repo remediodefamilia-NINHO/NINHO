@@ -1553,7 +1553,7 @@ with aba_canteiro:
     else:
         zonas_refoco = [
             {"id": "PENSAMENTO_AUTO", "titulo": "PENSAMENTO AUTOMÁTICO", "sub": "Leitura rápida sob stress", "cor": "#EAD8D5"},
-            {"id": "REFOCO", "titulo": "REFOCO / REDIRECIONAR", "sub": "Perspetiva que abre espaço", "cor": "#DCE7DC"},
+            {"id": "REFOCO", "titulo": "PENSAMENTO ÚTIL", "sub": "Perspetiva que abre espaço", "cor": "#DCE7DC"},
         ]
         cartoes_refoco = [
             {"texto": "«Está a fazer isto de propósito para me tirar do sério.»", "certo": "PENSAMENTO_AUTO", "explicacao": "Pressupõe intenção hostil; aumenta a reatividade. Para, e larga este Pressuposto e redireciona para : A minha criança não me está a dar um mau bocado, está a PASSAR por um mau bocado."},
@@ -1566,8 +1566,8 @@ with aba_canteiro:
             {"texto": "«Ainda está a aprender esta sequência; um passo de cada vez.»", "certo": "REFOCO", "explicacao": "Foca o processo de desenvolvimento. Dar reformço possitivo sempre que se conseguir alcançar a aprendizagem."},
         ]
         render_jogo_drag_drop(
-            titulo="Refoco · Pensamento automático vs. Redirecionar",
-            subtitulo="Reconhece o que passa pela cabeça antes de responder e treina o refoco.",
+            titulo="Refoco · Pensamento automático vs. Pensamento útil",
+            subtitulo="Reconhece o que passa pela cabeça antes de responder e treina o refoco ou seja o Pensamento útil.",
             zonas=zonas_refoco,
             cartoes=cartoes_refoco,
             nota_rodape="Nota: mudar o pensamento não apaga o cansaço, mas muda o tom da resposta.",
