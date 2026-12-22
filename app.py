@@ -1562,7 +1562,7 @@ with aba_canteiro:
             {"texto": "«Posso acolher o sentimento e manter a regra sem drama.»", "certo": "REFOCO", "explicacao": "Une firmeza e ligação."},
             {"texto": "«Falhei como mãe porque houve gritos hoje.»", "certo": "PENSAMENTO_AUTO", "explicacao": "Culpa global que paralisa a reparação. Precisamos tanto de culpa, com um GPS! Não precisamos de todo, ela aparece para redirecionar o nosso comportamento e aprendermos as nossas reações e sabermos reparar."},
             {"texto": "«Perdi a paciência; posso reparar e voltar a tentar.»", "certo": "REFOCO", "explicacao": "Modela responsabilidade relacional, que é o mais delicioso e forticante comportamento humano."},
-            {"texto": "«Ele nunca vai conseguir vestir-se sozinho.»", "certo": "PENSAMENTO_AUTO", "explicacao": "Generalização rígida: Enviasamentos Tudo ou Nada, sempre Nunca, são sempre para desconfiar. Substituir por "Ainda" ou "Às vezes", respirar fundo e redirecionar para o próximo pequeno passo de Aprendizagem."},
+            {"texto": "«Ele nunca vai conseguir vestir-se sozinho.»", "certo": "PENSAMENTO_AUTO", "explicacao": "Generalização rígida: Enviasamentos Tudo ou Nada, sempre Nunca, são sempre para desconfiar. Substituir por 'Ainda' ou 'Às vezes', respirar fundo e redirecionar para o próximo pequeno passo de Aprendizagem."},
             {"texto": "«Ainda está a aprender esta sequência; um passo de cada vez.»", "certo": "REFOCO", "explicacao": "Foca o processo de desenvolvimento. Dar reformço possitivo sempre que se conseguir alcançar a aprendizagem."},
         ]
         render_jogo_drag_drop(
