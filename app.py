@@ -1459,7 +1459,7 @@ def render_jogo_drag_drop(
 
 
 with aba_canteiro:
-    st.subheader("🌿 Canteiro · Laboratório de Jogos de Parentalidade")
+    st.subheader("🌿 Canteiro · Zona para Treinar com Jogos de Parentalidade e depois começar a florir")
 
     jogo_sel = st.radio(
         "Escolha o canteiro:",
@@ -1480,20 +1480,20 @@ with aba_canteiro:
             {"id": "CONSEQUENCIA", "titulo": "CONSEQUÊNCIA LÓGICA", "sub": "Limite claro ligado ao ato (antes «SIM»)", "cor": "#F8D49C"},
         ]
         cartoes_comp = [
-            {"texto": "Não querer desligar a televisão", "certo": "VALIDAR", "explicacao": "Acolher a frustração e manter um limite claro.", "extra": "Alternativa: redirecionar para a transição seguinte."},
-            {"texto": "Crise emocional depois da escola", "certo": "VALIDAR", "explicacao": "Oferecer descanso, presença e apoio emocional.", "extra": "Alternativa: espaço calmo, água ou colo."},
-            {"texto": "Resistir à cadeira do carro", "certo": "CONSEQUENCIA", "explicacao": "A viagem só arranca com o cinto bem colocado.", "extra": "Alternativa: validar o desconforto sem negociar segurança."},
+            {"texto": "Apesar dos avisos, não desliga a televisão", "certo": "VALIDAR", "explicacao": "Acolher a frustração e manter um limite claro.", "extra": "Alternativa: Lembra-te que o Limite podes ser tu: Desligas tu a televisão, ou desligo eu, és tu que escolhes.."},
+            {"texto": "Crise emocional depois da escola", "certo": "VALIDAR", "explicacao": "Oferecer descanso, presença e apoio emocional.", "extra": "Alternativa: espaço calmo, ou movimento para o corpo, água ou colo, durante um tempo limitado, para depois começar  a brincar ou fazer os TPC's, ou fazer as tarefas da casa."},
+            {"texto": "Resistir à cadeira do carro", "certo": "CONSEQUENCIA", "explicacao": "A viagem só arranca com o cinto bem colocado.", "extra": "Alternativa: Validar o desconforto e até fazer conneção (brincar ou contar uma história de segurança) sem negociar segurança. Deixar chorar se necessário, validando como é difícil, e apertar o cinto, pois é inegociável."},
             {"texto": "Birras", "certo": "VALIDAR", "explicacao": "A emoção não precisa de ser interrompida; garantir segurança.", "extra": "Alternativa: redirecionar se houver risco."},
             {"texto": "Discussões por brinquedos", "certo": "VALIDAR", "explicacao": "Dar espaço para negociar, intervindo se houver agressão.", "extra": "Alternativa: troca ou pausa temporária."},
-            {"texto": "Atirar um brinquedo", "certo": "REDIRECIONAR", "explicacao": "Intervir se houver risco e ensinar formas seguras (ex.: almofada).", "extra": "Consequência lógica: pousar o brinquedo até haver cuidado."},
-            {"texto": "Fugir a correr", "certo": "CONSEQUENCIA", "explicacao": "Intervir de imediato; voltar à mão ou carrinho em segurança.", "extra": "Alternativa: espaço fechado para correr."},
-            {"texto": "Bater num irmão", "certo": "REDIRECIONAR", "explicacao": "Parar a agressão e proteger; treinar pedir «chega» ou afastar.", "extra": "Consequência lógica: reparação simples quando calmos."},
+            {"texto": "Atirar um brinquedo", "certo": "REDIRECIONAR", "explicacao": "Intervir se houver risco e ensinar formas seguras (ex.: almofada).", "extra": "Consequência lógica: pousar o brinquedo até haver cuidado: ensina a redirecionar o comportamento que queremos ver mais no futuro."},
+            {"texto": "Fugir a correr", "certo": "CONSEQUENCIA", "explicacao": "Intervir de imediato; voltar à mão ou carrinho em segurança.", "extra": "Alternativa: espaço fechado para correr e treinar muitas vezes o parar quando é chamado antes de ir para a rua."},
+            {"texto": "Bater num irmão", "certo": "REDIRECIONAR", "explicacao": "Parar a agressão e proteger; treinar pedir «chega» ou afastar ou mesmo abraçar-se para conter-se.", "extra": "Consequência lógica: reparação simples quando calmos."},
             {"texto": "Não arrumar", "certo": "CONSEQUENCIA", "explicacao": "Próxima atividade só começa após arrumar o essencial.", "extra": "Alternativa: pedido pequeno e concreto."},
-            {"texto": "Gritar em público", "certo": "REDIRECIONAR", "explicacao": "Ajudar a regular conforme o contexto (ex.: baixar o tom).", "extra": "Alternativa: validar a vontade de ser ouvido."},
+            {"texto": "Gritar em público", "certo": "REDIRECIONAR", "explicacao": "Ajudar a Notar o contexto e Ajudar a regular conforme o contexto (ex.: baixar o tom).", "extra": "Alternativa: validar a vontade de ser ouvido + formas mais apropriadas de comportamento em que se ouve a voz da criança e todos continuam a ser ouvidos nas suas conversas."},
         ]
         render_jogo_drag_drop(
             titulo="Como responder a cada momento?",
-            subtitulo="Referência do Reel: https://www.instagram.com/reel/DeNjUzFn_4C/?cnvx=em91bGN6eDlyZHp1",
+            subtitulo="Escolhe entre Validar a emoção, Redirecionar Comportamento ou Haver uma Consequência",
             zonas=zonas_comp,
             cartoes=cartoes_comp,
             nota_rodape="Nota: não é uma regra clínica ou universal. A segurança e o contexto vêm primeiro.",
@@ -1506,14 +1506,14 @@ with aba_canteiro:
             {"id": "COMPORTAMENTO", "titulo": "COMPORTAMENTO", "sub": "Ação observável / o que se faz", "cor": "#F8D49C"},
         ]
         cartoes_sabio = [
-            {"texto": "Frustração por a torre cair", "certo": "EMOCAO", "explicacao": "É um estado emocional interno, não uma falta de educação."},
-            {"texto": "Atirar os blocos pelo ar", "certo": "COMPORTAMENTO", "explicacao": "É a ação física que precisa de limite ou redirecionamento."},
-            {"texto": "Medo do escuro ao deitar", "certo": "EMOCAO", "explicacao": "Emoção legítima que pede acolhimento e previsibilidade."},
-            {"texto": "Chamar nomes ao irmão", "certo": "COMPORTAMENTO", "explicacao": "Comportamento verbal que pode ser corrigido sem atacar a identidade."},
+            {"texto": "Frustração por a torre cair", "certo": "EMOCAO", "explicacao": "É um estado emocional interno, não uma falta de educação. Deixar sair a frutação, por choro, movimento, e depois de validar que é normal ficar frustado, redirecionar para tentar de novo, e assim ganhar resiliência."},
+            {"texto": "Atirar os blocos pelo ar ao brincar e parte algo", "certo": "COMPORTAMENTO", "explicacao": "É a ação física que precisa de limite ou redirecionamento."},
+            {"texto": "Medo do escuro ao deitar", "certo": "EMOCAO", "explicacao": "Emoção legítima que pede acolhimento e previsibilidade; connectar sempre que necessário."},
+            {"texto": "Chamar nomes ao irmão, porque ele tem um brinquedo com que a criança quier brincar", "certo": "COMPORTAMENTO", "explicacao": "Comportamento verbal que pode ser corrigido para o que se quer, sem atacar a identidade do mano, pois isso magoa o mano e não se obtem o que se quer."},
             {"texto": "Vergonha por errar em público", "certo": "EMOCAO", "explicacao": "Sentimento de exposição; não se resolve com humilhação."},
             {"texto": "Esconder-se atrás do sofá", "certo": "COMPORTAMENTO", "explicacao": "Estratégia visível de proteção ou recuo."},
-            {"texto": "Sobrecarga sensorial no supermercado", "certo": "EMOCAO", "explicacao": "Estado de saturação do sistema nervoso."},
-            {"texto": "Morder a manga da camisola", "certo": "COMPORTAMENTO", "explicacao": "Ação de autorregulação oral que pode ter alternativa segura."},
+            {"texto": "Pedir muitas coisas no supermercado e começar a fazer uma birra no final", "certo": "EMOCAO", "explicacao": "Provável estado de saturação do sistema nervoso. Manter o Limite e sair para regular."},
+            {"texto": "Interromper as conversas de adultos", "certo": "COMPORTAMENTO", "explicacao": "Redirecionar o comportamento para controle de impulsos, colocando a sua mão sobre a do adulto até o adulto deixar de falar e dar-lhe a palavra."},
         ]
         render_jogo_drag_drop(
             titulo="Emoção ou Comportamento?",
@@ -1556,14 +1556,14 @@ with aba_canteiro:
             {"id": "REFOCO", "titulo": "REFOCO / REDIRECIONAR", "sub": "Perspetiva que abre espaço", "cor": "#DCE7DC"},
         ]
         cartoes_refoco = [
-            {"texto": "«Está a fazer isto de propósito para me tirar do sério.»", "certo": "PENSAMENTO_AUTO", "explicacao": "Pressupõe intenção hostil; aumenta a reatividade."},
-            {"texto": "«Está cansado e sem recursos; precisa de um limite calmo.»", "certo": "REFOCO", "explicacao": "Separa imaturidade de maldade."},
-            {"texto": "«Se eu ceder agora, vai ser um mimado para sempre.»", "certo": "PENSAMENTO_AUTO", "explicacao": "Catastrofiza o futuro a partir de um momento."},
+            {"texto": "«Está a fazer isto de propósito para me tirar do sério.»", "certo": "PENSAMENTO_AUTO", "explicacao": "Pressupõe intenção hostil; aumenta a reatividade. Para, e larga este Pressuposto e redireciona para : A minha criança não me está a dar um mau bocado, está a PASSAR por um mau bocado."},
+            {"texto": "«Está cansado e sem recursos; precisa de validação + limite calmo.»", "certo": "REFOCO", "explicacao": "Separa imaturidade de maldade e redireciona para Aprendizagem"},
+            {"texto": "«Se eu ceder agora, vai ser um mimado para sempre.»", "certo": "PENSAMENTO_AUTO", "explicacao": "Catastrofiza o futuro a partir de um momento. Isto, não é uma mergência, é uma oportunidade de aprendizagem."},
             {"texto": "«Posso acolher o sentimento e manter a regra sem drama.»", "certo": "REFOCO", "explicacao": "Une firmeza e ligação."},
-            {"texto": "«Falhei como mãe porque houve gritos hoje.»", "certo": "PENSAMENTO_AUTO", "explicacao": "Culpa global que paralisa a reparação."},
-            {"texto": "«Perdi a paciência; posso reparar e voltar a tentar.»", "certo": "REFOCO", "explicacao": "Modela responsabilidade relacional."},
-            {"texto": "«Ele nunca vai conseguir vestir-se sozinho.»", "certo": "PENSAMENTO_AUTO", "explicacao": "Generalização rígida."},
-            {"texto": "«Ainda está a aprender esta sequência; um passo de cada vez.»", "certo": "REFOCO", "explicacao": "Foca o processo de desenvolvimento."},
+            {"texto": "«Falhei como mãe porque houve gritos hoje.»", "certo": "PENSAMENTO_AUTO", "explicacao": "Culpa global que paralisa a reparação. Precisamos tanto de culpa, com um GPS! Não precisamos de todo, ela aparece para redirecionar o nosso comportamento e aprendermos as nossas reações e sabermos reparar."},
+            {"texto": "«Perdi a paciência; posso reparar e voltar a tentar.»", "certo": "REFOCO", "explicacao": "Modela responsabilidade relacional, que é o mais delicioso e forticante comportamento humano."},
+            {"texto": "«Ele nunca vai conseguir vestir-se sozinho.»", "certo": "PENSAMENTO_AUTO", "explicacao": "Generalização rígida: Enviasamentos Tudo ou Nada, sempre Nunca, são sempre para desconfiar. Substituir por "Ainda" ou "Às vezes", respirar fundo e redirecionar para o próximo pequeno passo de Aprendizagem."},
+            {"texto": "«Ainda está a aprender esta sequência; um passo de cada vez.»", "certo": "REFOCO", "explicacao": "Foca o processo de desenvolvimento. Dar reformço possitivo sempre que se conseguir alcançar a aprendizagem."},
         ]
         render_jogo_drag_drop(
             titulo="Refoco · Pensamento automático vs. Redirecionar",
