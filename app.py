@@ -1547,7 +1547,7 @@ with aba_canteiro:
             subtitulo="Todas os 'maus' comportamentos são oportunidades para Treinar uma competência.",
             zonas=zonas_ahah,
             cartoes=cartoes_ahah,
-            nota_rodape="Dica: sempre que se reduz uma criança a um rótulo (normalemnte um adjetivo "negativo"), é uma reação que impede a aprendizagem. As crianças nascem com todas as emoções e nenhuma competência. Nós estamos lá para os ensinar e treinar nas competências que lhes vão ser úteis com as suas emoções",
+            nota_rodape="Dica: sempre que se reduz uma criança a um rótulo (normalemnte um adjetivo 'negativo'), é uma reação que impede a aprendizagem. As crianças nascem com todas as emoções e nenhuma competência. Nós estamos lá para os ensinar e treinar nas competências que lhes vão ser úteis com as suas emoções",
             altura=920,
         )
 
