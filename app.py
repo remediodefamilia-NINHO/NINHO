@@ -415,35 +415,35 @@ PROJETOS_SAZONAIS = {
                         ),
                     },
                     {
-                       {
-    "dia": "Dias 5, 6 e 7",
-    "tarefa": (
-        "Observa o Brincar dos teus filhos 3 Vezes — repara em três momentos em que "
-        "brinquem de forma autónoma (a explorar, absorvidos em algo, por escolha própria)."
-    ),
-    "detalhes": (
-        "Repara no que já tens, ou seja, Observa o Brincar dos teus filhos 3 Vezes. "
-        "Os miúdos já brincam sozinhos mais do que imaginas, mas nem sempre reconhecemos a brincadeira "
-        "(às vezes parece que estão só a vaguear, a fazer tolice ou a criar confusão).\n\n"
-        "- **Bloco de Notas Rápido no Telemóvel:** cria uma nota fixa com o nome 'Momentos de Brincadeira' "
-        "e, sempre que apanhares os miúdos absorvidos em algo sozinhos (mesmo que seja a alinhar "
-        "carrinhos ou a olhar fixamente para as formigas no chão), escreve apenas uma linha rápida: "
-        "`10:15 - A construir uma torre com caixas de sapatos; 14:30 - A inventar uma história com os bonecos.`\n"
-        "- **O 'Bloco de Notas de Bolso' de Papel:** deixa um pequeno bloco de notas e uma caneta em cima "
-        "da bancada da cozinha ou na mesa de centro. A ideia é ser físico e imediato: passas, vês, "
-        "rabiscas duas palavras e segues com a tua vida.\n"
-        "- **O Registo Fotográfico Silencioso:** se não tens pachorras para escrever apontamentos, usa a "
-        "câmara do telemóvel. Tira uma fotografia rápida e discreta (sem flash) de três momentos "
-        "diferentes em que eles estejam a brincar de forma autónoma. No final do dia, tens o registo "
-        "visual perfeito na tua galeria.\n"
-        "- **O 'Check-in' Mental ao Fim do Dia:** se fores daquelas pessoas que prefere não carregar tralha "
-        "atrás, usa os momentos de transição (por exemplo, quando te deitas à noite ou enquanto bebes o teu "
-        "chá) para recordar o dia e apontar mentalmente ou num papel: *'Hoje vi o João a inventar um jogo "
-        "com almofadas e a Maria a desenhar sozinha durante 10 minutos.'*\n"
-        "- **Partilha connosco** as fotos do Antes + Depois e/ou da observação que fizeste dos 3 momentos "
-        "de brincadeira autónoma!"
-    ),
-}
+                        "dia": "Dias 5, 6 e 7",
+                        "tarefa": (
+                            "Observa o Brincar dos teus filhos 3 Vezes — repara em três momentos em que "
+                            "brinquem de forma autónoma (a explorar, absorvidos em algo, por escolha própria)."
+                        ),
+                        "detalhes": (
+                            "Repara no que já tens, ou seja, Observa o Brincar dos teus filhos 3 Vezes. "
+                            "Os miúdos já brincam sozinhos mais do que imaginas, mas nem sempre reconhecemos a brincadeira "
+                            "(às vezes parece que estão só a vaguear, a fazer tolice ou a criar confusão).\n\n"
+                            "- **Bloco de Notas Rápido no Telemóvel:** cria uma nota fixa com o nome 'Momentos de Brincadeira' "
+                            "e, sempre que apanhares os miúdos absorvidos em algo sozinhos (mesmo que seja a alinhar "
+                            "carrinhos ou a olhar fixamente para as formigas no chão), escreve apenas uma linha rápida: "
+                            "`10:15 - A construir uma torre com caixas de sapatos; 14:30 - A inventar uma história com os bonecos.`\n"
+                            "- **O 'Bloco de Notas de Bolso' de Papel:** deixa um pequeno bloco de notas e uma caneta em cima "
+                            "da bancada da cozinha ou na mesa de centro. A ideia é ser físico e imediato: passas, vês, "
+                            "rabiscas duas palavras e segues com a tua vida.\n"
+                            "- **O Registo Fotográfico Silencioso:** se não tens pachorras para escrever apontamentos, usa a "
+                            "câmara do telemóvel. Tira uma fotografia rápida e discreta (sem flash) de três momentos "
+                            "diferentes em que eles estejam a brincar de forma autónoma. No final do dia, tens o registo "
+                            "visual perfeito na tua galeria.\n"
+                            "- **O 'Check-in' Mental ao Fim do Dia:** se fores daquelas pessoas que prefere não carregar tralha "
+                            "atrás, usa os momentos de transição (por exemplo, quando te deitas à noite ou enquanto bebes o teu "
+                            "chá) para recordar o dia e apontar mentalmente ou num papel: *'Hoje vi o João a inventar um jogo "
+                            "com almofadas e a Maria a desenhar sozinha durante 10 minutos.'*\n"
+                            "- **Partilha connosco** as fotos do Antes + Depois e/ou da observação que fizeste dos 3 momentos "
+                            "de brincadeira autónoma!"
+                        ),
+                    },
+                ],
             },
             {
                 "semana": "Semana 2 · Remover (sugestão: de 22 a 28 novembro)",
@@ -686,7 +686,7 @@ PROJETOS_SAZONAIS = {
             },
         ],
     },
-        ]
+}
 
 # --- 6. SESSÕES AO VIVO / BIBLIOTECA DE MENTORIA ---
 SESSOES_MENTORIA = [
@@ -845,12 +845,13 @@ svg_mandala = """
 """
 
 # --- 9. NAVEGAÇÃO PRINCIPAL (LANDING PAGE EM "NINHO - MENSAL") ---
-aba_mandala, aba_boas_vindas, aba_projetos, aba_mentoria, aba_flor_nia, aba_info = st.tabs(
+aba_mandala, aba_boas_vindas, aba_projetos, aba_mentoria, aba_canteiro, aba_flor_nia, aba_info = st.tabs(
     [
         "🌳 Ninho - Mensal",
         "🎬 Bem Vindas",
         "🌱 Projetos Sazonais (4)",
         "🎥 Sessões ao Vivo - Biblioteca de Mentoria",
+        "🌿 Canteiro",
         "𔓘 Flor NIA - Ninho em IA",
         "🪺 Sobre o Programa",
     ]
@@ -1094,14 +1095,14 @@ with aba_projetos:
                         st.write(sem["resumo_semana"])
                     st.divider()
                     for idx_dia, d_item in enumerate(sem.get("dias", [])):
-    rotulo = f"**{d_item['dia']}** — {d_item['tarefa']}"
-    st.checkbox(
-        rotulo,
-        key=f"chk_{trimestre_sel}_{idx_sem}_{idx_dia}",
-    )
-    if d_item.get("detalhes"):
-        with st.expander("Ver sugestões de registo")}
-        }
+                        rotulo = f"**{d_item['dia']}** — {d_item['tarefa']}"
+                        st.checkbox(
+                            rotulo,
+                            key=f"chk_{trimestre_sel}_{idx_sem}_{idx_dia}",
+                        )
+                        if d_item.get("detalhes"):
+                            with st.expander("Ver sugestões de registo"):
+                                st.markdown(d_item["detalhes"])
 
 with aba_mentoria:
     st.subheader("Biblioteca de Gravações · Sessões ao Vivo")
@@ -1132,6 +1133,120 @@ with aba_mentoria:
                 st.markdown("**Momentos-chave e perguntas respondidas:**")
                 for marca in marcas:
                     st.markdown(f"* {marca}")
+
+with aba_canteiro:
+    st.subheader("🌿 Canteiro · Exercícios de Parentalidade")
+    st.caption(
+        "Espaço prático para treinar linguagem, limites e presença no dia a dia. "
+        "Referência do Reel: https://www.instagram.com/reel/DeNjUzFn_4C/?cnvx=em91bGN6eDlyZHp1"
+    )
+    st.link_button(
+        "Abrir Reel de referência no Instagram",
+        "https://www.instagram.com/reel/DeNjUzFn_4C/?cnvx=em91bGN6eDlyZHp1",
+    )
+
+    modo_canteiro = st.radio(
+        "Escolha o exercício:",
+        [
+            "A) Espelho do Reel · Escolhas com base (formato adaptado)",
+            "B) Validação vs. Redirecionar Comportamento",
+        ],
+        horizontal=True,
+    )
+
+    if modo_canteiro.startswith("A)"):
+        st.markdown(
+            """
+            <div class="card-box">
+                <h4 style="margin-top:0; font-family:Georgia,serif;">Exercício A · Espelho do Reel</h4>
+                <p style="color:#4A433D; margin-bottom:0;">
+                    Treina trocar frases automáticas de pressão ou ameaça por convites claros e ancorados.
+                    Nota: como não consigo ler diretamente a legenda/áudio privado do Reel no navegador,
+                    este quadro está estruturado como exercício-espelho pronto para ajustares à frase exata do vídeo.
+                </p>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+
+        exercicios_a = [
+            {
+                "cenario": "Brinquedos espalhados antes do jantar",
+                "evitar": "«Se não arrumas isso já, não há sobremesa.»",
+                "praticar": "«Primeiro guardamos os blocos na caixa e depois vamos para a mesa.»",
+            },
+            {
+                "cenario": "Recusa em vestir o casaco para sair",
+                "evitar": "«Anda logo, estás sempre a atrasar tudo.»",
+                "praticar": "«Está frio lá fora; queres vestir o casaco agora ou levá-lo no braço até ao carro?»",
+            },
+            {
+                "cenario": "Querer mais um episódio antes de dormir",
+                "evitar": "«Já chega, desligo isto agora mesmo!»",
+                "praticar": "«Termina este episódio e, quando a música acabar, passamos para a história na cama.»",
+            },
+        ]
+
+        for idx_a, ex_a in enumerate(exercicios_a):
+            with st.container(border=True):
+                st.markdown(f"**Cenário {idx_a + 1} · {ex_a['cenario']}**")
+                c_ev, c_pr = st.columns(2)
+                with c_ev:
+                    st.markdown(f"Em vez de: {ex_a['evitar']}")
+                with c_pr:
+                    st.markdown(f"Experimenta: {ex_a['praticar']}")
+                st.text_input(
+                    "A tua versão para a tua família:",
+                    key=f"canteiro_a_{idx_a}",
+                    placeholder="Escreve como dirias isto no teu tom...",
+                )
+
+    else:
+        st.markdown(
+            """
+            <div class="card-box">
+                <h4 style="margin-top:0; font-family:Georgia,serif;">Exercício B · Validação e Redirecionar Comportamento</h4>
+                <p style="color:#4A433D; margin-bottom:0;">
+                    Em vez de focar apenas em necessidades ou consequências, este treino separa dois gestos:
+                    <strong>1) Validar</strong> a emoção ou vontade da criança e <strong>2) Redirecionar</strong> o comportamento para um caminho seguro ou possível.
+                </p>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+
+        exercicios_b = [
+            {
+                "cenario": "Atirar almofadas ou objetos quando está frustrada",
+                "validacao": "«Estás com muita raiva porque o jogo não correu como querias.»",
+                "redirecionar": "«Não posso deixar atirar coisas para cima das pessoas; podes bater forte nesta almofada no chão ou dar um pontapé numa bola.»",
+            },
+            {
+                "cenario": "Riscar a parede com lápis de cera",
+                "validacao": "«Adoras desenhar e queres deixar a tua marca bem grande.»",
+                "redirecionar": "«A parede não é para pintar; aqui tens uma folha gigante colada na mesa para fazeres um mural.»",
+            },
+            {
+                "cenario": "Trepar para cima da mesa de jantar",
+                "validacao": "«Tens imensa energia nas pernas e queres ver tudo do alto.»",
+                "redirecionar": "«A mesa é para comer; vamos montar um circuito com o sofá e as almofadas para trepares em segurança.»",
+            },
+        ]
+
+        for idx_b, ex_b in enumerate(exercicios_b):
+            with st.container(border=True):
+                st.markdown(f"**Cenário {idx_b + 1} · {ex_b['cenario']}**")
+                c_val, c_red = st.columns(2)
+                with c_val:
+                    st.markdown(f"**Validação:** {ex_b['validacao']}")
+                with c_red:
+                    st.markdown(f"**Redirecionar comportamento:** {ex_b['redirecionar']}")
+                st.text_area(
+                    "Treina a tua combinação (Validação + Redirecionar):",
+                    key=f"canteiro_b_{idx_b}",
+                    height=75,
+                    placeholder="Ex: Eu vejo que... / Em vez disso, podes...",
+                )
 
 with aba_flor_nia:
     st.subheader("Brevemente! O Ninho e a Tânia no teu bolso! Estamos só a treinar a IA com as vossas perguntas e as minhas respostas!")
