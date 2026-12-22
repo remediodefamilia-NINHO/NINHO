@@ -444,7 +444,6 @@ PROJETOS_SAZONAIS = {
         "de brincadeira autónoma!"
     ),
 }
-                        ],
             },
             {
                 "semana": "Semana 2 · Remover (sugestão: de 22 a 28 novembro)",
