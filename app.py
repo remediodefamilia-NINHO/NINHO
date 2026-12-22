@@ -1100,7 +1100,7 @@ with aba_projetos:
         key=f"chk_{trimestre_sel}_{idx_sem}_{idx_dia}",
     )
     if d_item.get("detalhes"):
-        with st.expander("Ver sugestões de registo"))
+        with st.expander("Ver sugestões de registo")}
                         )
 
 with aba_mentoria:
