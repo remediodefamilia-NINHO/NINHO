@@ -1136,7 +1136,10 @@ with aba_mentoria:
 
 with aba_canteiro:
     st.subheader("🌿 Canteiro · Desafio de Parentalidade")
-    st.caption("Arrasta os cartões para NÃO ou SIM — ou clica num cartão e depois numa coluna.")
+    st.caption(
+        "Arrasta os cartões para Validar, Redirecionar comportamento ou Consequência lógica — "
+        "ou clica num cartão e depois numa coluna."
+    )
 
     jogo_canteiro_html = """
     <!DOCTYPE html>
@@ -1167,14 +1170,14 @@ with aba_canteiro:
         }
         .grid {
           display: grid;
-          grid-template-columns: 1fr 1fr;
+          grid-template-columns: repeat(3, 1fr);
           gap: 12px;
           margin-bottom: 12px;
         }
         .zona {
           border-radius: 12px;
           padding: 10px;
-          min-height: 110px;
+          min-height: 150px;
           border: 2px dashed #C7BEB3;
           transition: background-color 0.15s, border-color 0.15s;
         }
@@ -1183,26 +1186,33 @@ with aba_canteiro:
           filter: brightness(0.97);
         }
         .zona-pendentes {
-          grid-column: 1 / 3;
+          grid-column: 1 / 4;
           background-color: #E9EDF3;
-          min-height: 90px;
+          min-height: 88px;
         }
-        .zona-nao { background-color: #F6D1C8; }
-        .zona-sim { background-color: #F8D49C; }
+        .zona-validar { background-color: #DCE7DC; }
+        .zona-redirecionar { background-color: #E3ECF0; }
+        .zona-consequencia { background-color: #F8D49C; }
         .zona-titulo {
           font-weight: bold;
-          font-size: 0.95rem;
-          letter-spacing: 0.06em;
-          margin-bottom: 8px;
+          font-size: 0.92rem;
+          letter-spacing: 0.04em;
+          margin-bottom: 2px;
           color: #2E2A27;
+        }
+        .zona-sub {
+          font-size: 0.76rem;
+          color: #5E564F;
+          margin-bottom: 8px;
         }
         .lista-cartoes {
           display: flex;
           flex-wrap: wrap;
           gap: 8px;
         }
-        .zona-nao .lista-cartoes,
-        .zona-sim .lista-cartoes {
+        .zona-validar .lista-cartoes,
+        .zona-redirecionar .lista-cartoes,
+        .zona-consequencia .lista-cartoes {
           flex-direction: column;
         }
         .cartao {
@@ -1249,7 +1259,7 @@ with aba_canteiro:
           border-radius: 10px;
           padding: 12px;
           font-size: 0.9rem;
-          line-height: 1.5;
+          line-height: 1.55;
           display: none;
         }
         .ok { color: #264227; font-weight: 600; }
@@ -1260,7 +1270,7 @@ with aba_canteiro:
           color: #6B625A;
           font-style: italic;
         }
-        @media (max-width: 600px) {
+        @media (max-width: 780px) {
           .grid { grid-template-columns: 1fr; }
           .zona-pendentes { grid-column: 1 / 2; }
         }
@@ -1268,22 +1278,30 @@ with aba_canteiro:
     </head>
     <body>
       <div class="header">
-        <h2>É preciso intervir?</h2>
+        <h2>Como responder a cada momento?</h2>
         <div class="progresso" id="progresso">0 de 10 situações colocadas</div>
       </div>
 
       <div class="grid">
         <div class="zona zona-pendentes" data-zona="PENDENTES">
           <div class="zona-titulo">PENDENTES</div>
+          <div class="zona-sub">Escolhe uma hipótese para cada cartão</div>
           <div class="lista-cartoes" id="zona-PENDENTES"></div>
         </div>
-        <div class="zona zona-nao" data-zona="NÃO">
-          <div class="zona-titulo">NÃO</div>
-          <div class="lista-cartoes" id="zona-NÃO"></div>
+        <div class="zona zona-validar" data-zona="VALIDAR">
+          <div class="zona-titulo">VALIDAR</div>
+          <div class="zona-sub">Acolher a emoção (antes era «NÃO»)</div>
+          <div class="lista-cartoes" id="zona-VALIDAR"></div>
         </div>
-        <div class="zona zona-sim" data-zona="SIM">
-          <div class="zona-titulo">SIM</div>
-          <div class="lista-cartoes" id="zona-SIM"></div>
+        <div class="zona zona-redirecionar" data-zona="REDIRECIONAR">
+          <div class="zona-titulo">REDIRECIONAR COMPORTAMENTO</div>
+          <div class="zona-sub">Canalizar a energia com segurança</div>
+          <div class="lista-cartoes" id="zona-REDIRECIONAR"></div>
+        </div>
+        <div class="zona zona-consequencia" data-zona="CONSEQUENCIA">
+          <div class="zona-titulo">CONSEQUÊNCIA LÓGICA</div>
+          <div class="zona-sub">Limite claro e ligado ao ato (antes era «SIM»)</div>
+          <div class="lista-cartoes" id="zona-CONSEQUENCIA"></div>
         </div>
       </div>
 
@@ -1295,17 +1313,74 @@ with aba_canteiro:
       <div class="feedback" id="feedback"></div>
 
       <script>
+        const ZONAS = ["PENDENTES", "VALIDAR", "REDIRECIONAR", "CONSEQUENCIA"];
+        const NOMES_ZONA = {
+          "VALIDAR": "Validar",
+          "REDIRECIONAR": "Redirecionar comportamento",
+          "CONSEQUENCIA": "Consequência lógica"
+        };
+
         const SITUACOES = [
-          ["Não querer desligar a televisão", "NÃO", "Acolher a frustração e manter um limite claro."],
-          ["Crise emocional depois da escola", "NÃO", "Oferecer descanso, presença e apoio emocional."],
-          ["Resistir à cadeira do carro", "NÃO", "A resistência pode ser acolhida, mas nunca iniciar a viagem sem o cinto corretamente colocado."],
-          ["Birras", "NÃO", "A emoção não precisa de ser interrompida; garantir segurança e acompanhar."],
-          ["Discussões por brinquedos", "NÃO", "Dar espaço para negociar, intervindo se houver agressão."],
-          ["Atirar um brinquedo", "SIM", "Intervir se houver risco e ensinar formas seguras de expressar frustração."],
-          ["Fugir a correr", "SIM", "Intervir imediatamente se existir perigo."],
-          ["Bater num irmão", "SIM", "Parar a agressão e proteger as crianças."],
-          ["Não arrumar", "SIM", "Orientar a responsabilidade sem transformar a situação numa emergência."],
-          ["Gritar em público", "SIM", "Ajudar a regular e definir limites conforme o contexto, sem presumir perigo."]
+          [
+            "Não querer desligar a televisão",
+            "VALIDAR",
+            "Acolher a frustração e manter um limite claro (ex.: «É difícil parar quando estás a gostar; desligamos agora e lemos um livro»).",
+            "Alternativa útil: redirecionar para a transição seguinte se houver resistência."
+          ],
+          [
+            "Crise emocional depois da escola",
+            "VALIDAR",
+            "Oferecer descanso, presença e apoio emocional sem apressar a descarga.",
+            "Alternativa útil: redirecionar para um espaço calmo, água ou colo."
+          ],
+          [
+            "Resistir à cadeira do carro",
+            "CONSEQUENCIA",
+            "A resistência pode ser acolhida, mas nunca iniciar a viagem sem o cinto bem colocado (a viagem só arranca em segurança).",
+            "Alternativa útil: validar o desconforto sem negociar a regra de segurança."
+          ],
+          [
+            "Birras",
+            "VALIDAR",
+            "A emoção não precisa de ser interrompida; garantir segurança e acompanhar.",
+            "Alternativa útil: redirecionar apenas se houver risco físico."
+          ],
+          [
+            "Discussões por brinquedos",
+            "VALIDAR",
+            "Dar espaço para negociar, intervindo se houver agressão.",
+            "Alternativa útil: redirecionar para uma troca ou pausa temporária do objeto."
+          ],
+          [
+            "Atirar um brinquedo",
+            "REDIRECIONAR",
+            "Intervir se houver risco e ensinar formas seguras de expressar frustração (ex.: bater numa almofada).",
+            "Consequência lógica associada: o brinquedo pousa até haver cuidado."
+          ],
+          [
+            "Fugir a correr",
+            "CONSEQUENCIA",
+            "Intervir imediatamente se existir perigo; consequência lógica: voltar à mão ou ao carrinho até ao local seguro.",
+            "Alternativa útil: redirecionar para um espaço fechado onde possa correr."
+          ],
+          [
+            "Bater num irmão",
+            "REDIRECIONAR",
+            "Parar a agressão e proteger as crianças, oferecendo uma forma segura de dizer «chega» ou afastar-se.",
+            "Consequência lógica associada: reparação simples quando ambos estiverem calmos."
+          ],
+          [
+            "Não arrumar",
+            "CONSEQUENCIA",
+            "Orientar a responsabilidade sem transformar numa emergência; consequência lógica: a próxima atividade só começa depois de arrumar o essencial.",
+            "Alternativa útil: redirecionar para um pedido pequeno e concreto."
+          ],
+          [
+            "Gritar em público",
+            "REDIRECIONAR",
+            "Ajudar a regular e definir limites conforme o contexto, sem presumir perigo (ex.: baixar o tom ou ir para fora).",
+            "Alternativa útil: validar a vontade de ser ouvido."
+          ]
         ];
 
         let posicoes = {};
@@ -1313,7 +1388,7 @@ with aba_canteiro:
         let dragId = null;
 
         function render() {
-          ["PENDENTES", "NÃO", "SIM"].forEach(z => {
+          ZONAS.forEach(z => {
             document.getElementById("zona-" + z).innerHTML = "";
           });
 
@@ -1380,42 +1455,17 @@ with aba_canteiro:
           const faltam = SITUACOES.some((_, i) => !posicoes[i] || posicoes[i] === "PENDENTES");
           if (faltam) {
             fb.style.display = "block";
-            fb.innerHTML = "<span class='erro'>Ainda faltam cartões.</span> Coloca as 10 situações em NÃO ou SIM antes de verificar.";
+            fb.innerHTML = "<span class='erro'>Ainda faltam cartões.</span> Coloca as 10 situações numa das 3 hipóteses antes de verificar.";
             return;
           }
 
           let pontos = 0;
-          const linhas = SITUACOES.map(([texto, certo, exp], i) => {
-            const acertou = posicoes[i] === certo;
+          const linhas = SITUACOES.map(([texto, certo, exp, alt], i) => {
+            const escolha = posicoes[i];
+            const acertou = escolha === certo;
             if (acertou) pontos++;
             const classe = acertou ? "ok" : "erro";
-            const simbolo = acertou ? "✓" : "✗";
-            return `<div><span class="${classe}">${simbolo}</span> <strong>${texto}</strong> | ${certo}: ${exp}</div>`;
-          });
-
-          fb.style.display = "block";
-          fb.innerHTML =
-            `<div><strong>Resultado: ${pontos}/${SITUACOES.length}</strong> (segundo a divisão ilustrativa do reel).</div><br>` +
-            linhas.join("") +
-            `<div class="nota">Nota: não é uma regra clínica ou universal. A segurança e o contexto vêm primeiro.</div>`;
-        }
-
-        function recomecar() {
-          posicoes = {};
-          selecionado = null;
-          const fb = document.getElementById("feedback");
-          fb.style.display = "none";
-          fb.innerHTML = "";
-          render();
-        }
-
-        render();
-      </script>
-    </body>
-    </html>
-    """
-
-    components.html(jogo_canteiro_html, height=760, scrolling=True)
+            const simbolo =
 
 with aba_flor_nia:
     st.subheader("Brevemente! O Ninho e a Tânia no teu bolso! Estamos só a treinar a IA com as vossas perguntas e as minhas respostas!")
