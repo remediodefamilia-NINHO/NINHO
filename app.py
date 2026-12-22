@@ -415,30 +415,35 @@ PROJETOS_SAZONAIS = {
                         ),
                     },
                     {
-                        "dia": "Dias 5, 6 e 7",
-                        "tarefa": (
-                            "Repara no que já tens, ou seja, Observa o Brincar dos teus filhos 3 Vezes. "
-                            "Os miúdos já brincam sozinhos mais do que imaginas, mas nem sempre reconhecemos a brincadeira "
-                            "(às vezes parece que estão só a vaguear, a fazer tolice ou a criar confusão). "
-                            "Por isso observa hoje e repara em três momentos em que eles brinquem de forma autónoma "
-                            "(a explorar, absorvidos em algo, por escolha própria)."
-                            "• Bloco de Notas Rápido no Telemóvel: cria uma nota fixa com o nome 'Momentos de Brincadeira' "
-                            "e, sempre que apanhares os miúdos absorvidos em algo sozinhos (mesmo que seja a alinhar "
-                            "carrinhos ou a olhar fixamente para as formigas no chão), escreve apenas uma linha rápida: "
-                            "10:15 - A construir uma torre com caixas de sapatos; 14:30 - A inventar uma história com os bonecos."
-                            "• O 'Bloco de Notas de Bolso' de Papel: deixa um pequeno bloco de notas e uma caneta em cima "
-                            "da bancada da cozinha ou na mesa de centro. A ideia é ser físico e imediato: passas, vês, "
-                            "rabiscas duas palavras e segues com a tua vida.\n"
-                            "• O Registo Fotográfico Silencioso: se não tens pachorras para escrever apontamentos, usa a "
-                            "câmara do telemóvel. Tira uma fotografia rápida e discreta (sem flash) de três momentos "
-                            "diferentes em que eles estejam a brincar de forma autónoma. No final do dia, tens o registo "
-                            "visual perfeito na tua galeria.\n"
-                            "• O 'Check-in' Mental ao Fim do Dia: se fores daquelas pessoas que prefere não carregar tralha "
-                            "atrás, usa os momentos de transição (por exemplo, quando te deitas à noite ou enquanto bebes o teu "
-                            "chá) para recordar o dia e apontar mentalmente ou num papel: 'Hoje vi o João a inventar um jogo "
-                            "com almofadas e a Maria a desenhar sozinha durante 10 minutos.'\n"
-                            "• Partilha connosco as fotos do Antes + Depois e/ou da observação que fizeste dos 3 momentos "
-                            "de brincadeira autónoma!"
+                       {
+    "dia": "Dias 5, 6 e 7",
+    "tarefa": (
+        "Observa o Brincar dos teus filhos 3 Vezes — repara em três momentos em que "
+        "brinquem de forma autónoma (a explorar, absorvidos em algo, por escolha própria)."
+    ),
+    "detalhes": (
+        "Repara no que já tens, ou seja, Observa o Brincar dos teus filhos 3 Vezes. "
+        "Os miúdos já brincam sozinhos mais do que imaginas, mas nem sempre reconhecemos a brincadeira "
+        "(às vezes parece que estão só a vaguear, a fazer tolice ou a criar confusão).\n\n"
+        "- **Bloco de Notas Rápido no Telemóvel:** cria uma nota fixa com o nome 'Momentos de Brincadeira' "
+        "e, sempre que apanhares os miúdos absorvidos em algo sozinhos (mesmo que seja a alinhar "
+        "carrinhos ou a olhar fixamente para as formigas no chão), escreve apenas uma linha rápida: "
+        "`10:15 - A construir uma torre com caixas de sapatos; 14:30 - A inventar uma história com os bonecos.`\n"
+        "- **O 'Bloco de Notas de Bolso' de Papel:** deixa um pequeno bloco de notas e uma caneta em cima "
+        "da bancada da cozinha ou na mesa de centro. A ideia é ser físico e imediato: passas, vês, "
+        "rabiscas duas palavras e segues com a tua vida.\n"
+        "- **O Registo Fotográfico Silencioso:** se não tens pachorras para escrever apontamentos, usa a "
+        "câmara do telemóvel. Tira uma fotografia rápida e discreta (sem flash) de três momentos "
+        "diferentes em que eles estejam a brincar de forma autónoma. No final do dia, tens o registo "
+        "visual perfeito na tua galeria.\n"
+        "- **O 'Check-in' Mental ao Fim do Dia:** se fores daquelas pessoas que prefere não carregar tralha "
+        "atrás, usa os momentos de transição (por exemplo, quando te deitas à noite ou enquanto bebes o teu "
+        "chá) para recordar o dia e apontar mentalmente ou num papel: *'Hoje vi o João a inventar um jogo "
+        "com almofadas e a Maria a desenhar sozinha durante 10 minutos.'*\n"
+        "- **Partilha connosco** as fotos do Antes + Depois e/ou da observação que fizeste dos 3 momentos "
+        "de brincadeira autónoma!"
+    ),
+}
                         ),
                     },
                 ],
@@ -1092,10 +1097,13 @@ with aba_projetos:
                         st.write(sem["resumo_semana"])
                     st.divider()
                     for idx_dia, d_item in enumerate(sem.get("dias", [])):
-                        rotulo = f"**{d_item['dia']}** — {d_item['tarefa']}"
-                        st.checkbox(
-                            rotulo,
-                            key=f"chk_{trimestre_sel}_{idx_sem}_{idx_dia}",
+    rotulo = f"**{d_item['dia']}** — {d_item['tarefa']}"
+    st.checkbox(
+        rotulo,
+        key=f"chk_{trimestre_sel}_{idx_sem}_{idx_dia}",
+    )
+    if d_item.get("detalhes"):
+        with st.expander("Ver sugestões de registo"))
                         )
 
 with aba_mentoria:
