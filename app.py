@@ -686,7 +686,7 @@ PROJETOS_SAZONAIS = {
             },
         ],
     },
-}
+        ]
 
 # --- 6. SESSÕES AO VIVO / BIBLIOTECA DE MENTORIA ---
 SESSOES_MENTORIA = [
