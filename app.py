@@ -1134,111 +1134,129 @@ with aba_mentoria:
                 for marca in marcas:
                     st.markdown(f"* {marca}")
 
-with aba_canteiro:
-    st.subheader("🌿 Canteiro · Desafio de Parentalidade")
-    st.caption(
-        "Arrasta os cartões para Validar, Redirecionar comportamento ou Consequência lógica — "
-        "ou clica num cartão e depois numa coluna."
-    )
 
-    jogo_canteiro_html = """
+def render_jogo_drag_drop(
+    titulo: str,
+    subtitulo: str,
+    zonas: list[dict],
+    cartoes: list[dict],
+    nota_rodape: str,
+    altura: int = 860,
+):
+    """Renderiza um jogo interativo drag-and-drop (e clique) em HTML/JS no Streamlit."""
+    import json
+
+    zonas_json = json.dumps(zonas, ensure_ascii=False)
+    cartoes_json = json.dumps(cartoes, ensure_ascii=False)
+    titulo_json = json.dumps(titulo, ensure_ascii=False)
+    subtitulo_json = json.dumps(subtitulo, ensure_ascii=False)
+    nota_json = json.dumps(nota_rodape, ensure_ascii=False)
+
+    num_cols = max(1, min(len(zonas), 4))
+    cols_css = f"repeat({num_cols}, minmax(0, 1fr))"
+    span_pend = num_cols + 1
+
+    html = f"""
     <!DOCTYPE html>
     <html lang="pt">
     <head>
       <meta charset="UTF-8" />
       <style>
-        body {
+        body {{
           font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
           background-color: #F4F1EC;
           color: #3A3531;
           margin: 0;
           padding: 12px;
-        }
-        .header {
+        }}
+        .header {{
           text-align: center;
-          margin-bottom: 10px;
-        }
-        .header h2 {
+          margin-bottom: 12px;
+        }}
+        .header h2 {{
           font-family: Georgia, serif;
           margin: 0 0 4px 0;
           color: #2E2A27;
-        }
-        .progresso {
+          font-size: 1.35rem;
+        }}
+        .sub {{
+          font-size: 0.88rem;
+          color: #5E564F;
+        }}
+        .progresso {{
           font-size: 0.9rem;
           color: #6B625A;
-          margin-top: 4px;
-        }
-        .grid {
+          margin-top: 6px;
+          font-weight: 600;
+        }}
+        .grid {{
           display: grid;
-          grid-template-columns: repeat(3, 1fr);
-          gap: 12px;
+          grid-template-columns: {cols_css};
+          gap: 10px;
           margin-bottom: 12px;
-        }
-        .zona {
+        }}
+        .zona {{
           border-radius: 12px;
           padding: 10px;
           min-height: 150px;
           border: 2px dashed #C7BEB3;
-          transition: background-color 0.15s, border-color 0.15s;
-        }
-        .zona.drag-over {
-          border-color: #5E564F;
+          transition: border-color 0.15s, filter 0.15s;
+        }}
+        .zona.drag-over {{
+          border-color: #2E2A27;
           filter: brightness(0.97);
-        }
-        .zona-pendentes {
-          grid-column: 1 / 4;
+        }}
+        .zona-pendentes {{
+          grid-column: 1 / {span_pend};
           background-color: #E9EDF3;
-          min-height: 88px;
-        }
-        .zona-validar { background-color: #DCE7DC; }
-        .zona-redirecionar { background-color: #E3ECF0; }
-        .zona-consequencia { background-color: #F8D49C; }
-        .zona-titulo {
-          font-weight: bold;
-          font-size: 0.92rem;
-          letter-spacing: 0.04em;
+          min-height: 86px;
+        }}
+        .zona-titulo {{
+          font-weight: 700;
+          font-size: 0.88rem;
+          letter-spacing: 0.03em;
           margin-bottom: 2px;
           color: #2E2A27;
-        }
-        .zona-sub {
-          font-size: 0.76rem;
+        }}
+        .zona-sub {{
+          font-size: 0.74rem;
           color: #5E564F;
           margin-bottom: 8px;
-        }
-        .lista-cartoes {
+        }}
+        .lista-cartoes {{
           display: flex;
           flex-wrap: wrap;
-          gap: 8px;
-        }
-        .zona-validar .lista-cartoes,
-        .zona-redirecionar .lista-cartoes,
-        .zona-consequencia .lista-cartoes {
+          gap: 7px;
+        }}
+        .zona:not(.zona-pendentes) .lista-cartoes {{
           flex-direction: column;
-        }
-        .cartao {
+        }}
+        .cartao {{
           background-color: #FFFFFF;
           color: #20252B;
           border: 1px solid #C9C1B8;
           border-radius: 8px;
-          padding: 8px 12px;
-          font-size: 0.9rem;
+          padding: 7px 10px;
+          font-size: 0.85rem;
           font-weight: 600;
           cursor: grab;
           user-select: none;
           box-shadow: 0 1px 2px rgba(0,0,0,0.05);
-        }
-        .cartao:active { cursor: grabbing; }
-        .cartao.selecionado {
+          line-height: 1.35;
+        }}
+        .cartao:active {{ cursor: grabbing; }}
+        .cartao.selecionado {{
           outline: 2px solid #2E2A27;
           background-color: #FFF8DC;
-        }
-        .botoes {
+        }}
+        .botoes {{
           display: flex;
           justify-content: center;
           gap: 10px;
           margin: 12px 0;
-        }
-        button {
+          flex-wrap: wrap;
+        }}
+        button {{
           background-color: #2E2A27;
           color: #FAF8F5;
           border: none;
@@ -1247,61 +1265,47 @@ with aba_canteiro:
           font-size: 0.9rem;
           font-weight: 600;
           cursor: pointer;
-        }
-        button.secundario {
+        }}
+        button.secundario {{
           background-color: #FAF8F5;
           color: #2E2A27;
           border: 1px solid #C9C1B8;
-        }
-        .feedback {
+        }}
+        .feedback {{
           background-color: #FAF8F5;
           border: 1px solid #DFD8CE;
           border-radius: 10px;
           padding: 12px;
-          font-size: 0.9rem;
-          line-height: 1.55;
+          font-size: 0.88rem;
+          line-height: 1.5;
           display: none;
-        }
-        .ok { color: #264227; font-weight: 600; }
-        .erro { color: #8A2C24; font-weight: 600; }
-        .nota {
-          margin-top: 8px;
+        }}
+        .ok {{ color: #264227; font-weight: 700; }}
+        .erro {{ color: #8A2C24; font-weight: 700; }}
+        .nota {{
+          margin-top: 10px;
           font-size: 0.82rem;
           color: #6B625A;
           font-style: italic;
-        }
-        @media (max-width: 780px) {
-          .grid { grid-template-columns: 1fr; }
-          .zona-pendentes { grid-column: 1 / 2; }
-        }
+        }}
+        @media (max-width: 820px) {{
+          .grid {{ grid-template-columns: 1fr; }}
+          .zona-pendentes {{ grid-column: 1 / 2; }}
+        }}
       </style>
     </head>
     <body>
       <div class="header">
-        <h2>Como responder a cada momento?</h2>
-        <div class="progresso" id="progresso">0 de 10 situações colocadas</div>
+        <h2 id="titulo"></h2>
+        <div class="sub" id="subtitulo"></div>
+        <div class="progresso" id="progresso"></div>
       </div>
 
-      <div class="grid">
+      <div class="grid" id="grid">
         <div class="zona zona-pendentes" data-zona="PENDENTES">
           <div class="zona-titulo">PENDENTES</div>
-          <div class="zona-sub">Escolhe uma hipótese para cada cartão</div>
+          <div class="zona-sub">Arrasta um cartão ou clica nele e depois na coluna escolhida</div>
           <div class="lista-cartoes" id="zona-PENDENTES"></div>
-        </div>
-        <div class="zona zona-validar" data-zona="VALIDAR">
-          <div class="zona-titulo">VALIDAR</div>
-          <div class="zona-sub">Acolher a emoção (antes era «NÃO»)</div>
-          <div class="lista-cartoes" id="zona-VALIDAR"></div>
-        </div>
-        <div class="zona zona-redirecionar" data-zona="REDIRECIONAR">
-          <div class="zona-titulo">REDIRECIONAR COMPORTAMENTO</div>
-          <div class="zona-sub">Canalizar a energia com segurança</div>
-          <div class="lista-cartoes" id="zona-REDIRECIONAR"></div>
-        </div>
-        <div class="zona zona-consequencia" data-zona="CONSEQUENCIA">
-          <div class="zona-titulo">CONSEQUÊNCIA LÓGICA</div>
-          <div class="zona-sub">Limite claro e ligado ao ato (antes era «SIM»)</div>
-          <div class="lista-cartoes" id="zona-CONSEQUENCIA"></div>
         </div>
       </div>
 
@@ -1313,159 +1317,262 @@ with aba_canteiro:
       <div class="feedback" id="feedback"></div>
 
       <script>
-        const ZONAS = ["PENDENTES", "VALIDAR", "REDIRECIONAR", "CONSEQUENCIA"];
-        const NOMES_ZONA = {
-          "VALIDAR": "Validar",
-          "REDIRECIONAR": "Redirecionar comportamento",
-          "CONSEQUENCIA": "Consequência lógica"
-        };
+        const ZONAS = {zonas_json};
+        const CARTOES = {cartoes_json};
+        const TITULO = {titulo_json};
+        const SUBTITULO = {subtitulo_json};
+        const NOTA = {nota_json};
 
-        const SITUACOES = [
-          [
-            "Não querer desligar a televisão",
-            "VALIDAR",
-            "Acolher a frustração e manter um limite claro (ex.: «É difícil parar quando estás a gostar; desligamos agora e lemos um livro»).",
-            "Alternativa útil: redirecionar para a transição seguinte se houver resistência."
-          ],
-          [
-            "Crise emocional depois da escola",
-            "VALIDAR",
-            "Oferecer descanso, presença e apoio emocional sem apressar a descarga.",
-            "Alternativa útil: redirecionar para um espaço calmo, água ou colo."
-          ],
-          [
-            "Resistir à cadeira do carro",
-            "CONSEQUENCIA",
-            "A resistência pode ser acolhida, mas nunca iniciar a viagem sem o cinto bem colocado (a viagem só arranca em segurança).",
-            "Alternativa útil: validar o desconforto sem negociar a regra de segurança."
-          ],
-          [
-            "Birras",
-            "VALIDAR",
-            "A emoção não precisa de ser interrompida; garantir segurança e acompanhar.",
-            "Alternativa útil: redirecionar apenas se houver risco físico."
-          ],
-          [
-            "Discussões por brinquedos",
-            "VALIDAR",
-            "Dar espaço para negociar, intervindo se houver agressão.",
-            "Alternativa útil: redirecionar para uma troca ou pausa temporária do objeto."
-          ],
-          [
-            "Atirar um brinquedo",
-            "REDIRECIONAR",
-            "Intervir se houver risco e ensinar formas seguras de expressar frustração (ex.: bater numa almofada).",
-            "Consequência lógica associada: o brinquedo pousa até haver cuidado."
-          ],
-          [
-            "Fugir a correr",
-            "CONSEQUENCIA",
-            "Intervir imediatamente se existir perigo; consequência lógica: voltar à mão ou ao carrinho até ao local seguro.",
-            "Alternativa útil: redirecionar para um espaço fechado onde possa correr."
-          ],
-          [
-            "Bater num irmão",
-            "REDIRECIONAR",
-            "Parar a agressão e proteger as crianças, oferecendo uma forma segura de dizer «chega» ou afastar-se.",
-            "Consequência lógica associada: reparação simples quando ambos estiverem calmos."
-          ],
-          [
-            "Não arrumar",
-            "CONSEQUENCIA",
-            "Orientar a responsabilidade sem transformar numa emergência; consequência lógica: a próxima atividade só começa depois de arrumar o essencial.",
-            "Alternativa útil: redirecionar para um pedido pequeno e concreto."
-          ],
-          [
-            "Gritar em público",
-            "REDIRECIONAR",
-            "Ajudar a regular e definir limites conforme o contexto, sem presumir perigo (ex.: baixar o tom ou ir para fora).",
-            "Alternativa útil: validar a vontade de ser ouvido."
-          ]
-        ];
+        document.getElementById("titulo").textContent = TITULO;
+        document.getElementById("subtitulo").textContent = SUBTITULO;
 
-        let posicoes = {};
+        const gridEl = document.getElementById("grid");
+        const nomesZona = {{ "PENDENTES": "Pendentes" }};
+        ZONAS.forEach(z => {{
+          nomesZona[z.id] = z.titulo;
+          const div = document.createElement("div");
+          div.className = "zona";
+          div.setAttribute("data-zona", z.id);
+          div.style.backgroundColor = z.cor;
+          div.innerHTML = `
+            <div class="zona-titulo">${{z.titulo}}</div>
+            <div class="zona-sub">${{z.sub}}</div>
+            <div class="lista-cartoes" id="zona-${{z.id}}"></div>
+          `;
+          gridEl.appendChild(div);
+        }});
+
+        let posicoes = {{}};
         let selecionado = null;
         let dragId = null;
 
-        function render() {
-          ZONAS.forEach(z => {
-            document.getElementById("zona-" + z).innerHTML = "";
-          });
+        function render() {{
+          ["PENDENTES", ...ZONAS.map(z => z.id)].forEach(zId => {{
+            const container = document.getElementById("zona-" + zId);
+            if (container) container.innerHTML = "";
+          }});
 
-          SITUACOES.forEach(([texto], idx) => {
+          CARTOES.forEach((item, idx) => {{
             const z = posicoes[idx] || "PENDENTES";
             const el = document.createElement("div");
             el.className = "cartao" + (selecionado === idx ? " selecionado" : "");
-            el.textContent = texto;
+            el.textContent = item.texto;
             el.draggable = true;
 
-            el.addEventListener("dragstart", (e) => {
+            el.addEventListener("dragstart", (e) => {{
               dragId = idx;
-              e.dataTransfer.setData("text/plain", idx);
-            });
+              e.dataTransfer.setData("text/plain", String(idx));
+            }});
 
-            el.addEventListener("click", (e) => {
+            el.addEventListener("click", (e) => {{
               e.stopPropagation();
               selecionado = (selecionado === idx) ? null : idx;
               render();
-            });
+            }});
 
             document.getElementById("zona-" + z).appendChild(el);
-          });
+          }});
 
-          const total = Object.values(posicoes).filter(v => v !== "PENDENTES").length;
-          document.getElementById("progresso").textContent = `${total} de ${SITUACOES.length} situações colocadas`;
-        }
+          const total = Object.values(posicoes).filter(v => v && v !== "PENDENTES").length;
+          document.getElementById("progresso").textContent = `${{total}} de ${{CARTOES.length}} cartões colocados`;
+        }}
 
-        document.querySelectorAll(".zona").forEach(zonaEl => {
+        document.querySelectorAll(".zona").forEach(zonaEl => {{
           const nome = zonaEl.getAttribute("data-zona");
 
-          zonaEl.addEventListener("dragover", (e) => {
+          zonaEl.addEventListener("dragover", (e) => {{
             e.preventDefault();
             zonaEl.classList.add("drag-over");
-          });
+          }});
 
-          zonaEl.addEventListener("dragleave", () => {
+          zonaEl.addEventListener("dragleave", () => {{
             zonaEl.classList.remove("drag-over");
-          });
+          }});
 
-          zonaEl.addEventListener("drop", (e) => {
+          zonaEl.addEventListener("drop", (e) => {{
             e.preventDefault();
             zonaEl.classList.remove("drag-over");
-            const idx = dragId !== null ? dragId : Number(e.dataTransfer.getData("text/plain"));
-            if (!Number.isNaN(idx)) {
-              posicoes[idx] = nome;
+            const raw = dragId !== null ? dragId : Number(e.dataTransfer.getData("text/plain"));
+            if (!Number.isNaN(raw) && raw >= 0 && raw < CARTOES.length) {{
+              posicoes[raw] = nome;
               dragId = null;
               selecionado = null;
               render();
-            }
-          });
+            }}
+          }});
 
-          zonaEl.addEventListener("click", () => {
-            if (selecionado !== null) {
+          zonaEl.addEventListener("click", () => {{
+            if (selecionado !== null) {{
               posicoes[selecionado] = nome;
               selecionado = null;
               render();
-            }
-          });
-        });
+            }}
+          }});
+        }});
 
-        function verificar() {
+        function verificar() {{
           const fb = document.getElementById("feedback");
-          const faltam = SITUACOES.some((_, i) => !posicoes[i] || posicoes[i] === "PENDENTES");
-          if (faltam) {
+          const faltam = CARTOES.some((_, i) => !posicoes[i] || posicoes[i] === "PENDENTES");
+          if (faltam) {{
             fb.style.display = "block";
-            fb.innerHTML = "<span class='erro'>Ainda faltam cartões.</span> Coloca as 10 situações numa das 3 hipóteses antes de verificar.";
+            fb.innerHTML = "<span class='erro'>Ainda faltam cartões.</span> Coloca todos os cartões antes de verificar.";
             return;
-          }
+          }}
 
           let pontos = 0;
-          const linhas = SITUACOES.map(([texto, certo, exp, alt], i) => {
+          const linhas = CARTOES.map((item, i) => {{
             const escolha = posicoes[i];
-            const acertou = escolha === certo;
+            const acertou = escolha === item.certo;
             if (acertou) pontos++;
             const classe = acertou ? "ok" : "erro";
-            const simbolo =
+            const simbolo = acertou ? "✓" : "✗";
+            const extra = item.extra ? `<br><span style="color:#6B625A;">${{item.extra}}</span>` : "";
+            return (
+              `<div><span class="${{classe}}">${{simbolo}}</span> <strong>${{item.texto}}</strong> ` +
+              `· Escolheste: <em>${{nomesZona[escolha]}}</em> · Foco sugerido: <strong>${{nomesZona[item.certo]}}</strong><br>` +
+              `<span style="color:#4A433D;">${{item.explicacao}}</span>${{extra}}</div>`
+            );
+          }});
+
+          fb.style.display = "block";
+          fb.innerHTML =
+            `<div><strong>Alinhamento: ${{pontos}}/${{CARTOES.length}}</strong></div><br>` +
+            linhas.join("<hr style='border:none;border-top:1px solid #EAE4DC;margin:6px 0;'>") +
+            `<div class="nota">${{NOTA}}</div>`;
+        }}
+
+        function recomecar() {{
+          posicoes = {{}};
+          selecionado = null;
+          const fb = document.getElementById("feedback");
+          fb.style.display = "none";
+          fb.innerHTML = "";
+          render();
+        }}
+
+        render();
+      </script>
+    </body>
+    </html>
+    """
+    components.html(html, height=altura, scrolling=True)
+
+
+with aba_canteiro:
+    st.subheader("🌿 Canteiro · Laboratório de Jogos de Parentalidade")
+
+    jogo_sel = st.radio(
+        "Escolha o canteiro:",
+        [
+            "🌱 Canteiro do Comportamento",
+            "🦉 Canteiro da Sábio",
+            "💡 Canteiro Ah ah",
+            "🔄 Canteiro Refoco",
+        ],
+        horizontal=True,
+        key="barra_canteiros",
+    )
+
+    if jogo_sel == "🌱 Canteiro do Comportamento":
+        zonas_comp = [
+            {"id": "VALIDAR", "titulo": "VALIDAR", "sub": "Acolher a emoção (antes «NÃO»)", "cor": "#DCE7DC"},
+            {"id": "REDIRECIONAR", "titulo": "REDIRECIONAR COMPORTAMENTO", "sub": "Canalizar com segurança", "cor": "#E3ECF0"},
+            {"id": "CONSEQUENCIA", "titulo": "CONSEQUÊNCIA LÓGICA", "sub": "Limite claro ligado ao ato (antes «SIM»)", "cor": "#F8D49C"},
+        ]
+        cartoes_comp = [
+            {"texto": "Não querer desligar a televisão", "certo": "VALIDAR", "explicacao": "Acolher a frustração e manter um limite claro.", "extra": "Alternativa: redirecionar para a transição seguinte."},
+            {"texto": "Crise emocional depois da escola", "certo": "VALIDAR", "explicacao": "Oferecer descanso, presença e apoio emocional.", "extra": "Alternativa: espaço calmo, água ou colo."},
+            {"texto": "Resistir à cadeira do carro", "certo": "CONSEQUENCIA", "explicacao": "A viagem só arranca com o cinto bem colocado.", "extra": "Alternativa: validar o desconforto sem negociar segurança."},
+            {"texto": "Birras", "certo": "VALIDAR", "explicacao": "A emoção não precisa de ser interrompida; garantir segurança.", "extra": "Alternativa: redirecionar se houver risco."},
+            {"texto": "Discussões por brinquedos", "certo": "VALIDAR", "explicacao": "Dar espaço para negociar, intervindo se houver agressão.", "extra": "Alternativa: troca ou pausa temporária."},
+            {"texto": "Atirar um brinquedo", "certo": "REDIRECIONAR", "explicacao": "Intervir se houver risco e ensinar formas seguras (ex.: almofada).", "extra": "Consequência lógica: pousar o brinquedo até haver cuidado."},
+            {"texto": "Fugir a correr", "certo": "CONSEQUENCIA", "explicacao": "Intervir de imediato; voltar à mão ou carrinho em segurança.", "extra": "Alternativa: espaço fechado para correr."},
+            {"texto": "Bater num irmão", "certo": "REDIRECIONAR", "explicacao": "Parar a agressão e proteger; treinar pedir «chega» ou afastar.", "extra": "Consequência lógica: reparação simples quando calmos."},
+            {"texto": "Não arrumar", "certo": "CONSEQUENCIA", "explicacao": "Próxima atividade só começa após arrumar o essencial.", "extra": "Alternativa: pedido pequeno e concreto."},
+            {"texto": "Gritar em público", "certo": "REDIRECIONAR", "explicacao": "Ajudar a regular conforme o contexto (ex.: baixar o tom).", "extra": "Alternativa: validar a vontade de ser ouvido."},
+        ]
+        render_jogo_drag_drop(
+            titulo="Como responder a cada momento?",
+            subtitulo="Referência do Reel: https://www.instagram.com/reel/DeNjUzFn_4C/?cnvx=em91bGN6eDlyZHp1",
+            zonas=zonas_comp,
+            cartoes=cartoes_comp,
+            nota_rodape="Nota: não é uma regra clínica ou universal. A segurança e o contexto vêm primeiro.",
+            altura=860,
+        )
+
+    elif jogo_sel == "🦉 Canteiro da Sábio":
+        zonas_sabio = [
+            {"id": "EMOCAO", "titulo": "EMOÇÃO", "sub": "Sentimento interno / reação corporal", "cor": "#DCE7DC"},
+            {"id": "COMPORTAMENTO", "titulo": "COMPORTAMENTO", "sub": "Ação observável / o que se faz", "cor": "#F8D49C"},
+        ]
+        cartoes_sabio = [
+            {"texto": "Frustração por a torre cair", "certo": "EMOCAO", "explicacao": "É um estado emocional interno, não uma falta de educação."},
+            {"texto": "Atirar os blocos pelo ar", "certo": "COMPORTAMENTO", "explicacao": "É a ação física que precisa de limite ou redirecionamento."},
+            {"texto": "Medo do escuro ao deitar", "certo": "EMOCAO", "explicacao": "Emoção legítima que pede acolhimento e previsibilidade."},
+            {"texto": "Chamar nomes ao irmão", "certo": "COMPORTAMENTO", "explicacao": "Comportamento verbal que pode ser corrigido sem atacar a identidade."},
+            {"texto": "Vergonha por errar em público", "certo": "EMOCAO", "explicacao": "Sentimento de exposição; não se resolve com humilhação."},
+            {"texto": "Esconder-se atrás do sofá", "certo": "COMPORTAMENTO", "explicacao": "Estratégia visível de proteção ou recuo."},
+            {"texto": "Sobrecarga sensorial no supermercado", "certo": "EMOCAO", "explicacao": "Estado de saturação do sistema nervoso."},
+            {"texto": "Morder a manga da camisola", "certo": "COMPORTAMENTO", "explicacao": "Ação de autorregulação oral que pode ter alternativa segura."},
+        ]
+        render_jogo_drag_drop(
+            titulo="Emoção ou Comportamento?",
+            subtitulo="Separa o que a criança sente (emoção) do que a criança faz (comportamento).",
+            zonas=zonas_sabio,
+            cartoes=cartoes_sabio,
+            nota_rodape="Dica da Sábio: todas as emoções são válidas; nem todos os comportamentos são aceitáveis.",
+            altura=760,
+        )
+
+    elif jogo_sel == "💡 Canteiro Ah ah":
+        zonas_ahah = [
+            {"id": "REDIRECIONAR", "titulo": "REDIRECIONAMENTO", "sub": "Canaliza para ação segura", "cor": "#DCE7DC"},
+            {"id": "LOGICA", "titulo": "CONSEQUÊNCIA LÓGICA", "sub": "Ligada ao ato e proporcional", "cor": "#E3ECF0"},
+            {"id": "DESPROPORCIONAL", "titulo": "CONSEQUÊNCIA DESPROPORCIONADA", "sub": "Castigo fora do contexto", "cor": "#F8D49C"},
+            {"id": "IDENTIDADE", "titulo": "ATAQUE À IDENTIDADE / COACH", "sub": "Rótulo ou treino de alternativa", "cor": "#EAD8D5"},
+        ]
+        cartoes_ahah = [
+            {"texto": "«A parede não é para pintar; aqui tens uma folha gigante.»", "certo": "REDIRECIONAR", "explicacao": "Mantém o limite e oferece uma saída concreta."},
+            {"texto": "«Se sujaste o chão com sumo, vamos buscar o pano juntos.»", "certo": "LOGICA", "explicacao": "Reparação direta e proporcional ao ocorrido."},
+            {"texto": "«Ficas sem festa de anos no sábado por não arrumares o quarto.»", "certo": "DESPROPORCIONAL", "explicacao": "Sem relação lógica com o comportamento."},
+            {"texto": "«És mesmo teimoso e egoísta, nunca aprendes.»", "certo": "IDENTIDADE", "explicacao": "Ataque à identidade (rótulo que gera vergonha)."},
+            {"texto": "«Da próxima vez que quiseres a bola, pede «emprestas?» ou espera a tua vez.»", "certo": "IDENTIDADE", "explicacao": "Treino/coach de alternativa (neste quadro partilha a coluna de rótulo/coach — podes ajustar)."},
+            {"texto": "«O tablet pousa na bancada até acabares o jantar.»", "certo": "LOGICA", "explicacao": "Limite claro ligado à transição."},
+            {"texto": "«Em vez de bater, podes carimbar com força esta almofada.»", "certo": "REDIRECIONAR", "explicacao": "Redireciona a descarga física."},
+            {"texto": "«Queimas-te um mês de mesada por um copo partido.»", "certo": "DESPROPORCIONAL", "explicacao": "Acidente tratado como falta moral grave."},
+        ]
+        render_jogo_drag_drop(
+            titulo="Identifica o tipo de resposta do adulto",
+            subtitulo="Compara respostas autoritárias/permissivas com redirecionamento, consequências e rótulos/coach.",
+            zonas=zonas_ahah,
+            cartoes=cartoes_ahah,
+            nota_rodape="Nota: o objetivo do Ah ah é reconhecer o automático antes de responder.",
+            altura=920,
+        )
+
+    else:
+        zonas_refoco = [
+            {"id": "PENSAMENTO_AUTO", "titulo": "PENSAMENTO AUTOMÁTICO", "sub": "Leitura rápida sob stress", "cor": "#EAD8D5"},
+            {"id": "REFOCO", "titulo": "REFOCO / REDIRECIONAR", "sub": "Perspetiva que abre espaço", "cor": "#DCE7DC"},
+        ]
+        cartoes_refoco = [
+            {"texto": "«Está a fazer isto de propósito para me tirar do sério.»", "certo": "PENSAMENTO_AUTO", "explicacao": "Pressupõe intenção hostil; aumenta a reatividade."},
+            {"texto": "«Está cansado e sem recursos; precisa de um limite calmo.»", "certo": "REFOCO", "explicacao": "Separa imaturidade de maldade."},
+            {"texto": "«Se eu ceder agora, vai ser um mimado para sempre.»", "certo": "PENSAMENTO_AUTO", "explicacao": "Catastrofiza o futuro a partir de um momento."},
+            {"texto": "«Posso acolher o sentimento e manter a regra sem drama.»", "certo": "REFOCO", "explicacao": "Une firmeza e ligação."},
+            {"texto": "«Falhei como mãe porque houve gritos hoje.»", "certo": "PENSAMENTO_AUTO", "explicacao": "Culpa global que paralisa a reparação."},
+            {"texto": "«Perdi a paciência; posso reparar e voltar a tentar.»", "certo": "REFOCO", "explicacao": "Modela responsabilidade relacional."},
+            {"texto": "«Ele nunca vai conseguir vestir-se sozinho.»", "certo": "PENSAMENTO_AUTO", "explicacao": "Generalização rígida."},
+            {"texto": "«Ainda está a aprender esta sequência; um passo de cada vez.»", "certo": "REFOCO", "explicacao": "Foca o processo de desenvolvimento."},
+        ]
+        render_jogo_drag_drop(
+            titulo="Refoco · Pensamento automático vs. Redirecionar",
+            subtitulo="Reconhece o que passa pela cabeça antes de responder e treina o refoco.",
+            zonas=zonas_refoco,
+            cartoes=cartoes_refoco,
+            nota_rodape="Nota: mudar o pensamento não apaga o cansaço, mas muda o tom da resposta.",
+            altura=780,
+        )
 
 with aba_flor_nia:
     st.subheader("Brevemente! O Ninho e a Tânia no teu bolso! Estamos só a treinar a IA com as vossas perguntas e as minhas respostas!")
