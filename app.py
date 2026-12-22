@@ -1135,118 +1135,287 @@ with aba_mentoria:
                     st.markdown(f"* {marca}")
 
 with aba_canteiro:
-    st.subheader("🌿 Canteiro · Exercícios de Parentalidade")
-    st.caption(
-        "Espaço prático para treinar linguagem, limites e presença no dia a dia. "
-        "Referência do Reel: https://www.instagram.com/reel/DeNjUzFn_4C/?cnvx=em91bGN6eDlyZHp1"
-    )
-    st.link_button(
-        "Abrir Reel de referência no Instagram",
-        "https://www.instagram.com/reel/DeNjUzFn_4C/?cnvx=em91bGN6eDlyZHp1",
-    )
+    st.subheader("🌿 Canteiro · Desafio de Parentalidade")
+    st.caption("Arrasta os cartões para NÃO ou SIM — ou clica num cartão e depois numa coluna.")
 
-    modo_canteiro = st.radio(
-        "Escolha o exercício:",
-        [
-            "A) Espelho do Reel · Escolhas com base (formato adaptado)",
-            "B) Validação vs. Redirecionar Comportamento",
-        ],
-        horizontal=True,
-    )
+    jogo_canteiro_html = """
+    <!DOCTYPE html>
+    <html lang="pt">
+    <head>
+      <meta charset="UTF-8" />
+      <style>
+        body {
+          font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+          background-color: #F4F1EC;
+          color: #3A3531;
+          margin: 0;
+          padding: 12px;
+        }
+        .header {
+          text-align: center;
+          margin-bottom: 10px;
+        }
+        .header h2 {
+          font-family: Georgia, serif;
+          margin: 0 0 4px 0;
+          color: #2E2A27;
+        }
+        .progresso {
+          font-size: 0.9rem;
+          color: #6B625A;
+          margin-top: 4px;
+        }
+        .grid {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 12px;
+          margin-bottom: 12px;
+        }
+        .zona {
+          border-radius: 12px;
+          padding: 10px;
+          min-height: 110px;
+          border: 2px dashed #C7BEB3;
+          transition: background-color 0.15s, border-color 0.15s;
+        }
+        .zona.drag-over {
+          border-color: #5E564F;
+          filter: brightness(0.97);
+        }
+        .zona-pendentes {
+          grid-column: 1 / 3;
+          background-color: #E9EDF3;
+          min-height: 90px;
+        }
+        .zona-nao { background-color: #F6D1C8; }
+        .zona-sim { background-color: #F8D49C; }
+        .zona-titulo {
+          font-weight: bold;
+          font-size: 0.95rem;
+          letter-spacing: 0.06em;
+          margin-bottom: 8px;
+          color: #2E2A27;
+        }
+        .lista-cartoes {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 8px;
+        }
+        .zona-nao .lista-cartoes,
+        .zona-sim .lista-cartoes {
+          flex-direction: column;
+        }
+        .cartao {
+          background-color: #FFFFFF;
+          color: #20252B;
+          border: 1px solid #C9C1B8;
+          border-radius: 8px;
+          padding: 8px 12px;
+          font-size: 0.9rem;
+          font-weight: 600;
+          cursor: grab;
+          user-select: none;
+          box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+        .cartao:active { cursor: grabbing; }
+        .cartao.selecionado {
+          outline: 2px solid #2E2A27;
+          background-color: #FFF8DC;
+        }
+        .botoes {
+          display: flex;
+          justify-content: center;
+          gap: 10px;
+          margin: 12px 0;
+        }
+        button {
+          background-color: #2E2A27;
+          color: #FAF8F5;
+          border: none;
+          border-radius: 8px;
+          padding: 9px 18px;
+          font-size: 0.9rem;
+          font-weight: 600;
+          cursor: pointer;
+        }
+        button.secundario {
+          background-color: #FAF8F5;
+          color: #2E2A27;
+          border: 1px solid #C9C1B8;
+        }
+        .feedback {
+          background-color: #FAF8F5;
+          border: 1px solid #DFD8CE;
+          border-radius: 10px;
+          padding: 12px;
+          font-size: 0.9rem;
+          line-height: 1.5;
+          display: none;
+        }
+        .ok { color: #264227; font-weight: 600; }
+        .erro { color: #8A2C24; font-weight: 600; }
+        .nota {
+          margin-top: 8px;
+          font-size: 0.82rem;
+          color: #6B625A;
+          font-style: italic;
+        }
+        @media (max-width: 600px) {
+          .grid { grid-template-columns: 1fr; }
+          .zona-pendentes { grid-column: 1 / 2; }
+        }
+      </style>
+    </head>
+    <body>
+      <div class="header">
+        <h2>É preciso intervir?</h2>
+        <div class="progresso" id="progresso">0 de 10 situações colocadas</div>
+      </div>
 
-    if modo_canteiro.startswith("A)"):
-        st.markdown(
-            """
-            <div class="card-box">
-                <h4 style="margin-top:0; font-family:Georgia,serif;">Exercício A · Espelho do Reel</h4>
-                <p style="color:#4A433D; margin-bottom:0;">
-                    Treina trocar frases automáticas de pressão ou ameaça por convites claros e ancorados.
-                    Nota: como não consigo ler diretamente a legenda/áudio privado do Reel no navegador,
-                    este quadro está estruturado como exercício-espelho pronto para ajustares à frase exata do vídeo.
-                </p>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
+      <div class="grid">
+        <div class="zona zona-pendentes" data-zona="PENDENTES">
+          <div class="zona-titulo">PENDENTES</div>
+          <div class="lista-cartoes" id="zona-PENDENTES"></div>
+        </div>
+        <div class="zona zona-nao" data-zona="NÃO">
+          <div class="zona-titulo">NÃO</div>
+          <div class="lista-cartoes" id="zona-NÃO"></div>
+        </div>
+        <div class="zona zona-sim" data-zona="SIM">
+          <div class="zona-titulo">SIM</div>
+          <div class="lista-cartoes" id="zona-SIM"></div>
+        </div>
+      </div>
 
-        exercicios_a = [
-            {
-                "cenario": "Brinquedos espalhados antes do jantar",
-                "evitar": "«Se não arrumas isso já, não há sobremesa.»",
-                "praticar": "«Primeiro guardamos os blocos na caixa e depois vamos para a mesa.»",
-            },
-            {
-                "cenario": "Recusa em vestir o casaco para sair",
-                "evitar": "«Anda logo, estás sempre a atrasar tudo.»",
-                "praticar": "«Está frio lá fora; queres vestir o casaco agora ou levá-lo no braço até ao carro?»",
-            },
-            {
-                "cenario": "Querer mais um episódio antes de dormir",
-                "evitar": "«Já chega, desligo isto agora mesmo!»",
-                "praticar": "«Termina este episódio e, quando a música acabar, passamos para a história na cama.»",
-            },
-        ]
+      <div class="botoes">
+        <button onclick="verificar()">Verificar respostas</button>
+        <button class="secundario" onclick="recomecar()">Recomeçar</button>
+      </div>
 
-        for idx_a, ex_a in enumerate(exercicios_a):
-            with st.container(border=True):
-                st.markdown(f"**Cenário {idx_a + 1} · {ex_a['cenario']}**")
-                c_ev, c_pr = st.columns(2)
-                with c_ev:
-                    st.markdown(f"Em vez de: {ex_a['evitar']}")
-                with c_pr:
-                    st.markdown(f"Experimenta: {ex_a['praticar']}")
-                st.text_input(
-                    "A tua versão para a tua família:",
-                    key=f"canteiro_a_{idx_a}",
-                    placeholder="Escreve como dirias isto no teu tom...",
-                )
+      <div class="feedback" id="feedback"></div>
 
-    else:
-        st.markdown(
-            """
-            <div class="card-box">
-                <h4 style="margin-top:0; font-family:Georgia,serif;">Exercício B · Validação e Redirecionar Comportamento</h4>
-                <p style="color:#4A433D; margin-bottom:0;">
-                    Em vez de focar apenas em necessidades ou consequências, este treino separa dois gestos:
-                    <strong>1) Validar</strong> a emoção ou vontade da criança e <strong>2) Redirecionar</strong> o comportamento para um caminho seguro ou possível.
-                </p>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
+      <script>
+        const SITUACOES = [
+          ["Não querer desligar a televisão", "NÃO", "Acolher a frustração e manter um limite claro."],
+          ["Crise emocional depois da escola", "NÃO", "Oferecer descanso, presença e apoio emocional."],
+          ["Resistir à cadeira do carro", "NÃO", "A resistência pode ser acolhida, mas nunca iniciar a viagem sem o cinto corretamente colocado."],
+          ["Birras", "NÃO", "A emoção não precisa de ser interrompida; garantir segurança e acompanhar."],
+          ["Discussões por brinquedos", "NÃO", "Dar espaço para negociar, intervindo se houver agressão."],
+          ["Atirar um brinquedo", "SIM", "Intervir se houver risco e ensinar formas seguras de expressar frustração."],
+          ["Fugir a correr", "SIM", "Intervir imediatamente se existir perigo."],
+          ["Bater num irmão", "SIM", "Parar a agressão e proteger as crianças."],
+          ["Não arrumar", "SIM", "Orientar a responsabilidade sem transformar a situação numa emergência."],
+          ["Gritar em público", "SIM", "Ajudar a regular e definir limites conforme o contexto, sem presumir perigo."]
+        ];
 
-        exercicios_b = [
-            {
-                "cenario": "Atirar almofadas ou objetos quando está frustrada",
-                "validacao": "«Estás com muita raiva porque o jogo não correu como querias.»",
-                "redirecionar": "«Não posso deixar atirar coisas para cima das pessoas; podes bater forte nesta almofada no chão ou dar um pontapé numa bola.»",
-            },
-            {
-                "cenario": "Riscar a parede com lápis de cera",
-                "validacao": "«Adoras desenhar e queres deixar a tua marca bem grande.»",
-                "redirecionar": "«A parede não é para pintar; aqui tens uma folha gigante colada na mesa para fazeres um mural.»",
-            },
-            {
-                "cenario": "Trepar para cima da mesa de jantar",
-                "validacao": "«Tens imensa energia nas pernas e queres ver tudo do alto.»",
-                "redirecionar": "«A mesa é para comer; vamos montar um circuito com o sofá e as almofadas para trepares em segurança.»",
-            },
-        ]
+        let posicoes = {};
+        let selecionado = null;
+        let dragId = null;
 
-        for idx_b, ex_b in enumerate(exercicios_b):
-            with st.container(border=True):
-                st.markdown(f"**Cenário {idx_b + 1} · {ex_b['cenario']}**")
-                c_val, c_red = st.columns(2)
-                with c_val:
-                    st.markdown(f"**Validação:** {ex_b['validacao']}")
-                with c_red:
-                    st.markdown(f"**Redirecionar comportamento:** {ex_b['redirecionar']}")
-                st.text_area(
-                    "Treina a tua combinação (Validação + Redirecionar):",
-                    key=f"canteiro_b_{idx_b}",
-                    height=75,
-                    placeholder="Ex: Eu vejo que... / Em vez disso, podes...",
-                )
+        function render() {
+          ["PENDENTES", "NÃO", "SIM"].forEach(z => {
+            document.getElementById("zona-" + z).innerHTML = "";
+          });
+
+          SITUACOES.forEach(([texto], idx) => {
+            const z = posicoes[idx] || "PENDENTES";
+            const el = document.createElement("div");
+            el.className = "cartao" + (selecionado === idx ? " selecionado" : "");
+            el.textContent = texto;
+            el.draggable = true;
+
+            el.addEventListener("dragstart", (e) => {
+              dragId = idx;
+              e.dataTransfer.setData("text/plain", idx);
+            });
+
+            el.addEventListener("click", (e) => {
+              e.stopPropagation();
+              selecionado = (selecionado === idx) ? null : idx;
+              render();
+            });
+
+            document.getElementById("zona-" + z).appendChild(el);
+          });
+
+          const total = Object.values(posicoes).filter(v => v !== "PENDENTES").length;
+          document.getElementById("progresso").textContent = `${total} de ${SITUACOES.length} situações colocadas`;
+        }
+
+        document.querySelectorAll(".zona").forEach(zonaEl => {
+          const nome = zonaEl.getAttribute("data-zona");
+
+          zonaEl.addEventListener("dragover", (e) => {
+            e.preventDefault();
+            zonaEl.classList.add("drag-over");
+          });
+
+          zonaEl.addEventListener("dragleave", () => {
+            zonaEl.classList.remove("drag-over");
+          });
+
+          zonaEl.addEventListener("drop", (e) => {
+            e.preventDefault();
+            zonaEl.classList.remove("drag-over");
+            const idx = dragId !== null ? dragId : Number(e.dataTransfer.getData("text/plain"));
+            if (!Number.isNaN(idx)) {
+              posicoes[idx] = nome;
+              dragId = null;
+              selecionado = null;
+              render();
+            }
+          });
+
+          zonaEl.addEventListener("click", () => {
+            if (selecionado !== null) {
+              posicoes[selecionado] = nome;
+              selecionado = null;
+              render();
+            }
+          });
+        });
+
+        function verificar() {
+          const fb = document.getElementById("feedback");
+          const faltam = SITUACOES.some((_, i) => !posicoes[i] || posicoes[i] === "PENDENTES");
+          if (faltam) {
+            fb.style.display = "block";
+            fb.innerHTML = "<span class='erro'>Ainda faltam cartões.</span> Coloca as 10 situações em NÃO ou SIM antes de verificar.";
+            return;
+          }
+
+          let pontos = 0;
+          const linhas = SITUACOES.map(([texto, certo, exp], i) => {
+            const acertou = posicoes[i] === certo;
+            if (acertou) pontos++;
+            const classe = acertou ? "ok" : "erro";
+            const simbolo = acertou ? "✓" : "✗";
+            return `<div><span class="${classe}">${simbolo}</span> <strong>${texto}</strong> | ${certo}: ${exp}</div>`;
+          });
+
+          fb.style.display = "block";
+          fb.innerHTML =
+            `<div><strong>Resultado: ${pontos}/${SITUACOES.length}</strong> (segundo a divisão ilustrativa do reel).</div><br>` +
+            linhas.join("") +
+            `<div class="nota">Nota: não é uma regra clínica ou universal. A segurança e o contexto vêm primeiro.</div>`;
+        }
+
+        function recomecar() {
+          posicoes = {};
+          selecionado = null;
+          const fb = document.getElementById("feedback");
+          fb.style.display = "none";
+          fb.innerHTML = "";
+          render();
+        }
+
+        render();
+      </script>
+    </body>
+    </html>
+    """
+
+    components.html(jogo_canteiro_html, height=760, scrolling=True)
 
 with aba_flor_nia:
     st.subheader("Brevemente! O Ninho e a Tânia no teu bolso! Estamos só a treinar a IA com as vossas perguntas e as minhas respostas!")
