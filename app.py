@@ -1493,7 +1493,7 @@ with aba_canteiro:
         ]
         render_jogo_drag_drop(
             titulo="Como responder a cada momento?",
-            subtitulo="Escolhe entre Validar a emoção, Redirecionar Comportamento ou Haver uma Consequência",
+            subtitulo="Escolhe entre Validar a emoção, Redirecionar Comportamento e Haver uma Consequência",
             zonas=zonas_comp,
             cartoes=cartoes_comp,
             nota_rodape="Nota: não é uma regra clínica ou universal. A segurança e o contexto vêm primeiro.",
@@ -1530,23 +1530,24 @@ with aba_canteiro:
             {"id": "LOGICA", "titulo": "CONSEQUÊNCIA LÓGICA", "sub": "Ligada ao ato e proporcional", "cor": "#E3ECF0"},
             {"id": "DESPROPORCIONAL", "titulo": "CONSEQUÊNCIA DESPROPORCIONADA", "sub": "Castigo fora do contexto", "cor": "#F8D49C"},
             {"id": "IDENTIDADE", "titulo": "ATAQUE À IDENTIDADE / COACH", "sub": "Rótulo ou treino de alternativa", "cor": "#EAD8D5"},
+            {"id": "TREINO", "titulo": "COACH", "sub": "Treino de alternativa", "cor": "#EAD8D9"},
         ]
         cartoes_ahah = [
             {"texto": "«A parede não é para pintar; aqui tens uma folha gigante.»", "certo": "REDIRECIONAR", "explicacao": "Mantém o limite e oferece uma saída concreta."},
-            {"texto": "«Se sujaste o chão com sumo, vamos buscar o pano juntos.»", "certo": "LOGICA", "explicacao": "Reparação direta e proporcional ao ocorrido."},
+            {"texto": "«Se sujaste o chão com sumo, vamos buscar o pano juntos, para poderes limpar.»", "certo": "LOGICA", "explicacao": "Reparação direta e proporcional ao ocorrido."},
             {"texto": "«Ficas sem festa de anos no sábado por não arrumares o quarto.»", "certo": "DESPROPORCIONAL", "explicacao": "Sem relação lógica com o comportamento."},
-            {"texto": "«És mesmo teimoso e egoísta, nunca aprendes.»", "certo": "IDENTIDADE", "explicacao": "Ataque à identidade (rótulo que gera vergonha)."},
-            {"texto": "«Da próxima vez que quiseres a bola, pede «emprestas?» ou espera a tua vez.»", "certo": "IDENTIDADE", "explicacao": "Treino/coach de alternativa (neste quadro partilha a coluna de rótulo/coach — podes ajustar)."},
-            {"texto": "«O tablet pousa na bancada até acabares o jantar.»", "certo": "LOGICA", "explicacao": "Limite claro ligado à transição."},
+            {"texto": "«És mesmo teimoso e egoísta, nunca aprendes.»", "certo": "IDENTIDADE", "explicacao": "Ataque à identidade (rótulo que gera vergonha). Para, Larga o rótulo, Respira e Redireciona o teu pensamento para ensinares empatia antes de emprestar algo."},
+            {"texto": "«Da próxima vez que quiseres a bola, pede «emprestas?» ou espera a tua vez.»", "certo": "TREINO", "explicacao": "Treino/coach de alternativa (duas alternativas neste caso, mas às vezes não há negociação."},
+            {"texto": "«Telémoveis pousados na bancada antes de iniciar o jantar.»", "certo": "TREINO", "explicacao": "Limite claro ligado à transição."},
             {"texto": "«Em vez de bater, podes carimbar com força esta almofada.»", "certo": "REDIRECIONAR", "explicacao": "Redireciona a descarga física."},
-            {"texto": "«Queimas-te um mês de mesada por um copo partido.»", "certo": "DESPROPORCIONAL", "explicacao": "Acidente tratado como falta moral grave."},
+            {"texto": "«Queimaste um mês de mesada por um copo partido.»", "certo": "DESPROPORCIONAL", "explicacao": "Acidente tratado como falta moral grave."},
         ]
         render_jogo_drag_drop(
             titulo="Identifica o tipo de resposta do adulto",
-            subtitulo="Compara respostas autoritárias/permissivas com redirecionamento, consequências e rótulos/coach.",
+            subtitulo="Todas os "maus" comportamentos são oportunidades para Treinar uma competência.",
             zonas=zonas_ahah,
             cartoes=cartoes_ahah,
-            nota_rodape="Nota: o objetivo do Ah ah é reconhecer o automático antes de responder.",
+            nota_rodape="Dica: sempre que se reduz uma criança a um rótulo (normalemnte um adjetivo "negativo"), é uma reação que impede a aprendizagem.",
             altura=920,
         )
 
@@ -1570,7 +1571,7 @@ with aba_canteiro:
             subtitulo="Reconhece o que passa pela cabeça antes de responder e treina o refoco ou seja o Pensamento útil.",
             zonas=zonas_refoco,
             cartoes=cartoes_refoco,
-            nota_rodape="Nota: mudar o pensamento não apaga o cansaço, mas muda o tom da resposta.",
+            nota_rodape="Nota: Os pensamentos estão sempre por trás de sentimentos. Muda o pensamento, mudas como te sentes e ages melhor.",
             altura=780,
         )
 
