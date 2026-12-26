@@ -723,6 +723,7 @@ PROJETOS_SAZONAIS = {
                         ),
                     }
                 ],
+            ],
         ],
     },
     "COMO É QUE O TEMPO NOS SERVE": {
