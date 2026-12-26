@@ -589,123 +589,141 @@ PROJETOS_SAZONAIS = {
                             "E celebra, partilhando connosco estas novas conquistas."
                         ),
                     },
-                    "semana": "Semana 6  · Zonas: A Zona do Movimento e a Zona do Silêncio (sugestão: de 20 de dezembro a 26 de dezembro)",
+                ],
+            },
+            {
+                "semana": "Semana 6 · Zonas: A Zona do Movimento e a Zona do Silêncio (sugestão: de 20 de dezembro a 26 de dezembro)",
                 "resumo_semana": "Começamos a estruturar A Zona do Movimento e a Zona do Silêncio.\nO Desafio Prático.",
                 "dias": [
                     {
                         "dia": "Dia 1",
                         "tarefa": (
-                            "Avaliar o espaço e a segurança da Zona do Movimento: escolhe um canto livre de quinas afiadas, vidro ou mesas de centro pesadas (como a sala, um quarto ou uma cave) e define o limite do que é permitido saltar ou trepar."
+                            "Avaliar o espaço e a segurança da Zona do Movimento: escolhe um canto livre de quinas afiadas, vidro ou mesas de centro pesadas "
+                            "(como a sala, um quarto ou uma cave) e define o limite do que é permitido saltar ou trepar."
                         ),
                     },
                     {
                         "dia": "Dia 2",
                         "tarefa": (
-                            "Reunir os materiais fáceis de movimento: junta tapete ou colchonete, almofadas do sofá, colchões extra, mantas e blocos de ioga para criares uma base macia e segura."
+                            "Reunir os materiais fáceis de movimento: junta tapete ou colchonete, almofadas do sofá, colchões extra, mantas e blocos de ioga "
+                            "para criares uma base macia e segura."
                         ),
                     },
                     {
                         "dia": "Dia 3",
                         "tarefa": (
-                            "Estrear e dinamizar a Zona do Movimento: monta o espaço, liga uma música animada e mostra na prática que ali é seguro rolar, dar cambalhotas e descarregar energia no fim do dia ou em dias de chuva."
+                            "Estrear e dinamizar a Zona do Movimento: monta o espaço, liga uma música animada e mostra na prática que ali é seguro rolar, "
+                            "dar cambalhotas e descarregar energia no fim do dia ou em dias de chuva."
                         ),
                     },
                     {
                         "dia": "Dia 4",
                         "tarefa": (
-                            "Escolher o refúgio da Zona do Silêncio: identifica um canto calmo, um recanto no quarto ou a própria cama da criança, e prepara uma estrutura simples (uma toalha de mesa sobre cadeiras, tenda ou dossel)."
+                            "Escolher o refúgio da Zona do Silêncio: identifica um canto calmo, um recanto no quarto ou a própria cama da criança, "
+                            "e prepara uma estrutura simples (uma toalha de mesa sobre cadeiras, tenda ou dossel)."
                         ),
                     },
                     {
                         "dia": "Dia 5",
                         "tarefa": (
-                            "Compor o conforto e a iluminação: coloca um pufe ou cadeira confortável, cobertores, bonecos, objetos de apego e um cesto de livros; se fizer sentido, junta luzes suaves (como luzes de fada ou um candeeiro de sal)."
+                            "Compor o conforto e a iluminação: coloca um pufe ou cadeira confortável, cobertores, bonecos, objetos de apego e um cesto de livros; "
+                            "se fizer sentido, junta luzes suaves (como luzes de fada ou um candeeiro de sal)."
                         ),
                     },
                     {
                         "dia": "Dia 6",
                         "tarefa": (
-                            "Criar o ritual de conexão na Zona do Silêncio: faz um momento curto de leitura, colo ou time-in para acalmar após uma birra, mostrando que o espaço serve tanto para ligação convosco como para autorregulação a sós."
+                            "Criar o ritual de conexão na Zona do Silêncio: faz um momento curto de leitura, colo ou time-in para acalmar após uma birra, "
+                            "mostrando que o espaço serve tanto para ligação convosco como para autorregulação a sós."
                         ),
                     },
                     {
                         "dia": "Dia 7",
                         "tarefa": (
-                            "Observar e ajustar o equilíbrio: repara se a energia do dia acalmou mais depressa e tira uma foto das duas zonas para registar o progresso."
+                            "Observar e ajustar o equilíbrio: repara se a energia do dia acalmou mais depressa e tira uma foto das duas zonas para registar o progresso. "
                             "E celebra, partilhando connosco estas novas conquistas."
                         ),
                     },
+                ],
+            },
+            {
                 "semana": "Semana 7 · Zonas: A Zona de Foco e os Primeiros 30 Minutos de Autonomia (sugestão: de 27 de dezembro a 2 de janeiro)",
-                "resumo_semana": "Começamos a estruturar A Zona de foco.\nO Desafio Prático.",
+                "resumo_semana": "Começamos a estruturar A Zona de Foco.\nO Desafio Prático.",
                 "dias": [
                     {
                         "dia": "Dia 1",
                         "tarefa": (
-                            "Escolher a localização da Zona de Foco: reserva um canto afastado do reboliço principal da casa — onde possam fechar uma porta, ficar virados para a parede ou usar auscultadores — com uma mesa e cadeira adaptadas (ou o chão para os mais novos)."
+                            "Escolher a localização da Zona de Foco: reserva um canto afastado do reboliço principal da casa — onde possam fechar uma porta, "
+                            "ficar virados para a parede ou usar auscultadores — com uma mesa e cadeira adaptadas (ou o chão para os mais novos)."
                         ),
                     },
                     {
                         "dia": "Dia 2",
                         "tarefa": (
-                            "Simplificar a superfície e o armazenamento: deixa a secretária o mais minimalista possível e separa os materiais com intenção (puzzles, manipulativos, kits de ciência, trabalhos de casa, livros escolares ou tecnologia com supervisão)."
+                            "Simplificar a superfície e o armazenamento: deixa a secretária o mais minimalista possível e separa os materiais com intenção "
+                            "(puzzles, manipulativos, kits de ciência, trabalhos de casa, livros escolares ou tecnologia com supervisão)."
                         ),
                     },
                     {
                         "dia": "Dia 3",
                         "tarefa": (
-                            "Definir a regra da "tarefa de cada vez": combina que se tira um item de cada vez (um puzzle, uma experiência ou um tablet), termina-se ou pousa-se no lugar antes de abrir o seguinte, para não virar caos."
+                            "Definir a regra da \"tarefa de cada vez\": combina que se tira um item de cada vez (um puzzle, uma experiência ou um tablet), "
+                            "termina-se ou pousa-se no lugar antes de abrir o seguinte, para não virar caos."
                         ),
                     },
                     {
                         "dia": "Dia 4",
                         "tarefa": (
-                            "Preparar o primeiro convite de foco: deixa um puzzle com algumas peças já encaixadas ou um kit simples pronto na mesa para reduzir a fricção de arranque."
+                            "Preparar o primeiro convite de foco: deixa um puzzle com algumas peças já encaixadas ou um kit simples pronto na mesa "
+                            "para reduzir a fricção de arranque."
                         ),
                     },
                     {
                         "dia": "Dia 5",
                         "tarefa": (
-                            "Testar uma sessão curta de atenção: acompanha o início se for necessário (sobretudo em atividades delicadas ou com ecrãs) e depois recua discretamente para fomentar a autonomia."
+                            "Testar uma sessão curta de atenção: acompanha o início se for necessário (sobretudo em atividades delicadas ou com ecrãs) "
+                            "e depois recua discretamente para fomentar a autonomia."
                         ),
                     },
                     {
                         "dia": "Dia 6",
                         "tarefa": (
-                            "Caçar os 30 minutos de brincadeira independente: soma os blocos de brincadeira autónoma ao longo do dia nas várias zonas (movimento, imaginação, confusão, silêncio e foco) e aproveita para beber café, ler ou responder a mensagens sem interromper."
+                            "Caçar os 30 minutos de brincadeira independente: soma os blocos de brincadeira autónoma ao longo do dia nas várias zonas "
+                            "(movimento, imaginação, confusão, silêncio e foco) e aproveita para beber café, ler ou responder a mensagens sem interromper."
                         ),
                     },
                     {
                         "dia": "Dia 7",
                         "tarefa": (
-                            "Rever o que pede apoio e o que já funciona: nota que materiais exigem mais supervisão e tira uma fotografia da Zona de Foco para acompanhar a evolução."
-                            "E celebra, partilhando connosco estas novas conquistas."
+                            "Rever o que pede apoio e o que já funciona: nota que materiais exigem mais supervisão e tira uma fotografia da Zona de Foco "
+                            "para acompanhar a evolução. E celebra, partilhando connosco estas novas conquistas."
                         ),
                     },
-                    "semana": "Semana 8 · Convites de Brincadeira (Utensílios de Cozinha e Confusão) (sugestão: de 27 de dezembro a 2 de janeiro)",
+                ],
+            },
+            {
+                "semana": "Semana 8 · Convites de Brincadeira (Utensílios de Cozinha e Confusão)",
                 "resumo_semana": "Nesta semana, começamos a convidar à Brincadeira independente.",
                 "dias": [
                     {
                         "dia": "Dia 1",
                         "tarefa": (
-                            "Preparar um strew de cozinha inesperado: escolhe dois ou três utensílios seguros (caixas Tupperware, espremedor de limões, colheres de medição, copos de empilhar) e coloca-os num local fora do habitual sem instruções."
+                            "Preparar um strew de cozinha inesperado: escolhe dois ou três utensílios seguros (caixas Tupperware, espremedor de limões, "
+                            "colheres de medição, copos de empilhar) e coloca-os num local fora do habitual sem instruções."
                         ),
                     },
                     {
-                        "dia": "Dia 2 e 3",
+                        "dia": "Dias 2 e 3",
                         "tarefa": (
-                            "Observar sem intervir: deixa a criança descobrir funções novas para os objetos quotidianos e anota mentalmente o que despertou mais curiosidade."
-                        ),
-                    }
-                    {
-                        "dia": "Dia 4 e 5",
-                        "tarefa": (
-                            "Planear o um convite da zona de Confusão na base protetora: escolhe um material novo ou pouco frequente (arroz, feijão, massa seca, areia cinética, plasticina, argila ou espuma de barbear) e monta-o no tabuleiro ou na zona pop-up"
-                            "Combinar textura e ferramentas: junta colheres, espátulas, funis ou copos ao material sensorial e relembra o limite físico da bandeja ou da mesa antes de começar."
+                            "Observar sem intervir: deixa a criança descobrir funções novas para os objetos quotidianos e anota mentalmente "
+                            "o que despertou mais curiosidade."
                         ),
                     },
                     {
-                        "dia": "Dia 5",
+                        "dia": "Dias 4 e 5",
                         "tarefa": (
+                            "Planear um convite da zona de Confusão na base protetora: escolhe um material novo ou pouco frequente "
+                            "(arroz, feijão, massa seca, areia cinética, plasticina, argila ou espuma de barbear) e monta-o no tabuleiro ou na zona pop-up. "
                             "Combinar textura e ferramentas: junta colheres, espátulas, funis ou copos ao material sensorial e relembra o limite físico da bandeja ou da mesa antes de começar."
                         ),
                     },
@@ -718,12 +736,178 @@ PROJETOS_SAZONAIS = {
                     {
                         "dia": "Dia 7",
                         "tarefa": (
-                            "Limpeza consciente e balanço: faz a limpeza com calma, descarta ou guarda o material sensorial em segurança e toma nota de qual convite segurou a atenção por mais tempo."
-                            "E celebra, partilhando connosco estas novas conquistas."
+                            "Limpeza consciente e balanço: faz a limpeza com calma, descarta ou guarda o material sensorial em segurança e toma nota de qual convite "
+                            "segurou a atenção por mais tempo. E celebra, partilhando connosco estas novas conquistas."
                         ),
-                    }
+                    },
                 ],
-            ],
+            },
+            {
+                "semana": "Semana 9 · Convites com Elementos da Natureza, Movimento, Foco e Silêncio",
+                "resumo_semana": "Alterna convites simples em cada uma das zonas sem sobrecarregar o espaço.",
+                "dias": [
+                    {
+                        "dia": "Dia 1",
+                        "tarefa": (
+                            "Recolha: apanha folhas, flores caídas, pedras, bolotas ou um pouco de terra num recipiente "
+                            "(verificando sempre a segurança para a idade) e dispõe-nos acessíveis para exploração livre."
+                        ),
+                    },
+                    {
+                        "dia": "Dia 2",
+                        "tarefa": (
+                            "Convite aos Movimentos: reorganiza almofadas, mantas ou colchões numa mini pista de obstáculos "
+                            "ou numa nova configuração e junta música para convidar ao salto e ao equilíbrio."
+                        ),
+                    },
+                    {
+                        "dia": "Dia 3",
+                        "tarefa": (
+                            "Convite ao Foco: deixa um puzzle semi-montado, um desafio de lógica ou um kit científico aberto "
+                            "na mesa de trabalho, pronto a iniciar sem precisar de montagem prévia."
+                        ),
+                    },
+                    {
+                        "dia": "Dia 4",
+                        "tarefa": (
+                            "Convite ao Silêncio: pousa um livro novo ou diferente aberto sobre uma manta fofa, "
+                            "com um boneco de apego ao lado e luz suave, para convidar à leitura e à pausa."
+                        ),
+                    },
+                    {
+                        "dia": "Dia 5",
+                        "tarefa": (
+                            "Alternar convites sem sobrecarregar: não coloques os quatro convites todos ao mesmo tempo; "
+                            "escolhe um ou dois conforme a energia do dia (agitação vs. cansaço)."
+                        ),
+                    },
+                    {
+                        "dia": "Dia 6",
+                        "tarefa": (
+                            "Aplicar o \"já venho\" sobre os convites: quando a criança engatar num dos convites, "
+                            "usa ausências curtas e previsíveis para consolidar a confiança na brincadeira a sós."
+                        ),
+                    },
+                    {
+                        "dia": "Dia 7",
+                        "tarefa": (
+                            "Mapear o \"menu\" da família: anota os dois convites que mais resultaram para reutilizares "
+                            "em dias difíceis sem teres de inventar do zero. Partilha as conquistas!"
+                        ),
+                    },
+                ],
+            },
+            {
+                "semana": "Semana 10 · Combinação de Tarefas",
+                "resumo_semana": "Reduz o atrito das tarefas domésticas combinando-as com estímulos agradáveis ou presença leve.",
+                "dias": [
+                    {
+                        "dia": "Dia 1",
+                        "tarefa": (
+                            "Identificar um desafio de tarefas diário: escolhe uma obrigação que te pesa (loiça, roupa, jantar ou e-mails) "
+                            "e define o que queres juntar-lhe (música, podcast ou um convite simples para a criança)."
+                        ),
+                    },
+                    {
+                        "dia": "Dia 2",
+                        "tarefa": (
+                            "Testar a combinação de tarefas domésticas para ti: junta uma tarefa prática a um estímulo agradável "
+                            "(como ouvir um podcast enquanto lavas a loiça ou estendes roupa) para reduzir o atrito."
+                        ),
+                    },
+                    {
+                        "dia": "Dia 3",
+                        "tarefa": (
+                            "Testar a combinação de tarefas na cozinha: prepara o jantar ao mesmo tempo que montas um convite sensorial "
+                            "ou de cozinha na bancada/mesa ao lado, mantendo a tua própria tarefa."
+                        ),
+                    },
+                    {
+                        "dia": "Dia 4",
+                        "tarefa": (
+                            "Combinar presença leve e tarefa: dobra roupa ou arruma a despensa enquanto a criança brinca perto, "
+                            "respondendo com brevidade para não quebrar o fluxo dela."
+                        ),
+                    },
+                    {
+                        "dia": "Dia 5",
+                        "tarefa": (
+                            "Ajustar o nível de ruído e exigência: se a combinação de tarefas te deixar dispersa, "
+                            "reduz a complexidade da tarefa doméstica em vez de desistires do método."
+                        ),
+                    },
+                    {
+                        "dia": "Dia 6",
+                        "tarefa": (
+                            "Partilhar duas combinações vencedoras: escolhe e regista (ou partilha com alguém de confiança/comunidade) "
+                            "duas duplas de tarefas que funcionaram mesmo na tua rotina."
+                        ),
+                    },
+                    {
+                        "dia": "Dia 7",
+                        "tarefa": (
+                            "Consolidar o hábito: escolhe uma combinação fixa para os dias de semana mais corridos. "
+                            "Partilha as conquistas!"
+                        ),
+                    },
+                ],
+            },
+            {
+                "semana": "Semana 11 · O Efeito Dia de Natal e as 3 Horas de Brincadeira Independente",
+                "resumo_semana": "Reativa a rotação, orquestra o sistema completo e celebra a transformação do teu refúgio.",
+                "dias": [
+                    {
+                        "dia": "Dia 1",
+                        "tarefa": (
+                            "Reabrir o armário da rotação: escolhe um dos conjuntos guardados na Semana 3 (ou começa por apenas um item) "
+                            "para testar o efeito novidade sem gastar dinheiro."
+                        ),
+                    },
+                    {
+                        "dia": "Dia 2",
+                        "tarefa": (
+                            "Observar a reação inicial: deixa o brinquedo reaparecer num espaço limpo e repara se gera um pico "
+                            "de entusiasmo e jogo mais longo."
+                        ),
+                    },
+                    {
+                        "dia": "Dia 3",
+                        "tarefa": (
+                            "Reintroduzir os restantes itens em doses: vai devolvendo o resto da rotação ao longo da semana "
+                            "em vez de despejares tudo de uma vez, preservando o espaço em branco."
+                        ),
+                    },
+                    {
+                        "dia": "Dia 4",
+                        "tarefa": (
+                            "Orquestrar o dia com o sistema completo: combina zonas preparadas, convites pontuais, rotação "
+                            "e saídas curtas com o \"já venho\" logo desde a manhã."
+                        ),
+                    },
+                    {
+                        "dia": "Dia 5",
+                        "tarefa": (
+                            "Contabilizar os blocos de autonomia: regista os períodos de brincadeira independente ao longo do dia "
+                            "(sem precisarem de ser seguidos) até somares o marco das 3 horas."
+                        ),
+                    },
+                    {
+                        "dia": "Dia 6",
+                        "tarefa": (
+                            "Manter a manutenção leve: faz apenas uma reposição rápida das superfícies e retira peças partidas "
+                            "ou materiais esgotados para o refúgio continuar sustentável."
+                        ),
+                    },
+                    {
+                        "dia": "Dia 7",
+                        "tarefa": (
+                            "Celebrar o \"Antes e Depois\" e planear a próxima iteração: compara as fotos iniciais com o estado atual, "
+                            "celebra o teu papel de designer da casa e decide que zona ou material merece evoluir para o próximo nível "
+                            "à medida que a criança cresce. Partilha todas as novas conquistas!"
+                        ),
+                    },
+                ],
+            },
         ],
     },
     "COMO É QUE O TEMPO NOS SERVE": {
