@@ -720,6 +720,8 @@ PROJETOS_SAZONAIS = {
                         "tarefa": (
                             "Limpeza consciente e balanço: faz a limpeza com calma, descarta ou guarda o material sensorial em segurança e toma nota de qual convite segurou a atenção por mais tempo."
                             "E celebra, partilhando connosco estas novas conquistas."
+                        ),
+                    }
                 ],
             },
         ],
