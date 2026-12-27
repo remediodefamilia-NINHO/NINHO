@@ -2112,7 +2112,7 @@ def render_jogo_poda(
 
 
 with aba_canteiro:
-    st.subheader("🌿 Canteiro · Zona para Treinar com Jogos de Parentalidade e depois começar a florir")
+    st.subheader("🌿 Canteiro · Zona para Treinar com Jogos de Parentalidade, para que a Delicia de viver em família comece a florir")
 
     jogo_sel = st.radio(
         "Escolha o canteiro:",
