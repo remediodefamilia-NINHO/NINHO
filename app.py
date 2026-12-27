@@ -702,7 +702,7 @@ PROJETOS_SAZONAIS = {
                 ],
             },
             {
-                "semana": "Semana 8 · Convites de Brincadeira (Utensílios de Cozinha e Confusão)",
+                "semana": "Semana 8 · Convites de Brincadeira (Utensílios de Cozinha e Confusão) (sugestão: de 3 de dezembro a 8 de janeiro)",
                 "resumo_semana": "Nesta semana, começamos a convidar à Brincadeira independente.",
                 "dias": [
                     {
@@ -743,7 +743,7 @@ PROJETOS_SAZONAIS = {
                 ],
             },
             {
-                "semana": "Semana 9 · Convites com Elementos da Natureza, Movimento, Foco e Silêncio",
+                "semana": "Semana 9 · Convites com Elementos da Natureza, Movimento, Foco e Silêncio (sugestão: de 9 de dezembro a 15 de janeiro)",
                 "resumo_semana": "Alterna convites simples em cada uma das zonas sem sobrecarregar o espaço.",
                 "dias": [
                     {
@@ -798,7 +798,7 @@ PROJETOS_SAZONAIS = {
                 ],
             },
             {
-                "semana": "Semana 10 · Combinação de Tarefas",
+                "semana": "Semana 10 · Combinação de Tarefas (sugestão: de 16 de dezembro a 22 de janeiro)",
                 "resumo_semana": "Reduz o atrito das tarefas domésticas combinando-as com estímulos agradáveis ou presença leve.",
                 "dias": [
                     {
@@ -853,7 +853,7 @@ PROJETOS_SAZONAIS = {
                 ],
             },
             {
-                "semana": "Semana 11 · O Efeito Dia de Natal e as 3 Horas de Brincadeira Independente",
+                "semana": "Semana 11 · O Efeito Dia de Natal e as 3 Horas de Brincadeira Independente (sugestão: de 23 de dezembro a 31 de janeiro)",
                 "resumo_semana": "Reativa a rotação, orquestra o sistema completo e celebra a transformação do teu refúgio.",
                 "dias": [
                     {
@@ -892,14 +892,14 @@ PROJETOS_SAZONAIS = {
                         ),
                     },
                     {
-                        "dia": "Dia 6",
+                        "dia": "Dia 6, 7, 8 e 9",
                         "tarefa": (
                             "Manter a manutenção leve: faz apenas uma reposição rápida das superfícies e retira peças partidas "
-                            "ou materiais esgotados para o refúgio continuar sustentável."
+                            "ou materiais esgotados para o refúgio continuar sustentável. Repete ou roda brinquedos, ou roda por zonas, as vezes que necessárias, com convite e combinações com as tuas tarefas. Delicia-te com os silêncios da brincadeira independente!"
                         ),
                     },
                     {
-                        "dia": "Dia 7",
+                        "dia": "Dia 10",
                         "tarefa": (
                             "Celebrar o \"Antes e Depois\" e planear a próxima iteração: compara as fotos iniciais com o estado atual, "
                             "celebra o teu papel de designer da casa e decide que zona ou material merece evoluir para o próximo nível "
@@ -1775,6 +1775,342 @@ def render_jogo_drag_drop(
     components.html(html, height=altura, scrolling=True)
 
 
+
+
+def render_jogo_poda(
+    titulo: str,
+    subtitulo: str,
+    frases: list[dict],
+    categorias: list[dict],
+    altura: int = 1120,
+):
+    """Renderiza o jogo interativo Canteiro da Poda (separar partes de frases longas)."""
+    import json
+
+    frases_json = json.dumps(frases, ensure_ascii=False)
+    cats_json = json.dumps(categorias, ensure_ascii=False)
+    titulo_json = json.dumps(titulo, ensure_ascii=False)
+    subtitulo_json = json.dumps(subtitulo, ensure_ascii=False)
+
+    html = f"""
+    <!DOCTYPE html>
+    <html lang="pt">
+    <head>
+      <meta charset="UTF-8" />
+      <style>
+        body {{
+          font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+          background-color: #F4F1EC;
+          color: #3A3531;
+          margin: 0;
+          padding: 12px;
+        }}
+        .header {{
+          text-align: center;
+          margin-bottom: 14px;
+        }}
+        .header h2 {{
+          font-family: Georgia, serif;
+          margin: 0 0 4px 0;
+          color: #2E2A27;
+          font-size: 1.4rem;
+        }}
+        .sub {{
+          font-size: 0.9rem;
+          color: #5E564F;
+        }}
+        .barra-cats {{
+          display: flex;
+          flex-wrap: wrap;
+          gap: 7px;
+          justify-content: center;
+          margin: 12px 0 14px 0;
+          position: sticky;
+          top: 0;
+          background-color: #F4F1EC;
+          padding: 8px 6px;
+          z-index: 10;
+          border-bottom: 1px solid #DFD8CE;
+        }}
+        .cat-btn {{
+          border: 1.5px solid #8A8075;
+          border-radius: 999px;
+          padding: 6px 12px;
+          font-size: 0.82rem;
+          font-weight: 700;
+          cursor: pointer;
+          color: #2E2A27;
+          transition: transform 0.1s, box-shadow 0.1s;
+        }}
+        .cat-btn.ativa {{
+          outline: 2.5px solid #2E2A27;
+          transform: translateY(-1px);
+          box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+        }}
+        .frase-card {{
+          background-color: #FAF8F5;
+          border: 1px solid #DFD8CE;
+          border-radius: 12px;
+          padding: 12px 14px;
+          margin-bottom: 10px;
+        }}
+        .frase-topo {{
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          margin-bottom: 8px;
+          gap: 8px;
+          flex-wrap: wrap;
+        }}
+        .frase-num {{
+          font-size: 0.78rem;
+          font-weight: 700;
+          text-transform: uppercase;
+          letter-spacing: 0.06em;
+          color: #6B625A;
+        }}
+        .btn-limpar {{
+          background-color: transparent;
+          color: #6B625A;
+          border: 1px solid #D5CEC4;
+          border-radius: 6px;
+          padding: 3px 9px;
+          font-size: 0.76rem;
+          cursor: pointer;
+        }}
+        .partes-wrap {{
+          display: flex;
+          flex-wrap: wrap;
+          gap: 6px;
+          line-height: 1.6;
+        }}
+        .parte-chip {{
+          border: 1px solid #C9C1B8;
+          border-radius: 8px;
+          padding: 6px 10px;
+          font-size: 0.86rem;
+          cursor: pointer;
+          user-select: none;
+          background-color: #FFFFFF;
+          color: #2E2A27;
+          transition: filter 0.12s;
+        }}
+        .parte-chip:hover {{
+          filter: brightness(0.97);
+        }}
+        .parte-tag {{
+          display: inline-block;
+          margin-left: 6px;
+          font-size: 0.72rem;
+          font-weight: 700;
+          padding: 1px 6px;
+          border-radius: 999px;
+          background-color: rgba(46, 42, 39, 0.12);
+        }}
+        .botoes {{
+          display: flex;
+          justify-content: center;
+          gap: 10px;
+          margin: 16px 0 12px 0;
+          flex-wrap: wrap;
+        }}
+        .btn-acao {{
+          background-color: #2E2A27;
+          color: #FAF8F5;
+          border: none;
+          border-radius: 8px;
+          padding: 9px 18px;
+          font-size: 0.9rem;
+          font-weight: 600;
+          cursor: pointer;
+        }}
+        .btn-acao.sec {{
+          background-color: #FAF8F5;
+          color: #2E2A27;
+          border: 1px solid #C9C1B8;
+        }}
+        .feedback {{
+          background-color: #FAF8F5;
+          border: 1px solid #DFD8CE;
+          border-radius: 12px;
+          padding: 14px;
+          font-size: 0.88rem;
+          line-height: 1.55;
+          display: none;
+        }}
+        .ok {{ color: #264227; font-weight: 700; }}
+        .erro {{ color: #8A2C24; font-weight: 700; }}
+        .badge-tipo {{
+          display: inline-block;
+          font-size: 0.76rem;
+          font-weight: 700;
+          padding: 2px 8px;
+          border-radius: 999px;
+          margin-bottom: 6px;
+        }}
+      </style>
+    </head>
+    <body>
+      <div class="header">
+        <h2 id="titulo"></h2>
+        <div class="sub" id="subtitulo"></div>
+        <div class="sub" id="progresso" style="margin-top:6px; font-weight:600;"></div>
+      </div>
+
+      <div class="barra-cats" id="barra-cats"></div>
+      <div id="lista-frases"></div>
+
+      <div class="botoes">
+        <button class="btn-acao" onclick="verificarPoda()">Podar e verificar</button>
+        <button class="btn-acao sec" onclick="recomecarPoda()">Recomeçar</button>
+      </div>
+
+      <div class="feedback" id="feedback"></div>
+
+      <script>
+        const FRASES = {frases_json};
+        const CATS = {cats_json};
+        const TITULO = {titulo_json};
+        const SUBTITULO = {subtitulo_json};
+
+        document.getElementById("titulo").textContent = TITULO;
+        document.getElementById("subtitulo").textContent = SUBTITULO;
+
+        const catMap = {{}};
+        CATS.forEach(c => catMap[c.id] = c);
+
+        let catAtiva = CATS[0].id;
+        // escolhas[fraseIdx][parteIdx] = catId | null
+        let escolhas = FRASES.map(f => f.partes.map(() => null));
+
+        function renderBarraCats() {{
+          const barra = document.getElementById("barra-cats");
+          barra.innerHTML = "";
+          CATS.forEach(c => {{
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "cat-btn" + (catAtiva === c.id ? " ativa" : "");
+            btn.style.backgroundColor = c.cor;
+            btn.textContent = c.label;
+            btn.onclick = () => {{
+              catAtiva = c.id;
+              renderBarraCats();
+            }};
+            barra.appendChild(btn);
+          }});
+        }}
+
+        function renderFrases() {{
+          const cont = document.getElementById("lista-frases");
+          cont.innerHTML = "";
+          let classificadas = 0;
+          let totalPartes = 0;
+
+          FRASES.forEach((f, fIdx) => {{
+            const card = document.createElement("div");
+            card.className = "frase-card";
+
+            const topo = document.createElement("div");
+            topo.className = "frase-topo";
+            topo.innerHTML = `<span class="frase-num">Frase ${{fIdx + 1}}</span>`;
+
+            const btnLimpar = document.createElement("button");
+            btnLimpar.type = "button";
+            btnLimpar.className = "btn-limpar";
+            btnLimpar.textContent = "Limpar frase";
+            btnLimpar.onclick = () => {{
+              escolhas[fIdx] = f.partes.map(() => null);
+              renderFrases();
+            }};
+            topo.appendChild(btnLimpar);
+            card.appendChild(topo);
+
+            const wrap = document.createElement("div");
+            wrap.className = "partes-wrap";
+
+            f.partes.forEach((p, pIdx) => {{
+              totalPartes++;
+              const sel = escolhas[fIdx][pIdx];
+              if (sel) classificadas++;
+              const chip = document.createElement("div");
+              chip.className = "parte-chip";
+              if (sel && catMap[sel]) {{
+                chip.style.backgroundColor = catMap[sel].cor;
+                chip.style.borderColor = "#2E2A27";
+                chip.innerHTML = `${{p.texto}} <span class="parte-tag">${{catMap[sel].curto}}</span>`;
+              }} else {{
+                chip.textContent = p.texto;
+              }}
+              chip.onclick = () => {{
+                escolhas[fIdx][pIdx] = (escolhas[fIdx][pIdx] === catAtiva) ? null : catAtiva;
+                renderFrases();
+              }};
+              wrap.appendChild(chip);
+            }});
+
+            card.appendChild(wrap);
+            cont.appendChild(card);
+          }});
+
+          document.getElementById("progresso").textContent =
+            `${{classificadas}} de ${{totalPartes}} partes classificadas · Ferramenta ativa: ${{catMap[catAtiva].label}}`;
+        }}
+
+        function verificarPoda() {{
+          const fb = document.getElementById("feedback");
+          let certas = 0;
+          let total = 0;
+
+          const blocos = FRASES.map((f, fIdx) => {{
+            let fCertas = 0;
+            const linhasPartes = f.partes.map((p, pIdx) => {{
+              total++;
+              const esc = escolhas[fIdx][pIdx];
+              const ok = esc === p.tipo;
+              if (ok) {{ certas++; fCertas++; }}
+              const escLabel = esc && catMap[esc] ? catMap[esc].label : "Sem marcação";
+              const certoLabel = catMap[p.tipo].label;
+              return `<li><span class="${{ok ? 'ok' : 'erro'}}">${{ok ? '✓' : '✗'}}</span> ` +
+                     `<em>"${{p.texto}}"</em> → Escolheste: <strong>${{escLabel}}</strong> · Certo: <strong>${{certoLabel}}</strong></li>`;
+            }}).join("");
+
+            let tipoBadge = "";
+            if (f.perfil === "perfeita") {{
+              tipoBadge = `<span class="badge-tipo" style="background:#DCE7DC;color:#264227;">Frase bem construída</span>`;
+            }} else if (f.perfil === "desajustada") {{
+              tipoBadge = `<span class="badge-tipo" style="background:#EAD8D5;color:#632C26;">Frase desajustada</span>`;
+            }} else {{
+              tipoBadge = `<span class="badge-tipo" style="background:#F8D49C;color:#4A3514;">Frase comum a podar</span>`;
+            }}
+
+            return `<div>${{tipoBadge}} <strong>Frase ${{fIdx + 1}}</strong> (${{fCertas}}/${{f.partes.length}} partes)<br>` +
+                   `<ul style="margin:4px 0 6px 18px;">${{linhasPartes}}</ul>` +
+                   `<div style="color:#4A433D;">${{f.comentario}}</div></div>`;
+          }});
+
+          fb.style.display = "block";
+          fb.innerHTML =
+            `<div><strong>Pontuação total da poda: ${{certas}}/${{total}} partes alinhadas</strong></div><br>` +
+            blocos.join("<hr style='border:none;border-top:1px solid #EAE4DC;margin:8px 0;'>");
+        }}
+
+        function recomecarPoda() {{
+          escolhas = FRASES.map(f => f.partes.map(() => null));
+          const fb = document.getElementById("feedback");
+          fb.style.display = "none";
+          fb.innerHTML = "";
+          renderFrases();
+        }}
+
+        renderBarraCats();
+        renderFrases();
+      </script>
+    </body>
+    </html>
+    """
+    components.html(html, height=altura, scrolling=True)
+
+
 with aba_canteiro:
     st.subheader("🌿 Canteiro · Zona para Treinar com Jogos de Parentalidade e depois começar a florir")
 
@@ -1785,6 +2121,7 @@ with aba_canteiro:
             "🦉 Canteiro da Sábio",
             "💡 Canteiro Ah ah",
             "🔄 Canteiro Refoco",
+            "✂️ Canteiro da Poda",
         ],
         horizontal=True,
         key="barra_canteiros",
@@ -1868,7 +2205,7 @@ with aba_canteiro:
             altura=920,
         )
 
-    else:
+    elif jogo_sel == "🔄 Canteiro Refoco":
         zonas_refoco = [
             {"id": "PENSAMENTO_AUTO", "titulo": "PENSAMENTO AUTOMÁTICO", "sub": "Leitura rápida sob stress", "cor": "#EAD8D5"},
             {"id": "REFOCO", "titulo": "PENSAMENTO ÚTIL", "sub": "Perspetiva que abre espaço", "cor": "#DCE7DC"},
@@ -1890,6 +2227,125 @@ with aba_canteiro:
             cartoes=cartoes_refoco,
             nota_rodape="Nota: Os pensamentos estão sempre por trás de sentimentos. Muda o pensamento, mudas como te sentes e ages mais alinhada com os teus valores.",
             altura=780,
+        )
+
+
+    else:
+        cats_poda = [
+            {"id": "VALIDACAO", "label": "Validação", "curto": "Validação", "cor": "#DCE7DC"},
+            {"id": "COMPORTAMENTO", "label": "Comportamento", "curto": "Comportamento", "cor": "#E3ECF0"},
+            {"id": "PEDIDO", "label": "Pedido", "curto": "Pedido", "cor": "#D4CFA9"},
+            {"id": "LIMITE", "label": "Limite", "curto": "Limite", "cor": "#F8D49C"},
+            {"id": "ROTULO", "label": "Rótulo / Identidade", "curto": "Rótulo", "cor": "#EAD8D5"},
+        ]
+        frases_poda = [
+            {
+                "perfil": "perfeita",
+                "partes": [
+                    {"texto": "Eu sei que querias continuar a construir a torre", "tipo": "VALIDACAO"},
+                    {"texto": "e que ela caiu quando bateste com o cotovelo,", "tipo": "COMPORTAMENTO"},
+                    {"texto": "mas agora é hora de arrumar as peças antes do jantar;", "tipo": "LIMITE"},
+                    {"texto": "podes pôr os blocos vermelhos na caixa?", "tipo": "PEDIDO"},
+                ],
+                "comentario": "Equilíbrio sólido: valida a emoção, descreve o comportamento sem culpa, sustenta o limite e faz um pedido claro.",
+            },
+            {
+                "perfil": "perfeita",
+                "partes": [
+                    {"texto": "Faz sentido estares exausta depois da escola", "tipo": "VALIDACAO"},
+                    {"texto": "e puxares a mochila para o meio do corredor,", "tipo": "COMPORTAMENTO"},
+                    {"texto": "a passagem tem de ficar livre por segurança;", "tipo": "LIMITE"},
+                    {"texto": "encostas a mochila à parede ou levas para o quarto?", "tipo": "PEDIDO"},
+                ],
+                "comentario": "Exemplo muito limpo: acolhe o cansaço, nomeia o facto e oferece escolha dentro do limite.",
+            },
+            {
+                "perfil": "perfeita",
+                "partes": [
+                    {"texto": "Compreendo que queiras mais cinco minutos de ecrã", "tipo": "VALIDACAO"},
+                    {"texto": "quando o temporizador toca a meio da partida,", "tipo": "COMPORTAMENTO"},
+                    {"texto": "o ecrã fecha agora para o cérebro descansar,", "tipo": "LIMITE"},
+                    {"texto": "queres carregar tu no botão de desligar?", "tipo": "PEDIDO"},
+                ],
+                "comentario": "Boa estrutura: não negocia o limite e dá envolvimento respeitoso na transição.",
+            },
+            {
+                "perfil": "desajustada",
+                "partes": [
+                    {"texto": "Se não paras de chorar por causa desse copo partido,", "tipo": "ROTULO"},
+                    {"texto": "és mesmo um ingrato e um mimado sem vergonha,", "tipo": "ROTULO"},
+                    {"texto": "por isso vais já para o quarto de castigo", "tipo": "LIMITE"},
+                    {"texto": "e não abres a boca até pedires desculpa!", "tipo": "PEDIDO"},
+                ],
+                "comentario": "Frase desajustada: ataca a identidade, invalida o choro e usa castigo/exigência de desculpa em vez de regulação.",
+            },
+            {
+                "perfil": "comum",
+                "partes": [
+                    {"texto": "Eu sei que estás chateado por perderes o jogo,", "tipo": "VALIDACAO"},
+                    {"texto": "mas és um mau perdedor quando atiras o comando;", "tipo": "ROTULO"},
+                    {"texto": "não se atiram comandos ao chão,", "tipo": "LIMITE"},
+                    {"texto": "vai já buscar um pano e limpa isso.", "tipo": "PEDIDO"},
+                ],
+                "comentario": "Muito comum: começa bem na validação, mas escorrega para o rótulo ('mau perdedor') em vez de descrever o ato.",
+            },
+            {
+                "perfil": "comum",
+                "partes": [
+                    {"texto": "É normal quereres ficar na banheira,", "tipo": "VALIDACAO"},
+                    {"texto": "mas és sempre tão teimoso à hora de sair", "tipo": "ROTULO"},
+                    {"texto": "que a água já está fria;", "tipo": "COMPORTAMENTO"},
+                    {"texto": "puxa já a rolha para fora.", "tipo": "PEDIDO"},
+                ],
+                "comentario": "A podar: o 'sempre tão teimoso' cola um rótulo à criança; o limite de tempo/temperatura devia ser explícito.",
+            },
+            {
+                "perfil": "comum",
+                "partes": [
+                    {"texto": "Percebo que não gostes de brócolos,", "tipo": "VALIDACAO"},
+                    {"texto": "mas cuspir comida para o prato do irmão é nojento,", "tipo": "ROTULO"},
+                    {"texto": "a comida fica no teu prato,", "tipo": "LIMITE"},
+                    {"texto": "come pelo menos três garfadas.", "tipo": "PEDIDO"},
+                ],
+                "comentario": "A podar: o comportamento é cuspir para o prato do irmão; 'nojento' rotula, e forçar garfadas costuma gerar luta de poder.",
+            },
+            {
+                "perfil": "comum",
+                "partes": [
+                    {"texto": "Eu sei que tens pressa de sair,", "tipo": "VALIDACAO"},
+                    {"texto": "mas andas sempre às aranhas a calçar os sapatos,", "tipo": "ROTULO"},
+                    {"texto": "temos de sair daqui a dois minutos;", "tipo": "LIMITE"},
+                    {"texto": "podes pôr o pé esquerdo agora?", "tipo": "PEDIDO"},
+                ],
+                "comentario": "A podar: 'andas sempre às aranhas' é um rótulo de ritmo; manter o limite de saída e o pedido curto funciona melhor.",
+            },
+            {
+                "perfil": "comum",
+                "partes": [
+                    {"texto": "Está bem, eu sei que querias o gelado maior,", "tipo": "VALIDACAO"},
+                    {"texto": "mas és um egoísta quando não divides com a mana,", "tipo": "ROTULO"},
+                    {"texto": "hoje só há uma taça por pessoa,", "tipo": "LIMITE"},
+                    {"texto": "dá-lhe já metade da tua.", "tipo": "PEDIDO"},
+                ],
+                "comentario": "A podar: rotula de 'egoísta' por não partilhar algo seu; a partilha forçada raramente ensina generosidade.",
+            },
+            {
+                "perfil": "comum",
+                "partes": [
+                    {"texto": "Eu percebo que estás cansado de escrever,", "tipo": "VALIDACAO"},
+                    {"texto": "mas és um preguiçoso quando deixas tudo a meio,", "tipo": "ROTULO"},
+                    {"texto": "o caderno fecha quando acaba a ficha,", "tipo": "LIMITE"},
+                    {"texto": "termina estas duas linhas já.", "tipo": "PEDIDO"},
+                ],
+                "comentario": "A podar: 'preguiçoso' ataca a identidade; separar o cansaço/comportamento ajuda a manter o foco sem vergonha.",
+            },
+        ]
+        render_jogo_poda(
+            titulo="Canteiro da Poda · Separar partes de frases longas",
+            subtitulo="Seleciona uma ferramenta no topo e clica em cada segmento para identificar Validação, Comportamento, Pedido, Limite ou Rótulo.",
+            frases=frases_poda,
+            categorias=cats_poda,
+            altura=1160,
         )
 
 with aba_flor_nia:
