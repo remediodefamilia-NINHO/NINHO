@@ -2237,6 +2237,7 @@ with aba_canteiro:
             {"id": "PEDIDO", "label": "Pedido", "curto": "Pedido", "cor": "#D4CFA9"},
             {"id": "LIMITE", "label": "Limite", "curto": "Limite", "cor": "#F8D49C"},
             {"id": "ROTULO", "label": "Rótulo / Identidade", "curto": "Rótulo", "cor": "#EAD8D5"},
+            {"id": "CONSEQUÊNCIA", "label": "consequência", "curto": "Rótulo", "cor": "#EAD8D9"}
         ]
         frases_poda = [
             {
@@ -2245,7 +2246,7 @@ with aba_canteiro:
                     {"texto": "Eu sei que querias continuar a construir a torre", "tipo": "VALIDACAO"},
                     {"texto": "e que ela caiu quando bateste com o cotovelo,", "tipo": "COMPORTAMENTO"},
                     {"texto": "mas agora é hora de arrumar as peças antes do jantar;", "tipo": "LIMITE"},
-                    {"texto": "podes pôr os blocos vermelhos na caixa?", "tipo": "PEDIDO"},
+                    {"texto": "podes pôr os blocos vermelhos na caixa.", "tipo": "PEDIDO"},
                 ],
                 "comentario": "Equilíbrio sólido: valida a emoção, descreve o comportamento sem culpa, sustenta o limite e faz um pedido claro.",
             },
@@ -2253,21 +2254,21 @@ with aba_canteiro:
                 "perfil": "perfeita",
                 "partes": [
                     {"texto": "Faz sentido estares exausta depois da escola", "tipo": "VALIDACAO"},
-                    {"texto": "e puxares a mochila para o meio do corredor,", "tipo": "COMPORTAMENTO"},
-                    {"texto": "a passagem tem de ficar livre por segurança;", "tipo": "LIMITE"},
-                    {"texto": "encostas a mochila à parede ou levas para o quarto?", "tipo": "PEDIDO"},
+                    {"texto": "e deixares a mochila para o meio do corredor, parece a solução mais rápida,", "tipo": "COMPORTAMENTO"},
+                    {"texto": "mas passagem tem de ficar livre por segurança;", "tipo": "LIMITE"},
+                    {"texto": "por isso, ou encostas a mochila à parede ou levas para o quarto. A escolha é tua.", "tipo": "PEDIDO"},
                 ],
                 "comentario": "Exemplo muito limpo: acolhe o cansaço, nomeia o facto e oferece escolha dentro do limite.",
             },
             {
                 "perfil": "perfeita",
                 "partes": [
-                    {"texto": "Compreendo que queiras mais cinco minutos de ecrã", "tipo": "VALIDACAO"},
-                    {"texto": "quando o temporizador toca a meio da partida,", "tipo": "COMPORTAMENTO"},
-                    {"texto": "o ecrã fecha agora para o cérebro descansar,", "tipo": "LIMITE"},
-                    {"texto": "queres carregar tu no botão de desligar?", "tipo": "PEDIDO"},
+                    {"texto": "Compreendo que queiras chegar ao fim do jogo de ecrã", "tipo": "VALIDACAO"},
+                    {"texto": "e por isso respondeste a gritar, quando o temporizador toca a meio da partida,", "tipo": "COMPORTAMENTO"},
+                    {"texto": "mas agora é hora do jogo desligar para o cérebro descansar,", "tipo": "LIMITE"},
+                    {"texto": "Podes pedir reformular a frase do pedido à mãe sem gritar, com voz composta 'Mãe, posso chegar ao fim desta partida e depois desligar?', caso contrário eu terei de desligar o jogo", "tipo": "PEDIDO" "CONSEQUÊNCIA"},
                 ],
-                "comentario": "Boa estrutura: não negocia o limite e dá envolvimento respeitoso na transição.",
+                "comentario": "Boa estrutura: não negocia o limite e dá envolvimento respeitoso na transição, com reformulação.",
             },
             {
                 "perfil": "desajustada",
@@ -2285,19 +2286,19 @@ with aba_canteiro:
                     {"texto": "Eu sei que estás chateado por perderes o jogo,", "tipo": "VALIDACAO"},
                     {"texto": "mas és um mau perdedor quando atiras o comando;", "tipo": "ROTULO"},
                     {"texto": "não se atiram comandos ao chão,", "tipo": "LIMITE"},
-                    {"texto": "vai já buscar um pano e limpa isso.", "tipo": "PEDIDO"},
+                    {"texto": "vai já buscar a vassoura e limpa o comando partido.", "tipo": "PEDIDO" "CONSEQUÊNCIA"},
                 ],
-                "comentario": "Muito comum: começa bem na validação, mas escorrega para o rótulo ('mau perdedor') em vez de descrever o ato.",
+                "comentario": "Muito comum: começa bem na validação, mas escorrega para o rótulo ('mau perdedor') em vez de descrever o ato. Bom pedido, como consequência lógica de ter partido o comando",
             },
             {
                 "perfil": "comum",
                 "partes": [
                     {"texto": "É normal quereres ficar na banheira,", "tipo": "VALIDACAO"},
                     {"texto": "mas és sempre tão teimoso à hora de sair", "tipo": "ROTULO"},
-                    {"texto": "que a água já está fria;", "tipo": "COMPORTAMENTO"},
+                    {"texto": "que a água já está fria;", "tipo": "CONSEQUÊNCIA"},
                     {"texto": "puxa já a rolha para fora.", "tipo": "PEDIDO"},
                 ],
-                "comentario": "A podar: o 'sempre tão teimoso' cola um rótulo à criança; o limite de tempo/temperatura devia ser explícito.",
+                "comentario": "A poda: o 'sempre tão teimoso' cola um rótulo à criança; Falta um limite de tempo/temperatura, que devia ser mais explícito, para que os pais pudessem agir de forma mais clara.",
             },
             {
                 "perfil": "comum",
@@ -2305,9 +2306,9 @@ with aba_canteiro:
                     {"texto": "Percebo que não gostes de brócolos,", "tipo": "VALIDACAO"},
                     {"texto": "mas cuspir comida para o prato do irmão é nojento,", "tipo": "ROTULO"},
                     {"texto": "a comida fica no teu prato,", "tipo": "LIMITE"},
-                    {"texto": "come pelo menos três garfadas.", "tipo": "PEDIDO"},
+                    {"texto": "come pelo menos um bróculo para que a tua boca conheça o sabor, para se ir habituando.", "tipo": "PEDIDO"},
                 ],
-                "comentario": "A podar: o comportamento é cuspir para o prato do irmão; 'nojento' rotula, e forçar garfadas costuma gerar luta de poder.",
+                "comentario": "A poda: o comportamento é cuspir para o prato do irmão; 'nojento' rotula, e forçar garfadas costuma gerar luta de poder. Pode se explicar que é um comportamento inadequado.",
             },
             {
                 "perfil": "comum",
@@ -2315,9 +2316,9 @@ with aba_canteiro:
                     {"texto": "Eu sei que tens pressa de sair,", "tipo": "VALIDACAO"},
                     {"texto": "mas andas sempre às aranhas a calçar os sapatos,", "tipo": "ROTULO"},
                     {"texto": "temos de sair daqui a dois minutos;", "tipo": "LIMITE"},
-                    {"texto": "podes pôr o pé esquerdo agora?", "tipo": "PEDIDO"},
+                    {"texto": "podes pôr calçar o pé esquerdo agora?", "tipo": "PEDIDO"},
                 ],
-                "comentario": "A podar: 'andas sempre às aranhas' é um rótulo de ritmo; manter o limite de saída e o pedido curto funciona melhor.",
+                "comentario": "A poda: 'andas sempre às aranhas' é um rótulo confuso, pois não explica à criança o que ela precisa de fazer para progredir para a próxima parte da terefa; manter o limite de saída e o pedido curto funciona melhor.",
             },
             {
                 "perfil": "comum",
@@ -2327,17 +2328,17 @@ with aba_canteiro:
                     {"texto": "hoje só há uma taça por pessoa,", "tipo": "LIMITE"},
                     {"texto": "dá-lhe já metade da tua.", "tipo": "PEDIDO"},
                 ],
-                "comentario": "A podar: rotula de 'egoísta' por não partilhar algo seu; a partilha forçada raramente ensina generosidade.",
+                "comentario": "A poda: rotula de 'egoísta' por não partilhar algo seu; a partilha forçada raramente ensina generosidade. Sem querer os pais estão a reforçar o desjuste do comportamento da criança"",
             },
             {
                 "perfil": "comum",
                 "partes": [
                     {"texto": "Eu percebo que estás cansado de escrever,", "tipo": "VALIDACAO"},
-                    {"texto": "mas és um preguiçoso quando deixas tudo a meio,", "tipo": "ROTULO"},
+                    {"texto": "mas és um preguiçoso e deixas tudo a meio,", "tipo": "ROTULO"},
                     {"texto": "o caderno fecha quando acaba a ficha,", "tipo": "LIMITE"},
                     {"texto": "termina estas duas linhas já.", "tipo": "PEDIDO"},
                 ],
-                "comentario": "A podar: 'preguiçoso' ataca a identidade; separar o cansaço/comportamento ajuda a manter o foco sem vergonha.",
+                "comentario": "A poda: 'preguiçoso' ataca a identidade; separar o cansaço/comportamento ajuda a manter o foco sem vergonha.",
             },
         ]
         render_jogo_poda(
