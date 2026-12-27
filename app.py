@@ -2328,7 +2328,7 @@ with aba_canteiro:
                     {"texto": "hoje só há uma taça por pessoa,", "tipo": "LIMITE"},
                     {"texto": "dá-lhe já metade da tua.", "tipo": "PEDIDO"},
                 ],
-                "comentario": "A poda: rotula de 'egoísta' por não partilhar algo seu; a partilha forçada raramente ensina generosidade. Sem querer os pais estão a reforçar o desjuste do comportamento da criança"",
+                "comentario": "A poda: rotula de 'egoísta' por não partilhar algo seu; a partilha forçada raramente ensina generosidade. Sem querer os pais estão a reforçar o desjuste do comportamento da criança.",
             },
             {
                 "perfil": "comum",
