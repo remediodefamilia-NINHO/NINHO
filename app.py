@@ -1043,6 +1043,14 @@ SESSOES_MENTORIA = [
         "resumo": "Nova App Ninho, aborrecimento e ecrãs, tolerância às emoções 'negativas', álbuns de fotografias, diferença entre recordar e ficar preso no passado.",
         "marcas": [],
     },
+    {
+        "titulo": "Sessão ao Vivo #02 - Envolvente",
+        "data": "30 de dezembro de 2026",
+        "tema": "Pensamentos atomáticos, ou Pensamentos úteis alinhados com valores'",
+        "video_url": "https://drive.google.com/file/d/190DXo8cDiOMv6Rs7JuD1MQdzqyOSyhZQ/view?usp=drive_link",
+        "resumo": "Acontecimneto -> Gatilho -> Pensamento automático -> Reação vs Acontecimneto -> Gatilho -> Pensamento automático -> PAUSA & Expressão de escape  + Redireção -> novo Pensamento util e alinhado com valores -> nova Emoção ->  >Redireção para a Aprendizagem.",
+        "marcas": [],
+    },
 ]
 
 # --- 7. CABEÇALHO ---
